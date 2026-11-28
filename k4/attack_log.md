@@ -1457,3 +1457,5 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
 - 20:36 UTC: merged #195. Of the n = 4 runs where re-rooting unfreezes q, key(τ) drops in 308 (ω lower in 288, equal in
   20) and ω rises in 4. In 184 of the 192 re-rooted runs where q is frozen but not exposed, owner r has an EFX₀
   completion (brute force; consistent with A₄, hypotheses not checked). n = 4 share with proved or B₄ʷ steps: 89.7%.
+- 21:40 UTC: merged #196. New `k4/one4_firstins.py` tries every agent as the first insertion (a τ′ of Lemma X) on every
+  run left uncovered. At n = 3 it finds the B₄ʷ re-rooting for all 12 runs. The n = 4 run is in progress.
