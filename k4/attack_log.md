@@ -1459,3 +1459,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   completion (brute force; consistent with A₄, hypotheses not checked). n = 4 share with proved or B₄ʷ steps: 89.7%.
 - 21:40 UTC: merged #196. New `k4/one4_firstins.py` tries every agent as the first insertion (a τ′ of Lemma X) on every
   run left uncovered. At n = 3 it finds the B₄ʷ re-rooting for all 12 runs. The n = 4 run is in progress.
+- 21:36 UTC: n = 4 first-insertion search: all 3,755 remaining runs have a first-insertion change that makes B₄ʷ apply
+  (1,015, checked per case) or lowers the key (2,740). The latter is only Lemma X's step verified, not a new lemma.
+  Written moves or B₄ʷ steps now cover 100% (n = 3) and 90.8% (n = 4) of uncovered runs; the 2,740 key-only runs are
+  the remaining proof targets (`k4/one4.md` §6).

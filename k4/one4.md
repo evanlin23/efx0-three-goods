@@ -277,6 +277,37 @@ Share of uncovered n = 4 runs with a proved move, a B₄ʷ re-rooting or a key-l
 Turning the re-rooting into a lemma, with its B₄ʷ hypotheses derived, would make Lemma X\* at n = 3 a written
 argument case by case.
 
+## 6. Changing the first insertion step: where every remaining n = 4 run stands (2026-11-28 21:36 UTC)
+
+`k4/one4_firstins.py` (logs `results/k4_one4_firstins_n3.log`, `results/k4_one4_firstins_n4.log`) takes every run left
+after Ω, Ω_q, Ψ, Ψ_q, Ω⁺, Ψ⁺ and Ψᵘ. For each, it tries every agent z as the first insertion, which is a τ′ of Lemma X
+(one changed insertion step, then index order). It records the best outcome:
+- **B₄ʷ**: the refereed theorem's hypotheses hold for q, checked per case, and the rotated completion is EFX₀;
+- **key drops**: ω falls, or stays equal with q no longer frozen.
+
+| n | runs left | B₄ʷ after the change | key drops after the change | nothing |
+|---|---|---|---|---|
+| 3 | 12 | 12 | 0 | 0 |
+| 4 | 3,755 | 1,015 | 2,740 | **0** |
+
+Every n = 4 run left has one or the other. By class:
+- G2: 219 B₄ʷ, 1,328 key;
+- (Tb): 160 key;
+- q frozen, (i)/(ii) fail: 594 key;
+- q frozen, no chain: 796 B₄ʷ, 658 key.
+
+**What this does and does not establish.** Take one 4-good agent, LB's P-step key, and every insertion sequence. At
+n = 3 and n = 4, every uncovered run has one of:
+- **(a)** a move proved in writing: Ω, Ω_q, Ψ, Ψ_q (refereed); Ω⁺, Ψ⁺, Ψᵘ (not yet refereed). This covers 2,122 of
+  2,134 runs at n = 3 and 26,146 of 29,901 at n = 4.
+- **(b)** a first-insertion change after which the refereed Theorem B₄ʷ applies, its hypotheses checked per case: 12
+  runs at n = 3 and 1,015 at n = 4.
+- **(c)** a first-insertion change that lowers key(τ), checked per case: 0 runs at n = 3 and 2,740 at n = 4.
+
+(c) is just Lemma X's own step, verified by computation; Lemma X was already known to hold on these data. So (c) adds
+no proof, only a map: these 2,740 runs (9.2% of the uncovered n = 4 runs) are where structural lemmas are still
+missing. (a) and (b) together reach 100% at n = 3 and 90.8% at n = 4.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 1. ~~Hand-analyze the smallest residual G2 run~~ done: it gave Lemmas Ω⁺ and Ψ⁺ (§2). Next, the smallest run still
