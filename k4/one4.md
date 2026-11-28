@@ -326,6 +326,14 @@ n = 3 and n = 4, every uncovered run has one of:
 no proof, only a map: these 2,740 runs (9.2% of the uncovered n = 4 runs) are where structural lemmas are still
 missing. (a) and (b) together reach 100% at n = 3 and 90.8% at n = 4.
 
+**After Lemma Ψ⁺⁺** (§2; rerun 22:38 UTC, `results/k4_one4_firstins_n4.log`):
+- (a): 26,955 of the 29,901 uncovered n = 4 runs (90.1%);
+- (b): 881 (G2 85, q frozen no chain 796);
+- (c): 2,065 runs (6.9%): (Tb) 160, G2 673, q frozen with (i)/(ii) failing 574, q frozen no chain 658;
+- nothing: 0.
+
+(a) and (b) together reach 93.1% at n = 4.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 1. ~~Hand-analyze the smallest residual G2 run~~ done: it gave Lemmas Ω⁺ and Ψ⁺ (§2). Next, the smallest run still

@@ -1467,3 +1467,5 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   1,486 of 1,488. The commonest failure there is plain Ψ with (Ψ4) failing while (C) holds. **Lemma Ψ⁺⁺** (written, not
   yet refereed; ledger K4.ONE4.PSIPP) is Ψ with (C) in place of (Ψ4). It handles 809 more n = 4 runs with 0
   proof-step failures. Recount with first insertions in progress.
+- 22:40 UTC: recount after Ψ⁺⁺. At n = 4, written moves cover 90.1% of uncovered runs and written moves plus B₄ʷ
+  first-insertion steps 93.1%. 2,065 runs (6.9%) have only Lemma X's step verified ((Tb) 160, G2 673, q frozen 1,232).
