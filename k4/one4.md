@@ -334,12 +334,97 @@ missing. (a) and (b) together reach 100% at n = 3 and 90.8% at n = 4.
 
 (a) and (b) together reach 93.1% at n = 4.
 
+## 7. Lemma Ψᴿ: the falling chain with the realization hypothesis (written proof, 2026-11-28; not yet refereed)
+
+All 160 (Tb) runs of §6's class (c) have one shape. q sits at position 1, holds b_q, and Lemma Ψ's hypotheses (Ψ1)–(Ψ4)
+hold for x = q, but (Ψ5) fails: some agent of q's block that loses nothing from the move does not hold its top. (Ψ5)
+asks that such "detached" agents hold their tops, because Lemma Ψ's run ρ′ reorders the block: attached agents first,
+then moved blocks, then detached agents. If instead ρ′ keeps ρ's relative order after the chain, as in Lemma Ψᵘ, no
+condition on detached agents is needed: the picks argument works for any agent that comes after the chain. All that is
+needed is that this order is a legal run.
+
+Smallest case: n = 4, m = 7, sets [[0,2,3],[1,5,6],[2,3,4,6],[4,5,6]], vals [[2,3,4],[2,4,3],[2,8,3,4],[3,4,2]] (q = agent 2,
+a_q = good 3, b_q = good 6), one block, order (0, 2, 1, 3), picks (3, 5, 6, 4), junk {0, 1, 2}, agents 0 and 1 frozen, ω = 1.
+- Agent 3 is detached and holds 4, not its top 5. So (Ψ5) fails.
+- The order (q, 0, 1, 3) gives q → 3, 0 → 2, 1 → 5, 3 → 4. This is a run: 1's step is an insertion, and at that point
+  no unprocessed agent has lost a good. Then 3 has lost 5.
+- Upgrading agent 0 with {2, 0} gives junk {1, 6}, with q and 3 free. So ω = 0.
+
+**Lemma Ψᴿ.** Let P, x and the fall chain y₀, …, y_k be as in Lemma Ψ (`k4/c4one.md` §6). Suppose (Ψ1) and (Ψ2) hold,
+and
+- **(R)** the order "ρ's prefix before x's block β; x; y₀, …, y_k; every other agent in ρ's relative order" is a run
+  of Phase 1 in the general sense of `k4/c4.md` §1. That is, at each step where the processed agent has lost no good,
+  no unprocessed agent has lost a good.
+
+Then in this run ρ′, x takes a_x, each y_i takes g_i, and every other agent keeps its pick. Moreover:
+- **(Ψ)** if (Ψ3) and (Ψ4) also hold, the conclusion of Lemma Ψ holds: ω(P′) ≤ ω(P) − 1;
+- **(Ψ⁺⁺)** if (Ψ3) and (C) hold, the conclusion of Lemma Ψ⁺⁺ holds;
+- **(Ψ⁺)** if (C) holds, the conclusion of Lemma Ψ⁺ holds (y_k not upgraded);
+- **(Ψ_q)** if y_k = q and (Ψ3) fails, the conclusion of variant Ψ_q holds: ω(P′) ≤ ω(P) with q not frozen.
+
+*Proof. The picks.* The prefix is ρ's.
+- x is inserted at β's start, where ρ inserted β's leader. The same goods are taken, so the step is legal, and every
+  good of β's agents is available (B1). So x takes a_x.
+- Each y_i has lost Y_{y_i} (to x if i = 0, else to y_{i−1}), so its step is a P-step. At its turn the goods taken in
+  β are Y_{y₀}, …, Y_{y_i}, so it takes g_i, as in Lemma Ψ's Step 1.
+- Every later agent p takes Y_p, by induction along ρ′:
+  - *Y_p is available.* Before p, ρ′ has taken the prefix picks, a_x = Y_{y₀}, the g_i (Y_{y_{i+1}} for i < k, and g_k,
+    which is junk in P or Y_x), and the picks Y_z of earlier agents. None is Y_p, since p ≠ y_0, …, y_k and Y_p is
+    neither junk nor Y_x.
+  - *Every good h that p ranks above Y_p is taken.* In ρ, h was taken before p's turn by some z, with Y_z = h.
+    - z ≠ x, since by (Ψ1) no agent ranks Y_x above its pick.
+    - If z = y_i, then h = Y_{y_i} is taken in ρ′ by x or y_{i−1}, before every later agent.
+    - Otherwise z precedes p in ρ, so in ρ′ (relative order), and takes Y_z = h by induction.
+
+  (When p has no pick, the same argument shows all of R_p is taken.) Agents in later blocks are covered by the same
+  induction. Block boundaries play no role once (R) gives legality.
+
+*The state and the count.* The picks are exactly those of Lemma Ψ's Step 1, and the counts of Lemmas Ψ, Ψ⁺⁺, Ψ⁺ and
+variant Ψ_q use only those picks and their own count hypotheses, not (Ψ5). So each count goes through word for word:
+- replay ρ's upgrades;
+- upgrade y_k with {g_k, c} under (Ψ3);
+- count.
+∎
+
+As in Lemma Ψᵘ, (R) is a hypothesis about ρ and P, not derived. Lemma Ψᵘ is the same argument with one upgraded
+grabber u taking Y_x.
+
+**Checked** (`k4/one4_psi_r.py`; logs `results/k4_one4_psi_r_n3.log`, `results/k4_one4_psi_r_n4.log`). For every run
+that no written move of §2–§4 covers, and every agent as x, the script:
+- checks (Ψ1), (Ψ2) and the count hypotheses, then (R);
+- simulates ρ′ and checks the stated picks;
+- replays the upgrades and checks the ω drop (or q unfrozen for Ψ_q).
+
+There were **0 proof-step failures**. At n = 3 none of the 12 runs left qualifies (they stay with B₄ʷ, §5). At n = 4,
+of the 2,946 runs left:
+
+| class | Ψᴿ applies | of which §6 had only "key drops" | (R) fails | other hypotheses fail |
+|---|---|---|---|---|
+| (Tb) | **160** (Ψ) | 160 | 0 | 0 |
+| G2 | 426 (Ψ⁺) | 347 | 160 | 172 |
+| q frozen, (i)/(ii) of B₄ʷ fail | 88 (Ψ⁺) | 88 | 0 | 486 |
+| q frozen, no chain to r | 72 (28 Ψ, 44 Ψ_q) | 72 | 184 | 1,198 |
+| total | 746 | 667 | 344 | 1,856 |
+
+**Recount at n = 4** (one 4-good agent, LB's P-step key, every insertion sequence; 29,901 uncovered runs):
+- (a) written moves: 26,955 + 746 = **27,701 (92.6%)**;
+- (b) a B₄ʷ first-insertion step, checked per case, and no written move: 881 − 79 = 802;
+- (c) only Lemma X's step verified: 2,065 − 667 = **1,398 (4.7%)**. That is G2 326, q frozen with (i)/(ii) failing
+  486, and q frozen with no chain 586.
+
+(a) and (b) together reach 28,503 (95.3%). No run is left in class (Tb).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
-1. ~~Hand-analyze the smallest residual G2 run~~ done: it gave Lemmas Ω⁺ and Ψ⁺ (§2). Next, the smallest run still
-   residual after them (64 G2 and 12 q-frozen runs at n = 3). Original step: Find the insertion change that covers it (X′ says one exists) and
-   state the move as a lemma in the style of Ω/Ψ: hypotheses, the new run ρ′, the key drop. Check it with a script on
-   all 206 n = 3 G2 residuals, then on n = 4.
-2. The same for the 12 "q frozen, no chain to r" residuals.
-3. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
+Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
+q-frozen runs; Ψ⁺⁺ (§2) and Ψᴿ (§7) for the n = 4 runs with only a key step.
+
+1. **The 1,398 key-only n = 4 runs** (§7 recount): G2 326, q frozen with (i)/(ii) failing 486, q frozen with no chain 586.
+   - In 338 of them Ψᴿ's other hypotheses hold and only (R) fails (an insertion while an agent has lost a good).
+     Next: a version of Ψᴿ whose ρ′ lets such P-steps go first, with a hypothesis that keeps the picks argument.
+   - The rest need a move of another kind. Most are q frozen with q leading its block, where the move is the re-rooting
+     of §5.
+2. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
+3. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
+4. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
    residual class, followed by a proof that the classes are exhaustive.
