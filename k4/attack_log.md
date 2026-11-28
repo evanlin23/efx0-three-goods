@@ -1463,3 +1463,9 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   (1,015, checked per case) or lowers the key (2,740). The latter is only Lemma X's step verified, not a new lemma.
   Written moves or B₄ʷ steps now cover 100% (n = 3) and 90.8% (n = 4) of uncovered runs; the 2,740 key-only runs are
   the remaining proof targets (`k4/one4.md` §6).
+- 22:50 UTC: merged #197. In the n = 4 G2 and (Tb) runs where only Lemma X's step works, inserting q first lowers ω in
+  1,486 of 1,488. The commonest failure there is plain Ψ with (Ψ4) failing while (C) holds. **Lemma Ψ⁺⁺** (written, not
+  yet refereed; ledger K4.ONE4.PSIPP) is Ψ with (C) in place of (Ψ4). It handles 809 more n = 4 runs with 0
+  proof-step failures. Recount with first insertions in progress.
+- 22:40 UTC: recount after Ψ⁺⁺. At n = 4, written moves cover 90.1% of uncovered runs and written moves plus B₄ʷ
+  first-insertion steps 93.1%. 2,065 runs (6.9%) have only Lemma X's step verified ((Tb) 160, G2 673, q frozen 1,232).

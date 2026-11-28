@@ -110,6 +110,24 @@ By class at n = 4, Ω⁺/Ψ⁺ handle:
 Still residual at n = 3: 64 G2 runs and 12 "q frozen, no chain to r" runs. In the latter, q leads its block, so
 neither lemma applies with x = q.
 
+**Lemma Ψ⁺⁺** (written proof, 2026-11-28; not yet refereed). Assume Lemma Ψ's hypotheses (Ψ1), (Ψ2), (Ψ3) and (Ψ5),
+with (C) for the fall chain in place of (Ψ4). Then the conclusion of Lemma Ψ holds: ω(P′) ≤ ω(P) − 1.
+
+*Proof.* Lemma Ψ's Step 1 and Step 2, including y_k's upgrade with {g_k, c}, use neither (Ψ4) nor (C), so they stand.
+The count:
+- |J(P″)| = |J(P)| − 1, as in Lemma Ψ.
+- x had one slot (Ψ1) and loses at most it.
+- h gains one, by the argument of Lemma Ω⁺: the chain agents need only chain picks, h is off the chain, and nobody
+  else needs g by (C).
+- y_k is upgraded, so it has no slot, and it had none in P (frozen).
+- The other chain agents were frozen in P, so they can only gain.
+- NA(P″) ⊆ NA(P), so no one else loses a slot.
+
+So S(P″) ≥ S(P), ω(P″) ≤ ω(P) − 1, and further envy-free upgrades never raise ω. ∎
+
+It handles no run at n = 3 and 809 at n = 4 (789 G2, 20 q frozen with (i)/(ii) failing), with 0 proof-step failures
+(`k4/one4_omega_plus.py`, which now tries (C) also when (Ψ3) holds and (Ψ4) fails; `results/k4_one4_omega_plus_n4.log`).
+
 ## 3. What is left at n = 3 after Ω⁺ and Ψ⁺ (2026-11-28 17:40 UTC)
 
 There are 76 residual runs on 76 distinct profiles (12 + 64). For each, every EFX₀ allocation was enumerated by brute
@@ -307,6 +325,14 @@ n = 3 and n = 4, every uncovered run has one of:
 (c) is just Lemma X's own step, verified by computation; Lemma X was already known to hold on these data. So (c) adds
 no proof, only a map: these 2,740 runs (9.2% of the uncovered n = 4 runs) are where structural lemmas are still
 missing. (a) and (b) together reach 100% at n = 3 and 90.8% at n = 4.
+
+**After Lemma Ψ⁺⁺** (§2; rerun 22:38 UTC, `results/k4_one4_firstins_n4.log`):
+- (a): 26,955 of the 29,901 uncovered n = 4 runs (90.1%);
+- (b): 881 (G2 85, q frozen no chain 796);
+- (c): 2,065 runs (6.9%): (Tb) 160, G2 673, q frozen with (i)/(ii) failing 574, q frozen no chain 658;
+- nothing: 0.
+
+(a) and (b) together reach 93.1% at n = 4.
 
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 

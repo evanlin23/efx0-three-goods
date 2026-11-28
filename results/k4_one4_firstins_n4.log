@@ -1,8 +1,8 @@
 $ python3 k4/one4_firstins.py results/k4_certs_4_n4_1.json.gz
   ('(Tb)', 'key drops') 160
-  ('G2', 'B4w') 219
-  ('G2', 'key drops') 1328
-  ('q frozen, (i)/(ii) of B4w fail', 'key drops') 594
+  ('G2', 'B4w') 85
+  ('G2', 'key drops') 673
+  ('q frozen, (i)/(ii) of B4w fail', 'key drops') 574
   ('q frozen, no chain to r', 'B4w') 796
   ('q frozen, no chain to r', 'key drops') 658
-  total by outcome: {'key drops': 2740, 'B4w': 1015}
+  total by outcome: {'key drops': 2065, 'B4w': 881}

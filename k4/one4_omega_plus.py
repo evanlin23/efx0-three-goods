@@ -5,6 +5,7 @@ a run of Phase 1 with the rotated picks, replays the upgrades, and checks omega'
 replaced, by source substitution.  Ψ⁺: Lemma Ψ (the falling chain) with (Ψ3) (y_k upgrades) and (Ψ4) replaced by
 (Ψ3⁺), the same compensation condition (x needs, besides a_x, a good g picked by an agent off the fall chain, not
 upgraded, needed by no agent other than x); y_k is not upgraded, and the check verifies omega' <= omega - 1 directly.
+Ψ⁺⁺: Lemma Ψ with its upgrade of y_k (Ψ3) kept and (Ψ4) replaced by the same condition (C).
 Run on the residual cases of k4/one4_residual.py (no proved move applies).
     python3 k4/one4_omega_plus.py FILE [--general]"""
 import os, sys, re, json, gzip, types, collections
@@ -24,11 +25,12 @@ NEW = """    _oth = [i for i in range(n) if i != x and i not in upg and Y[i] != 
 assert OLD in SRC
 src = SRC.replace(OLD, NEW).replace("if __name__ == '__main__':", "if False:")
 PSI_OLD1 = """    if psi_q and yk != q: return 'Psi3 fails: the last agent of the chain has no envy-free pair'"""
-PSI_NEW1 = """    plus = (not cands) and any(g != a_x and any(Y[h] == g and h not in chain and h not in upg and h != x for h in range(n))
-                               and not any(g in above(i) for i in range(n) if i != x and i not in upg) for g in above(x))
+PSI_NEW1 = """    plusc = any(g != a_x and any(Y[h] == g and h not in chain and h not in upg and h != x for h in range(n))
+                and not any(g in above(i) for i in range(n) if i != x and i not in upg) for g in above(x))
+    plus = (not cands) and plusc
     if psi_q and yk != q and not plus: return 'Psi3 fails: the last agent of the chain has no envy-free pair'"""
 PSI_OLD2 = """    if any(Y[yk] in above(i) for i in range(n) if i not in chain and i != x and i not in upg): return 'Psi4 fails'"""
-PSI_NEW2 = """    if not plus and any(Y[yk] in above(i) for i in range(n) if i not in chain and i != x and i not in upg): return 'Psi4 fails'"""
+PSI_NEW2 = """    if not plusc and any(Y[yk] in above(i) for i in range(n) if i not in chain and i != x and i not in upg): return 'Psi4 fails'"""
 PSI_OLD3 = """    if psi_q:
         w1 = st.omega(); fin = T.upgrades(st, 2); w2 = fin.omega()"""
 PSI_NEW3 = """    if plus:
@@ -37,7 +39,9 @@ PSI_NEW3 = """    if plus:
         return 'Psi+ hypotheses hold; omega drops (fall chain of %d)' % len(chain)
     if psi_q:
         w1 = st.omega(); fin = T.upgrades(st, 2); w2 = fin.omega()"""
-for o_, n_ in ((PSI_OLD1, PSI_NEW1), (PSI_OLD2, PSI_NEW2), (PSI_OLD3, PSI_NEW3)):
+PSI_OLD4 = """    return 'Psi hypotheses hold; omega drops (fall chain of %d)' % len(chain)"""
+PSI_NEW4 = """    return ('Psi++ hypotheses hold; omega drops (fall chain of %d)' if plusc and not plus else 'Psi hypotheses hold; omega drops (fall chain of %d)') % len(chain)"""
+for o_, n_ in ((PSI_OLD1, PSI_NEW1), (PSI_OLD2, PSI_NEW2), (PSI_OLD3, PSI_NEW3), (PSI_OLD4, PSI_NEW4)):
     assert o_ in src, o_[:60]
     src = src.replace(o_, n_)
 M = types.ModuleType('c4omega_plus'); M.__file__ = O.__file__
@@ -59,6 +63,7 @@ def verdict(l, relax):
     for x in range(n):
         v = M.check_psi(l, x)
         if v.startswith('Psi+ hypotheses hold'): return 'omega drops [Psi+, x = %d]' % x
+        if v.startswith('Psi++ hypotheses hold'): return 'omega drops [Psi++, x = %d]' % x
         if 'PROOF' in v: best = 'PROOF FAILS [Psi+]: %s' % v
     return best or 'no x'
 
@@ -74,7 +79,7 @@ if __name__ == '__main__':
         for res in pool.imap_unordered(R.residual, cs):
             for cls, l in res:
                 v1 = verdict(l, False); v2 = verdict(l, True)
-                T[(cls, 'Omega+ or Psi+:', v1.split(' [')[0] + (' via Psi+' if 'Psi+' in v1 else ''))] += 1
+                T[(cls, 'Omega+ or Psi+ or Psi++:', v1.split(' [')[0] + (' via Psi++' if 'Psi++' in v1 else (' via Psi+' if 'Psi+' in v1 else '')))] += 1
                 T[(cls, 'Omega without (H3) at all:', v2.split(':')[0].split(' [')[0])] += 1
                 if v1.startswith('PROOF') and shown < 3: print('PROOF FAILURE', l[:300], v1); shown += 1
     for k in sorted(T, key=str): print(' ', k, T[k])
