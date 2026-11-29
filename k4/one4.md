@@ -867,6 +867,65 @@ runs of §3 and §5, which earlier needed a B₄ʷ re-rooting, are instances of 
 runs left are all key-only (8 with (i)/(ii) failing and 20 with no chain to r), and no run is left whose only move is a
 B₄ʷ step.
 
+## 14. Toward exhaustiveness: the entry lemma (2026-11-29; written proof, not yet refereed)
+
+The catalogue of §2–§13 proves Lemma X run by run. A proof for every n needs the converse: every uncovered run satisfies
+the hypotheses of some move. This section proves the first step of that, the existence of a starting agent.
+
+**Lemma (entry).** Let P be the state after a run ρ of Phase 1 and envy-free upgrades. Suppose:
+- the instance has at most one 4-good agent q;
+- ω(P) ≥ 1;
+- none of Theorems A₄ and A₄ᵀ (`k4/c4.md` §3–§4b) applies to P.
+
+Then F ≠ ∅, and every need chain from a frozen agent ends at a terminal t (free, not upgraded) with N_t ≠ ∅. So, for
+every such t, either:
+- **(e1)** t has no pick, which is the setting of (Δ1) with u = t; or
+- **(e2)** t holds a good Y_t below its top, and no agent outside U ranks Y_t above its Phase 1 pick. If no upgraded
+  agent does either, this is (Ψ1) for x = t. Otherwise every agent ranking Y_t above its pick is upgraded, which is the
+  setting of (Ψᵘ1).
+
+*Proof.* *F ≠ ∅.* Suppose F = ∅.
+- If q is not exposed, then no 4-good agent is exposed, and Theorem A₄ says r is a valid owner except in LB⁺'s bad
+  case. That case needs k* ∈ F, by its condition (1).
+- If q is exposed, then q ∉ F = ∅, so q ∈ T, and q is the only exposed 4-good agent. Theorem A₄ᵀ says r is a valid
+  owner except in (Tc) or (Tb). (Tc) needs ℓ_q ∈ E_r ∩ F, and (Tb) needs k* ∈ E_r ∩ F.
+
+Either way a theorem applies, against the hypothesis. So F ≠ ∅.
+
+*The chain ends.* Take x ∈ F. By (A4) of `k4/c4.md` §1 there is a need chain x = x₀, x₁, …, x_s with x_s ∈ T and
+Y_{x_{s−1}} ∈ N_{x_s}. So t := x_s needs a good, N_t ≠ ∅. If t has a pick, the goods of N_t are ranked above it, so
+Y_t is below t's top. Since t ∈ T, Y_t ∉ NA, which means no agent outside U ranks Y_t above its pick. ∎
+
+So every uncovered run has an entry: a terminal that needs something. Theorems B₄, B₄ʷ and A₄⁺ are not used. The
+uncovered runs of the data are those where none of the five theorems applies, so the lemma covers them a fortiori.
+
+**Checked** (`k4/one4_entry.py`; logs `results/k4_one4_entry_n3.log`, `results/k4_one4_entry_n4.log`, and n = 5 in
+`results/k4_one4_entry_n5.log`). In every uncovered run:
+- F ≠ ∅;
+- every frozen agent has a need chain to a terminal;
+- every chain end needs a good.
+
+There were 0 violations: 2,134 runs at n = 3 and 29,901 at n = 4. By kind of entry at n = 4:
+- (e2) with (Ψ1): 28,961 runs;
+- (e2) with upgraded grabbers only: 560;
+- (e1): 380.
+
+Each run had entries of one kind only. Lemma Δ handles 372 of the 380 (e1) runs, and Ψᵘ or Ψᵘ_q handles many of the
+upgraded-grabber ones (§12).
+
+**What the lemma leaves open.** From the entry t, the remaining case analysis has two steps:
+1. The fall chain from x = t must satisfy (Ψ2) in the weak form of §11. The ways this fails, as seen in the checkers'
+   failure messages (not yet tallied by entry):
+   - a chain agent is upgraded;
+   - the chain returns to an earlier agent;
+   - the chain reaches a good that is an upgraded agent's second good;
+   - a chain agent before the last is free.
+2. One of the count hypotheses of §2–§13 must hold. The 28 runs left at n = 4 and 20,429 at n = 5 are exactly where
+   both steps fail for every entry.
+
+Proving that step 1 or step 2 succeeds for some entry, or for some agent on the way, is the exhaustiveness problem in
+its sharpest form.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -877,7 +936,9 @@ for the n = 4 runs with only a key step.
    and 20 with no chain to r. Most have a free chain agent before the last. n = 3 is fully covered (§13).
 2. **The 20,429 n = 5 runs with no written move** (§12), led by q frozen with (i)/(ii) failing (9,684). Start from
    the smallest run of each class in `results/k4_one4_coverage_n5_sec13.log`.
-3. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
-4. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
-5. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
+3. **Exhaustiveness** (§14): the entry lemma gives a terminal t that needs a good in every uncovered run. Next:
+   classify how the fall chain from t can fail (Ψ2), and show that each failure hands a move to another agent.
+4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
+5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
+6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
    residual class, followed by a proof that the classes are exhaustive.

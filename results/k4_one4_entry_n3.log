@@ -1,0 +1,8 @@
+$ python3 k4/one4_entry.py results/k4_certs_3.json.gz
+    ('(Tb)', 'below top, (Psi1)') 512
+    ('(Tc)', 'below top, (Psi1)') 388
+    ('G2', 'below top, (Psi1)') 1038
+    ('G2', 'below top, upgraded grabbers only') 64
+    ('q frozen, (i)/(ii) of B4w fail', 'below top, (Psi1)') 12
+    ('q frozen, no chain to r', 'below top, (Psi1)') 120
+  uncovered runs: 2134  violations of the entry lemma: 0
