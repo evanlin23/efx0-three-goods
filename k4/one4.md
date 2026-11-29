@@ -780,22 +780,26 @@ first-insertion search is made here.
 
 | n | uncovered runs | refereed moves | all written moves | proof-step failures | log |
 |---|---|---|---|---|---|
-| 3 | 2,134 | 1,916 (89.8%) | 2,122 (99.4%) | 0 | `results/k4_one4_coverage_n3.log` |
-| 4 | 29,901 | 24,058 (80.5%) | 29,761 (99.5%) | 0 | `results/k4_one4_coverage_n4.log` |
-| 5 | 732,666 | 589,765 (80.5%) | **710,877 (97.0%)** | 0 | `results/k4_one4_coverage_n5.log` |
+| 3 | 2,134 | 1,916 (89.8%) | 2,122 (99.4%); with §13: **2,134 (100%)** | 0 | `results/k4_one4_coverage_n3.log` |
+| 4 | 29,901 | 24,058 (80.5%) | 29,761 (99.5%); with §13: **29,873 (99.9%)** | 0 | `results/k4_one4_coverage_n4_sec11.log`, `results/k4_one4_coverage_n4.log` |
+| 5 | 732,666 | 589,765 (80.5%) | 710,877 (97.0%); with §13: **712,237 (97.2%)** | 0 | `results/k4_one4_coverage_n5.log`, `results/k4_one4_coverage_n5_sec13.log` |
 
 The n = 5 runs come from the 1,735 certified n = 5 cores with one 4-good agent (`results/k4_certs_5_n4_1.json.gz`). No
 class reached the 100,000-line cap of k4/c4check.c. With the catalogue through §10 only, n = 5 was at 693,439 (94.6%)
 (`results/k4_one4_coverage_n5_sec10.log`). §11's relaxations take 17,438 more.
 
-**What is left at n = 5:** 21,789 runs (3.0%):
+**What is left at n = 5** (after §13): 20,429 runs (2.8%):
 
 | class | runs |
 |---|---|
 | (Tb) | 3,423 |
 | G2 | 3,766 |
-| q frozen, (i)/(ii) of B₄ʷ failing | 9,768 |
-| q frozen, no chain to r | 4,832 |
+| q frozen, (i)/(ii) of B₄ʷ failing | 9,684 |
+| q frozen, no chain to r | 3,556 |
+
+The checker scripts are extended section by section, and the per-lemma logs (`results/k4_one4_psi_r_n*.log`,
+`results/k4_one4_psi_u_n*.log`) are regenerated with each extension. The counts quoted in the ledger rows are as of each
+row's date. Earlier versions of the logs are in git history.
 
 (Tc) is fully covered. The smallest run with no written move in each class is printed at the end of the log. For
 example, the (Tb) one is n = 5, m = 8, sets [[0,2,3],[1,3,6,7],[2,5,7],[4,5,6],[4,6,7]],
@@ -811,20 +815,68 @@ two things:
 The second is the main open problem. The share covered does not fall much from n = 4 to n = 5 (99.5% → 97.0%), so the
 catalogue seems to be converging, not growing a new tail at each n.
 
+## 13. Variants Ψᵘ_q and Ψᶠ_q: q unfreezes with ω not rising (2026-11-29; written proofs, not yet refereed)
+
+In 40 of the 68 key-only n = 4 runs of §11, the working first insertion keeps ω and unfreezes q. These are the Ψ_q-type
+variants of Ψᵘ and Ψᶠ: the agent that gains a slot from the move is q, so key(τ) = (ω, q frozen, −pos(q)) drops in its
+second component.
+
+**Variant Ψᵘ_q.** Assume Lemma Ψᵘ's hypotheses (§4, with (R) or (R\*) as in §11) except (Ψ3) and (Ψ4), and assume y_k = q.
+Do not upgrade y_k. Then ω(P″) ≤ ω(P), and q, frozen in P, is free in P″.
+
+*Proof.* The picks and the replay of ρ's upgrades except u's are Lemma Ψᵘ's; NA(P″) ⊆ NA(P) as there. Counting:
+- *Junk:* J(P″) = (J(P) ∪ {g_u, Y_u}) ∖ {g_k}, since u's base returns and y_k takes the junk g_k. So the junk count
+  rises by 1.
+- *u* had no slot (upgraded). It now holds Y_x, which nobody needs (Lemma Ψᵘ): **+1**.
+- *q = y_k* was frozen (Ψ2) and now holds g_k, which nobody needs:
+  - g_k is junk in P, so no other agent needs it (I2);
+  - the chain agents need only chain picks;
+  - x and u hold their tops.
+
+  **+1**, and q is free.
+- *x* may lose its slot: **−1** at most.
+- *The other chain agents* were frozen and cannot lose. Since NA(P″) ⊆ NA(P), nobody else loses a slot.
+
+So S(P″) ≥ S(P) + 1 and ω(P″) ≤ ω(P). Envy-free upgrades never raise ω and never freeze an agent, since NA only
+shrinks. So key(P′) < key(P). ∎
+
+**Variant Ψᶠ_q.** Assume Lemma Ψᶠ's hypotheses (§11) with (C) and (X) replaced by: k ≥ 1 and y_{k−1} = q. Then
+ω(P″) ≤ ω(P), and q, frozen in P, is free in P″.
+
+*Proof.* Lemma Ψᶠ's picks, upgrades and NA(P″) ⊆ NA(P) stand. Counting:
+- the junk count falls by 1 (y_k's upgrade);
+- y_k: −1 at most;
+- y_{k−1} = q: it holds Y_{y_k}, which nobody needs (y_k is upgraded, (Ψ4), and no earlier chain agent ranks it above
+  its new good): **+1**, and q is free;
+- x: −1 at most;
+- nobody else loses.
+
+So S(P″) ≥ S(P) − 1 and ω(P″) ≤ ω(P), and key(P′) < key(P) as before. ∎
+
+**Checked** (`k4/one4_psi_u.py`, `k4/one4_psi_r.py`, `k4/one4_coverage.py`; 0 proof-step failures). At n = 4 the two
+variants cover 40 of the 68 key-only runs: 16 by Ψᵘ_q and 24 by Ψᶠ_q. They also cover the 72 runs that had only a B₄ʷ
+step.
+
+**At n = 3, every uncovered run now has a written move** (`results/k4_one4_coverage_n3.log`, 2,134 of 2,134). The 12 q-flat
+runs of §3 and §5, which earlier needed a B₄ʷ re-rooting, are instances of Ψᶠ_q.
+- Smallest case: n = 3, m = 6, sets [[0,2,4,5],[1,3,5],[3,4,5]], vals [[3,5,7,6],[2,3,4],[3,4,2]], order (0, 2, 1).
+- Take x = 2. The fall chain is y₀ = q (to 5) and y₁ = 1 (to Y_x = 3), where y₁ is free in P.
+- The run (2, q, 1), with agent 1 upgraded to {3, 1}, gives ω 2 → 1 and q free.
+
+**Recount at n = 4** (`results/k4_one4_coverage_n4.log`): written moves cover **29,873 of 29,901 (99.9%)**. The 28
+runs left are all key-only (8 with (i)/(ii) failing and 20 with no chain to r), and no run is left whose only move is a
+B₄ʷ step.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
 q-frozen runs; Ψ⁺⁺ (§2), Ψᴿ (§7), Ψ⁰ (§8), Ψᵈ (§9), Δ (§10) and Ψᶠ with the weak (Ψ2) and Ψᵘ under (R\*) (§11)
 for the n = 4 runs with only a key step.
 
-1. **The 68 key-only n = 4 runs** (§11 recount), all with q frozen: 20 with (i)/(ii) of B₄ʷ failing and 48 with no
-   chain to r. Written moves now cover 99.5% at n = 4 (§11) and 97.0% at n = 5 (§12).
-   - Before Ψᶠ these were 428 runs: 114 with (i)/(ii) failing and 314 with no chain to r. G2 and (Tb) were done
-     (Ψᴿ, Ψ⁰ and Ψᵈ), and Lemma Δ had taken 372 of the (i)/(ii) runs.
-   - 40 of the 68 lower the key by unfreezing q with ω equal: Ψ_q-type variants of Ψᵘ and Ψᶠ are the next step.
-   - The other 28 have a free chain agent before the last.
-2. **The 21,789 n = 5 runs with no written move** (§12), led by q frozen with (i)/(ii) failing (9,768). Start from
-   the smallest run of each class in `results/k4_one4_coverage_n5.log`.
+1. **The 28 n = 4 runs with no written move** (§13 recount), all key-only with q frozen: 8 with (i)/(ii) of B₄ʷ failing
+   and 20 with no chain to r. Most have a free chain agent before the last. n = 3 is fully covered (§13).
+2. **The 20,429 n = 5 runs with no written move** (§12), led by q frozen with (i)/(ii) failing (9,684). Start from
+   the smallest run of each class in `results/k4_one4_coverage_n5_sec13.log`.
 3. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 4. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 5. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
