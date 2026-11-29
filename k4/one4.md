@@ -663,19 +663,119 @@ There were **0 proof-step failures**. At n = 4, Lemma Δ applies to 372 runs, al
 
 (a) and (b) together reach 29,473 (98.6%).
 
+## 11. Lemma Ψᶠ: the fall chain whose last agent is free, across blocks (2026-11-29; written proof, not yet refereed)
+
+**Chains across blocks.** Under the realization (R) or (R\*) of §7, (Ψ2)'s "every y_i lies in β" can be weakened to
+"no y_i is processed before β". §7's picks argument uses β only in its first step: x, inserted at β's start, takes a_x.
+That step needs only that a_x = Y_{y₀} is not a prefix pick, which holds when y₀ is not processed before β. After x,
+each y_i has lost its pick, so its step is a P-step whatever its block. The counts of Ψ, Ψ⁺⁺, Ψ⁺, Ψ⁰ and Ψ_q never use
+blocks. So Lemmas Ψᴿ and Ψ⁰ hold with this weaker (Ψ2), and `k4/one4_psi_r.py` now checks that form.
+
+**The free last agent.** In many of the 428 key-only runs left after Lemma Δ, the working first insertion is a plain
+fall chain from x = z ≠ q:
+- z takes its top;
+- the holder of that top falls to the next agent's pick;
+- that agent falls to junk.
+
+Lemma Ψ fails there only because the last chain agent y_k was *free* in P, while (Ψ2) asks every chain agent to be
+frozen. Upgrading y_k then costs y_k's slot, so with (Ψ3) and (Ψ4) alone the count is even. The compensation (C)
+supplies the missing slot.
+
+Smallest case: n = 4, m = 7, sets [[0,2,5],[1,5,6],[2,3,4,6],[3,4,6]], vals [[2,3,4],[2,4,3],[7,3,5,6],[2,3,4]] (q = agent 2),
+one block, order (3, 1, 2, 0).
+- Picks: 3 → 6, 1 → 5, q → 2, 0 → 0. Junk {1, 3, 4}. Agents 1 and q are frozen, because agent 0 needs both 5 and 2.
+  ω = 1.
+- With x = 0, the fall chain is y₀ = 1 (to 6) and y₁ = 3 (to junk 4). Agent 3 is free in P.
+- (C) holds through h = q: x needs 2 = Y_q, and nobody else does.
+
+**Lemma Ψᶠ.** Let P, x and the fall chain y₀, …, y_k be as in Lemma Ψ. Assume:
+- (Ψ1);
+- (Ψ2) in the weak form above, except that y_k may be free in P. So:
+  - no y_i is processed before β;
+  - no y_i is upgraded;
+  - the chain never returns and never reaches x;
+  - y₀, …, y_{k−1} are frozen in P.
+- (Ψ3) and (Ψ4);
+- either (C), or k ≥ 1 and **(X)**: in P no agent other than x and the y_i needs a_x, and no y_i with i < k ranks a_x
+  above g_i;
+- the realization (R\*) of §7.
+
+Then the run ρ′ of §7, ρ's upgrades, and y_k's upgrade with {g_k, c} reach P″ with ω(P″) ≤ ω(P) − 1. Further
+envy-free upgrades never raise ω.
+
+*Proof.* The picks are §7's: its argument does not use that the y_i are frozen. Then:
+- *NA only shrinks.* x needs nothing. y_i (i < k) needs only goods in {Y_{y₀}, …, Y_{y_i}}, which are picks of the
+  frozen y₀, …, y_{k−1}, so they lie in NA(P). y_k is upgraded and needs nothing. Everyone else keeps its pick and its
+  needs. So NA(P″) ⊆ NA(P), and ρ's upgrades and y_k's upgrade are valid as in Lemma Ψ.
+- *Junk:* |J(P″)| = |J(P)| − 1, as in Lemma Ψ.
+- *y_k* had at most one slot in P and has none in P″ (upgraded): **−1** at most.
+- *k ≥ 1:*
+  - y_{k−1} was frozen in P. In P″ it holds Y_{y_k}, which nobody needs:
+    - y_k is upgraded;
+    - no y_j with j < k − 1 ranks Y_{y_k} above g_j;
+    - by (Ψ4), no other agent does.
+
+    So it gains: **+1**.
+  - x may lose its slot: **−1** at most.
+- *k = 0:* x holds a_x = Y_{y₀}. y₀ is upgraded, and (Ψ4) says no other agent needs a_x. So x keeps its slot.
+- *Under (X), x keeps its slot*: off-chain agents do not need a_x, the y_i with i < k do not rank it above their new
+  goods, and y_k is upgraded.
+- *Under (C), h* gains one, as in Lemma Ω⁺: **+1**.
+- *Everyone else* keeps its base. NA(P″) ⊆ NA(P), so no one else loses a slot.
+
+Adding up the slot changes:
+- with (C) and k ≥ 1: −1 + 1 − 1 + 1 = 0;
+- with (C) and k = 0: −1 + 0 + 1 = 0;
+- with (X) and k ≥ 1: −1 + 1 + 0 = 0.
+
+So S(P″) ≥ S(P) and ω(P″) ≤ ω(P) − 1. ∎
+
+With neither (C) nor (X), the count can come out even. For k ≥ 1, y_k's lost slot is balanced by y_{k−1}'s gain, but
+x may lose its slot. For k = 0, y₀'s lost slot is not balanced at all.
+
+**Lemma Ψᵘ under (R\*).** Lemma Ψᵘ (§4) holds with (R) weakened to (R\*): some legal order of the other agents in which
+z comes before p whenever p ranks Y_z above Y_p. Ψᵘ's picks argument goes through along that order:
+- for every p ≠ u, each good h that p ranks above Y_p was taken in ρ by some w with Y_w = h, and:
+  - w ≠ x: only u ranks Y_x above its pick;
+  - w ≠ u: no agent other than u ranks Y_u above its pick;
+  - if w is a chain agent, h is taken by x or by the chain;
+  - otherwise w precedes p;
+- u takes its top Y_x, which no one else takes. The y_i take chain picks and the junk g_k ≠ Y_x, and every other agent
+  takes its own pick.
+
+The count is unchanged. `k4/one4_psi_u.py` now tries (R\*) when (R) fails.
+
+**Checked** (`k4/one4_psi_r.py`, `k4/one4_psi_u.py`, `k4/one4_coverage.py`; logs `results/k4_one4_psi_r_n4.log`,
+`results/k4_one4_psi_u_n4.log`, `results/k4_one4_coverage_n4.log`). There were 0 proof-step failures.
+- On the 428 key-only runs left after Lemma Δ:
+  - the weak (Ψ2) with Ψᶠ covers 312: 94 with (i)/(ii) failing and 218 with no chain to r;
+  - Ψᵘ under (R\*) covers 48 more.
+- Over all n = 4 runs they also cover 584 of the 656 runs that had only a B₄ʷ step.
+
+**Recount at n = 4** (`results/k4_one4_coverage_n4.log`; 29,901 uncovered runs):
+- (a) written moves: **29,761 (99.5%)**;
+- (b) a B₄ʷ first-insertion step and no written move: 72, all with q frozen and no chain to r;
+- (c) only Lemma X's step verified: **68**. That is 20 with (i)/(ii) failing and 48 with no chain to r.
+
+(a) and (b) together reach 29,833 (99.8%). Of the 68 key-only runs, 40 lower the key by unfreezing q while ω stays
+equal. The rest have a free chain agent before the last. The 40 unfreezing runs look like the Ψ_q-type variants of Ψᵘ
+and Ψᶠ: y_k = q, or the chain passes through q, with no upgrade of y_k.
+
+At n = 3: 2,122 of 2,134 (99.4%), unchanged (`results/k4_one4_coverage_n3.log`). The 12 left are the q-flat runs of §5,
+which have B₄ʷ steps.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
-q-frozen runs; Ψ⁺⁺ (§2), Ψᴿ (§7), Ψ⁰ (§8), Ψᵈ (§9) and Δ (§10) for the n = 4 runs with only a key step.
+q-frozen runs; Ψ⁺⁺ (§2), Ψᴿ (§7), Ψ⁰ (§8), Ψᵈ (§9), Δ (§10) and Ψᶠ with the weak (Ψ2) and Ψᵘ under (R\*) (§11)
+for the n = 4 runs with only a key step.
 
-1. **The 428 key-only n = 4 runs** (§10 recount), all with q frozen: 114 with (i)/(ii) of B₄ʷ failing and 314 with no
-   chain to r. G2 and (Tb) are done (Ψᴿ, Ψ⁰ and Ψᵈ), and Lemma Δ took 372 of the (i)/(ii) runs.
-   - The 800 key-only q-frozen runs: over every x, Ψ fails at (Ψ1) (some agent ranks Y_x above its pick) or at (Ψ2)
-     (the chain leaves the block, or a chain agent is free). Only 10 of the q-frozen runs left, B₄ʷ ones included, get
-     as far as the count.
-   - Before Lemma Δ, q held its top in 610 of the 800 (so Ψ with x = q was out). Of the 314 no-chain runs, 204 have q
-     holding its top (180 with q leading its block), and 110 have q below its top. A move for these needs x ≠ q or a
-     re-rooting (§5), and the re-rooting is not yet a lemma.
+1. **The 68 key-only n = 4 runs** (§11 recount), all with q frozen: 20 with (i)/(ii) of B₄ʷ failing and 48 with no
+   chain to r. Written moves now cover 99.5% at n = 4 (§11) and are being checked at n = 5 (§12).
+   - Before Ψᶠ these were 428 runs: 114 with (i)/(ii) failing and 314 with no chain to r. G2 and (Tb) were done
+     (Ψᴿ, Ψ⁰ and Ψᵈ), and Lemma Δ had taken 372 of the (i)/(ii) runs.
+   - 40 of the 68 lower the key by unfreezing q with ω equal: Ψ_q-type variants of Ψᵘ and Ψᶠ are the next step.
+   - The other 28 have a free chain agent before the last.
 2. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 3. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 4. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every

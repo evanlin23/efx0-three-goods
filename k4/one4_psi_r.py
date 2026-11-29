@@ -5,12 +5,14 @@ is a run of Phase 1 (at each step where the processed agent has lost no good, no
 The lemma's Step 1 is Lemma Ψᵘ's picks argument with no grabber; its count is Lemma Ψ's (variant 'Psi'), Lemma Ψ⁺⁺'s
 ((Ψ4) replaced by (C), variant 'Psi++'), Lemma Ψ⁺'s ((Ψ3)/(Ψ4) replaced by (C), y_k not upgraded, variant 'Psi+') or
 Lemma Ψ_q's (y_k = q, no (Ψ3)/(Ψ4), y_k not upgraded, q ends unfrozen, variant 'Psi_q'), or Lemma Ψ⁰'s
-(k4/one4.md §8: no agent off the chain needs a_x in P and no y_i ranks a_x above g_i; y_k not upgraded, variant 'Psi0').
+(k4/one4.md §8: no agent off the chain needs a_x in P and no y_i ranks a_x above g_i; y_k not upgraded, variant 'Psi0'),
+or Lemma Ψᶠ's (k4/one4.md §11: y_k free in P, with (Ψ3), (Ψ4) and (C) ('Psi++f') or k >= 1 and (X) ('Psi-f0')).
 
 Hypotheses checked at the state P of a run ρ (LB's key, as written by k4/c4check.c -X -Y KCASE lines):
   (Ψ1)  x not upgraded, Y_x below a_x, no agent other than x ranks Y_x above its Phase 1 pick;
-  (Ψ2)  the fall chain y_0 (holder of a_x), ..., y_k lies in β, is never upgraded, is frozen in P, never returns and
-        never reaches x; g_k is junk in P or equals Y_x;
+  (Ψ2)  the fall chain y_0 (holder of a_x), ..., y_k has no agent processed before β (k4/one4.md §11; ANY_BLOCK = False
+        restores "lies in β"), is never upgraded, is frozen in P (except y_k under Lemma Ψᶠ), never returns and never
+        reaches x; g_k is junk in P or equals Y_x;
   count hypotheses of the variant;  (R), or else (R*): some order of the other agents makes "prefix, x, y_0..y_k, that
         order" a run of Phase 1, and puts z before p whenever p ranks Y_z above Y_p (found by depth-first search).
 What the script then CHECKS (it does not assume): ρ' gives the picks x -> a_x, y_i -> g_i, everyone else unchanged;
@@ -26,6 +28,8 @@ from one4_psi_u import run_auto
 
 
 STAR = True   # also try (R*) when (R) fails
+FREE_LAST = True   # Lemma Ψᶠ: the last chain agent may be free in P
+ANY_BLOCK = True   # chain agents may lie in later blocks (not processed before x's block)
 
 
 def rstar_order(I, head, rest, above, Y):
@@ -63,10 +67,12 @@ def check(line, x):
     if ax not in holder: return 'Psi2 fails: nobody holds a_x'
     NA = set().union(*[above(i) for i in range(n) if i not in upg])
     # (Ψ2)
-    chain, cur = [], holder[ax]
+    chain, cur = [], holder[ax]; freec = []
     while True:
-        if cur in chain or cur == x or cur in upg or blocks[cur] != blocks[x]: return 'Psi2 fails'
-        if Y[cur] not in NA: return 'Psi2 fails: chain agent free'
+        if cur in chain or cur == x or cur in upg or (blocks[cur] < blocks[x] if ANY_BLOCK else blocks[cur] != blocks[x]): return 'Psi2 fails'
+        if Y[cur] not in NA:
+            if not FREE_LAST: return 'Psi2 fails: chain agent free'
+            freec.append(cur)
         chain.append(cur)
         gone = {Y[z] for z in chain}
         g = next((h for h in I.ord[cur] if h not in gone), None)
@@ -84,7 +90,13 @@ def check(line, x):
     gs = [Y[chain[i_ + 1]] for i_ in range(len(chain) - 1)] + [gk]
     psi0 = (not any(ax in above(i) for i in range(n) if i not in chain and i != x and i not in upg)
             and not any(ax in I.ord[z][:I.rank[z][g_]] for z, g_ in zip(chain, gs)))
-    if cands and psi4: var = 'Psi'
+    if freec:
+        if freec != [chain[-1]]: return 'Psi2 fails: a chain agent other than the last is free'
+        keepx = (not any(ax in above(i) for i in range(n) if i not in chain and i != x and i not in upg)
+                 and not any(ax in I.ord[z][:I.rank[z][g_]] for z, g_ in zip(chain[:-1], gs[:-1])))
+        if not (cands and psi4 and (C or (keepx and len(chain) >= 2))): return 'count hypotheses fail (free y_k)'
+        var = 'Psi++f' if C else 'Psi-f0'
+    elif cands and psi4: var = 'Psi'
     elif cands and C: var = 'Psi++'
     elif C: var = 'Psi+'
     elif psi0: var = 'Psi0'
@@ -112,7 +124,7 @@ def check(line, x):
         B = frozenset(g_ for g_ in range(I.m) if h >> g_ & 1); g_ = next(iter(B - {Y[k]}))
         st.base[k] = frozenset([Y2[k], g_]); st.kind[k] = 'upg'; st.J = st.J - {g_}
     if not st.valid(): return 'PROOF STEP 2 FAILS: replayed upgrades invalid'
-    if var in ('Psi', 'Psi++'):
+    if var in ('Psi', 'Psi++', 'Psi++f', 'Psi-f0'):
         ck = cands[0]
         st.base[yk] = frozenset([gk, ck]); st.kind[yk] = 'upg'; st.J = st.J - {ck}
         if not st.valid(): return 'PROOF STEP 2 FAILS: y_k upgrade invalid'

@@ -1,3 +1,7 @@
 $ python3 k4/one4_psi_u.py results/k4_certs_3.json.gz
   ('G2', 'Psi-u applies') 64
   ('q frozen, no chain to r', 'Psi-u: hypotheses fail') 12
+
+real	0m0.974s
+user	0m2.837s
+sys	0m0.168s

@@ -8,7 +8,8 @@ UPGRADED agent u.  Hypotheses checked here, at the state P of a run ρ (LB's key
   (Ψ4)  in P no agent other than x and the y_i needs Y_{y_k}.
 The run ρ' (hypothesis (R) of the lemma: this order is a run of Phase 1): ρ's prefix before x's block, x inserted, the fall chain y_0..y_k as P-steps, then every other agent in ρ's
 order, each as a P-step if it has lost a good and otherwise inserted when no unprocessed agent has lost a good (the step
-is legal only then); checked to be a run of Phase 1 with picks: x -> a_x, y_i -> g_i, u -> Y_x, everyone else unchanged.
+is legal only then); if that order is not a run, (R*) of k4/one4.md §7 (some legal order of the other agents with z
+before p whenever p ranks Y_z above Y_p; one4_psi_r.rstar_order) in its place (k4/one4.md §11); checked to be a run of Phase 1 with picks: x -> a_x, y_i -> g_i, u -> Y_x, everyone else unchanged.
 Then ρ's upgrades except u's, y_k's upgrade with {g_k, c}, envy-free upgrades to a fixpoint (c4trace), and the check
 omega' <= omega - 1.  Run on the residual runs of k4/one4_residual.py that Ω⁺/Ψ⁺ leave.
     python3 k4/one4_psi_u.py FILE"""
@@ -66,7 +67,13 @@ def check(line, x):
     prefix = [a for a in order if blocks[a] < blocks[x]]
     new = prefix + [x] + chain + [a for a in order if a not in prefix and a != x and a not in chain]
     Y2 = run_auto(I, new)
-    if isinstance(Y2, str): return 'REALIZATION FAILS: ' + Y2
+    if isinstance(Y2, str):
+        import one4_psi_r as PRF
+        head = prefix + [x] + chain
+        tail = PRF.rstar_order(I, head, [a for a in new if a not in head], above, Y)
+        if tail is None: return 'R* fails'
+        Y2 = run_auto(I, head + tail)
+        if isinstance(Y2, str): return 'REALIZATION FAILS: the (R*) order is not a run: ' + Y2
     want = list(Y); want[x] = ax; want[u] = yx
     for i_, z in enumerate(chain): want[z] = Y[chain[i_ + 1]] if i_ + 1 < len(chain) else gk
     if Y2 != want: return 'REALIZATION FAILS: picks %s, expected %s' % (Y2, want)

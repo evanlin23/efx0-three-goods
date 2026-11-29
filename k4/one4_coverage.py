@@ -3,8 +3,8 @@ insertion sequence; the KCASE lines of k4/c4check.c -X -Y, classes 1-5, deduplic
 For each run, the first move that applies, in this order:
   refereed   Lemma Ω (any x, with Ω_q) or Lemma Ψ (any x, with Ψ_q)          (k4/c4one.md §6; k4/c4tools/c4omega1.py)
   plus       Lemma Ω⁺, Ψ⁺, Ψ⁺⁺                                                 (k4/one4.md §2; k4/one4_omega_plus.py)
-  psi-u      Lemma Ψᵘ                                                           (§4; k4/one4_psi_u.py)
-  psi-R      Lemma Ψᴿ with its variants, including Ψ⁰                           (§7-§8; k4/one4_psi_r.py)
+  psi-u      Lemma Ψᵘ, with (R) or (R*)                                         (§4, §11; k4/one4_psi_u.py)
+  psi-R      Lemma Ψᴿ with its variants, including Ψ⁰ and Ψᶠ, weak (Ψ2)         (§7-§8, §11; k4/one4_psi_r.py)
   psi-d      Lemma Ψᵈ                                                           (§9; k4/one4_psi_d.py)
   delta      Lemma Δ                                                            (§10; k4/one4_delta.py)
   none       no written move.

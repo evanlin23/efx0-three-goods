@@ -10,18 +10,18 @@ $ python3 k4/one4_coverage.py results/k4_certs_4_n4_1.json.gz
     ('G2', 'psi-u') 248
     ('G2', 'refereed') 8046
     ('q frozen, (i)/(ii) of B4w fail', 'delta') 372
-    ('q frozen, (i)/(ii) of B4w fail', 'none') 114
+    ('q frozen, (i)/(ii) of B4w fail', 'none') 20
     ('q frozen, (i)/(ii) of B4w fail', 'plus') 174
-    ('q frozen, (i)/(ii) of B4w fail', 'psi-R') 88
+    ('q frozen, (i)/(ii) of B4w fail', 'psi-R') 182
     ('q frozen, (i)/(ii) of B4w fail', 'psi-u') 144
     ('q frozen, (i)/(ii) of B4w fail', 'refereed') 1398
-    ('q frozen, no chain to r', 'none') 970
+    ('q frozen, no chain to r', 'none') 120
     ('q frozen, no chain to r', 'plus') 624
-    ('q frozen, no chain to r', 'psi-R') 484
-    ('q frozen, no chain to r', 'psi-u') 56
+    ('q frozen, no chain to r', 'psi-R') 1262
+    ('q frozen, no chain to r', 'psi-u') 128
     ('q frozen, no chain to r', 'refereed') 4718
-  by first applicable move: {'refereed': 24058, 'plus': 2449, 'delta': 372, 'psi-R': 1330, 'psi-d': 160, 'none': 1084, 'psi-u': 448}
-  written moves (all but none): 28817 of 29901 (96.4%)
+  by first applicable move: {'refereed': 24058, 'plus': 2449, 'delta': 372, 'psi-R': 2202, 'psi-d': 160, 'none': 140, 'psi-u': 520}
+  written moves (all but none): 29761 of 29901 (99.5%)
   proof-step failures: 0
-  smallest run with no written move [q frozen, (i)/(ii) of B4w fail]: KCASE n=4 m=7 sets=[[0,5,6],[1,5,6],[2,3,4,6],[2,3,4]] vals=[[2,3,4],[2,3,4],[3,5,6,7],[2,3,4]] order=3 2 0 1  picks=5,1,6,4 blocks=0,0,0,0 upg= frozen=0 2  J=d w=1
-  smallest run with no written move [q frozen, no chain to r]: KCASE n=4 m=7 sets=[[0,1,3,4],[2,3,6],[2,5,6],[4,5,6]] vals=[[2,3,8,4],[2,4,3],[2,3,4],[4,3,2]] order=1 0 3 2  picks=4,3,6,5 blocks=0,0,0,0 upg= frozen=0 1  J=7 w=1
+  smallest run with no written move [q frozen, (i)/(ii) of B4w fail]: KCASE n=4 m=7 sets=[[0,5,6],[1,5,6],[2,3,4,6],[2,3,4]] vals=[[2,4,3],[2,4,3],[3,5,6,7],[2,3,4]] order=3 2 0 1  picks=5,1,6,4 blocks=0,0,0,0 upg= frozen=0 2  J=d w=1
+  smallest run with no written move [q frozen, no chain to r]: KCASE n=4 m=7 sets=[[0,1,3,6],[2,3,4],[2,5,6],[4,5,6]] vals=[[3,5,6,7],[2,4,3],[2,4,3],[2,4,3]] order=0 2 3 1  picks=6,3,5,4 blocks=0,0,0,0 upg= frozen=0 2  J=7 w=1
