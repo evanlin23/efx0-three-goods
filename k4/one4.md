@@ -1034,13 +1034,17 @@ best one:
 |---|---|---|---|---|
 | 3 | 2,134 | 2,090 | 44 | **0** |
 | 4 | 29,901 | 29,297 | 604 | **0** |
+| 5 | 732,666 | 725,265 | 7,268 | **133** |
 
-So **the last-entry move never raised ω at n ≤ 4**. Every agent that needs a good in an uncovered run is a terminal
+So the last-entry move never raised ω at n ≤ 4, but **it does at n = 5**. In 62 of the 133 runs, every entry raises ω
+(`attempts/k4-entry-move-monotone.md`, smallest case there: n = 5, m = 8). So the iterated route below, in the form
+stated, is **refuted**. It is kept here as a record. Every agent that needs a good in an uncovered run is a terminal
 (§14). So a proof that:
 - (a) the last-entry move never raises ω; and
 - (b) when it keeps ω, some secondary potential strictly drops or the run becomes covered;
 
-would give C₄¹∃ by iteration, without needing one move to lower the key. Neither (a) nor (b) is proved.
+would give C₄¹∃ by iteration, without needing one move to lower the key. (a) is false at n = 5 for the last entry and
+for every entry. A version with another move or potential would be needed.
 
 **Where (a) stands.** For the Ψ-chain realization of the move (x = t, with (Ψ1), and the chain agents y₀, …, y_{k−1}
 frozen), the frozen count of §15 gives, before upgrades:
@@ -1065,8 +1069,8 @@ for the n = 4 runs with only a key step.
    inserting some entry lowers the key in 100% (n = 3) and 99.8% (n = 4) of them. Next: prove the entry-move lemma of
    §15 by bounding the new needed goods of the cascade that t starts, in the released/new count. Start with the main
    case t = r (the last needy terminal) under (R), where the cascade is one alternating sequence (§15). (R) alone covers
-   only 19.6% of that case (`attempts/k4-entry-move-R-only.md`). The iterated route of §16 (monotonicity (a) plus a
-   tie-breaking potential (b)) needs less than Lemma X and is the current target.
+   only 19.6% of that case (`attempts/k4-entry-move-R-only.md`). The iterated route of §16 (monotonicity plus a
+   tie-breaking potential) is refuted at n = 5 (`attempts/k4-entry-move-monotone.md`).
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every

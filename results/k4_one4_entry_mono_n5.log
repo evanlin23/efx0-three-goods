@@ -1,0 +1,20 @@
+$ python3 k4/one4_entry_mono.py results/k4_certs_5_n4_1.json.gz
+3468 ('last entry d_omega +0', 'best entry d_omega +0')
+2813 ('last entry d_omega +0', 'best entry d_omega -1')
+388 ('last entry d_omega +0', 'best entry d_omega -2')
+599 ('last entry d_omega +0', 'best entry d_omega -3')
+14 ('last entry d_omega +1', 'best entry d_omega +0')
+62 ('last entry d_omega +1', 'best entry d_omega +1')
+53 ('last entry d_omega +1', 'best entry d_omega -1')
+4 ('last entry d_omega +1', 'best entry d_omega -3')
+178505 ('last entry d_omega -1', 'best entry d_omega -1')
+11796 ('last entry d_omega -1', 'best entry d_omega -2')
+13227 ('last entry d_omega -1', 'best entry d_omega -3')
+248866 ('last entry d_omega -2', 'best entry d_omega -2')
+6925 ('last entry d_omega -2', 'best entry d_omega -3')
+202386 ('last entry d_omega -3', 'best entry d_omega -3')
+63560 ('last entry d_omega -4', 'best entry d_omega -4')
+
+real	11m26.843s
+user	33m25.941s
+sys	1m0.647s
