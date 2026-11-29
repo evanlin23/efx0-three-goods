@@ -1327,6 +1327,47 @@ applies to all of them at n = 4, through (b′) with X_q = O: all other goods fi
 2. **The runs with no O ⊆ R_q ∩ J worth more than a_q** (q's exposure depends on Y_r).
 3. **(Q-Tb).**
 
+## 21. The two-junk fallback (2026-11-29; written proof, not yet refereed)
+
+**Lemma (two-junk fallback).** In the setting of Theorem B₄ʷ-end, suppose O ⊆ R_q ∩ J has two goods, v_q(O) > a_q,
+and |J′| ≤ S′ (that is, ω′ ≤ 0 after the rotation). Then (b′) holds with C′ = J′, so X_q = O, and q is a valid owner.
+
+*Proof.* Put all of J′ into the slots. Then X_q = O = {g₁, g₂} ⊆ J. An agent y outside U′ is threatened by X_q with
+its base only if, after one good is removed, the single remaining good g_i is worth more to y than its base. That
+means y ranks the junk good g_i above its pick, so y needs g_i. But junk goods are needed by no agent, by (I2) in P,
+and needs only shrink (NA′ ⊆ NA). Upgraded agents hold envy-free bases. ∎
+
+So the count of Theorem B₄ʷ-end holds if **(s2) or the fallback** holds. ((s1′) and (s3) always hold, §20.)
+
+**Checked** (`k4/one4_b4w_end_fallback.py`; logs `results/k4_one4_b4w_end_fallback_n3.log`,
+`results/k4_one4_b4w_end_fallback_n4.log`, `results/k4_one4_b4w_end_fallback_n5_sample300.log`). Uncovered q-first runs:
+
+| n | runs | (s2) holds | (s2) fails, fallback holds | neither | no O ⊆ R_q ∩ J worth more than a_q |
+|---|---|---|---|---|---|
+| 3 | 120 | 120 | 0 | 0 | 0 |
+| 4 | 4,368 | 4,104 | 264 | **0** | 0 |
+| 5 (300 cores) | 25,216 | 23,196 | 1,828 | 160 | 32 |
+
+**At n ≤ 4, every uncovered q-first run is covered by proved statements.** Each run is handled by:
+- the q-first structure lemma (§17);
+- Theorem B₄ʷ-end (§19);
+- one of the count lemma (§20) with (s2), or the two-junk fallback.
+
+The only per-run checks left are (s2) or the fallback's |J′| ≤ S′. The n = 4 structure of the 264 fallback runs is
+uniform:
+- q has exactly two junk goods, which form the only valid O;
+- they are b_x and c_x of one free leader x;
+- ω = 1.
+
+On the n = 5 sample, (s2) ∨ fallback holds exactly in the 25,024 runs where (b′) holds (§19).
+
+**Still open on the q-first route:**
+1. A general proof that (s2) or the fallback holds. In the data, (s2) fails only when every valid O contains some
+   free leader's {b_x, c_x}.
+2. The 160 + 32 n = 5 sample runs covered by neither. A rotation with O containing B_t, or another chain, works in
+   all but 16 of them (§19).
+3. (Q-Tb).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1348,8 +1389,9 @@ for the n = 4 runs with only a key step.
    25,216-run n = 5 sample. **Theorem B₄ʷ-end** (§19) proves the repair under a count hypothesis that holds in every
    uncovered q-first run at n ≤ 4 and in 25,024 of the 25,216 sampled at n = 5 (corrected checker, §19). §20 proves
    the count from (s1′), (s2), (s3); (s1′) and (s3) always hold, and (s2) holds in 4,104 of the 4,368 n = 4 runs (the
-   rest go through (b′) with q's bundle exactly O). Next: prove (s2) or the (b′) fallback in general, handle the runs
-   where q's exposure needs Y_r, then (Q-Tb).
+   rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
+   checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
+   sampled), then (Q-Tb).
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every

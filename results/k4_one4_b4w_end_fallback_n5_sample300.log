@@ -1,0 +1,6 @@
+$ python3 k4/one4_b4w_end_fallback.py results/k4_certs_5_n4_1.json.gz 300
+18724 ('s1 True s2 True s3 True', 'fallback (|O| = 2, J′ fits) holds')
+4472 ('s1 True s2 True s3 True', 'fallback fails')
+1828 ('s1 True s2 False s3 True', 'fallback (|O| = 2, J′ fits) holds')
+160 ('s1 True s2 False s3 True', 'fallback fails')
+32 ('no O in J worth more than a_q', 'fallback fails')
