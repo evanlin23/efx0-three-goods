@@ -1112,6 +1112,50 @@ So C₄¹∃ follows from two statements about single states, with no comparison
 and other-owner theorems, together covering G1F_nochain with q first. Each is a statement about one state. Unlike the
 moves of §2–§13, none needs a realization hypothesis.
 
+## 18. One repair for the q-first gap: rotate q to a chain end (2026-11-29; evidence, brute force)
+
+§17 left one class open: q-first runs with q frozen and exposed and no need chain to r. `k4/one4_qfirst_repair.py`
+tries, for each such run, the **rotation of q to a chain end**:
+- take a need chain q = x₀ → … → x_s = t ending at a terminal t;
+- each x_i takes Y_{x_{i−1}};
+- q takes a base O ⊆ R_q ∩ (J ∪ {Y_t}) with |O| ≥ 2, the largest first;
+- q is the owner.
+
+It also tries the current state with owner t or another terminal. Completions are found by brute force
+(`k3algo.raw_efx0`).
+
+| n | uncovered q-first runs | rotation of q works (O = all / O a proper subset) | neither rotation nor a terminal owner |
+|---|---|---|---|
+| 3 | 120 | 108 / 12 | 0 |
+| 4 | 4,368 | 3,636 / 732 | 0 |
+| 5 (300 random cores) | 25,216 | 20,296 / 4,904 | **16** |
+
+Logs: `results/k4_one4_qfirst_repair_n3.log`, `results/k4_one4_qfirst_repair_n4.log`,
+`results/k4_one4_qfirst_repair_n5_sample300.log`.
+
+**At n ≤ 4, this one repair covers every uncovered q-first run.** With §17 that gives C₄¹∃ at n ≤ 4 through one
+static construction. At n = 5 it misses 16 of the 25,216 sampled runs. These have a repair by another single
+rotation (`k4/c4one.md` §3), not of this form.
+- Smallest exception: n = 5, m = 9, sets [[0,2,5,6],[1,4,8],[3,7,8],[4,5,7],[6,7,8]],
+  vals [[2,4,7,8],[2,4,3],[2,4,3],[3,2,4],[4,2,3]], one block, order (0, 4, 1, 2, 3), picks (6, 4, 7, 5, 8), ω = 2.
+
+Choosing a proper subset O matters. In the smallest n = 3 case (m = 6, sets [[0,2,3,4],[1,2,5],[3,4,5]],
+vals [[3,7,5,6],[3,4,2],[2,3,4]]), q must take {b_q, c_q} and leave the junk good 0 to agent 2: the EFX₀ allocation is
+({3,4}, {1,2}, {0,5}).
+
+**The theorem to prove (open).** *B₄ʷ for a chain end:* in a q-first run where q is frozen and exposed, some need
+chain q → … → t and some O ⊆ R_q ∩ (J ∪ {Y_t}) make q a valid owner after the rotation. It holds at n ≤ 4 and fails
+at n = 5 as stated, so the true statement needs a wider rotation.
+
+B₄ʷ's proof gives the frame:
+- since q holds its top, choosing v_q(O) > a_q leaves q with no needs (Lemma R(b));
+- chain agents move up, so by monotonicity they are no more exposed than before;
+- the remaining step is the count: one good per agent exposed against J ∪ {Y_t} must fit into the slots, and r keeps
+  its slot.
+
+The difficulty is that Lemma E(i) does not hold for W_t: an exposed 3-good agent need not lead its block if t was
+processed before it.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1128,8 +1172,9 @@ for the n = 4 runs with only a key step.
    case t = r (the last needy terminal) under (R), where the cascade is one alternating sequence (§15). (R) alone covers
    only 19.6% of that case (`attempts/k4-entry-move-R-only.md`). The iterated route of §16 (monotonicity plus a
    tie-breaking potential) is refuted at n = 5 (`attempts/k4-entry-move-monotone.md`).
-   **Second route (§17):** with q inserted first, a proved structure lemma leaves only (Tb) and G1F_nochain. Next: a
-   B₄ʷ-type theorem for need chains from q ending at a terminal t ≠ r.
+   **Second route (§17–§18):** with q inserted first, a proved structure lemma leaves only (Tb) and G1F_nochain. One
+   repair (rotate q to a chain end t, q taking a suitable O) covers every such run at n ≤ 4, and all but 16 of a
+   25,216-run n = 5 sample. Next: prove that repair's count, and find the wider rotation the n = 5 exceptions need.
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every

@@ -1,0 +1,7 @@
+$ python3 k4/one4_qfirst_repair.py results/k4_certs_4_n4_1.json.gz
+1488 ('rotate q to t, O = all',)
+1140 ('owner t', 'rotate q to t, O = all')
+912 ('owner other terminal', 'owner t', 'rotate q to t, O = all')
+540 ('rotate q to t, O a proper subset',)
+192 ('owner other terminal', 'owner t', 'rotate q to t, O a proper subset')
+96 ('owner other terminal', 'rotate q to t, O = all')
