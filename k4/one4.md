@@ -905,13 +905,17 @@ uncovered runs of the data are those where none of the five theorems applies, so
 - every frozen agent has a need chain to a terminal;
 - every chain end needs a good.
 
-There were 0 violations: 2,134 runs at n = 3 and 29,901 at n = 4. By kind of entry at n = 4:
+There were 0 violations: 2,134 runs at n = 3, 29,901 at n = 4, and **all 732,666 at n = 5**. By kind of entry at n = 4:
 - (e2) with (Ψ1): 28,961 runs;
 - (e2) with upgraded grabbers only: 560;
 - (e1): 380.
 
-Each run had entries of one kind only. Lemma Δ handles 372 of the 380 (e1) runs, and Ψᵘ or Ψᵘ_q handles many of the
-upgraded-grabber ones (§12).
+At n = 4 each run had entries of one kind only; Lemma Δ handles 372 of the 380 (e1) runs, and Ψᵘ or Ψᵘ_q handles many of
+the upgraded-grabber ones (§12). At n = 5:
+- (e2) with (Ψ1) only: 692,174 runs;
+- upgraded grabbers only: 10,808;
+- (e1) only: 26,126;
+- entries of two kinds: 3,558.
 
 **What the lemma leaves open.** From the entry t, the remaining case analysis has two steps:
 1. The fall chain from x = t must satisfy (Ψ2) in the weak form of §11. The ways this fails, as seen in the checkers'
