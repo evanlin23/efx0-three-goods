@@ -1509,3 +1509,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   need chain then ends at a terminal t that needs a good. t has no pick (Δ's setting), or holds a good below its top
   that only upgraded agents want (Ψ's or Ψᵘ's setting). 0 violations on every uncovered run at n = 3, 4, 5. Next:
   classify how the fall chain from t fails.
+- 07:28 UTC: reformulation (`k4/one4.md` §15; ledger K4.ONE4.FCOUNT). ω = m − 2n + #F for every state, so every count is
+  new needed goods minus released ones. One move, inserting a needy terminal (an entry) at its block's start, lowers
+  the key in 100% / 99.8% / 99.96% of uncovered runs at n = 3 / 4 / 5. That beats the whole catalogue (97.2% at n = 5).
+  The last entry, r when r is needy, is nearly canonical. Under (R) the cascade is one alternating sequence of fallers
+  and risers. Target: prove the entry-move lemma, starting with t = r under (R).
