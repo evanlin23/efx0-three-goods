@@ -1778,6 +1778,60 @@ statements from the structure of P:
 
 (F-a), and the matching first hypothesis of Corollary S, split the cases.
 
+## 28. Theorem A₄ˢ(o): Theorem A₄⁺(o) with one joint kept-out set (2026-11-29; written proof, not yet refereed)
+
+Theorem A₄⁺(o) (`k4/c4one.md` §5) charges each exposed agent separately:
+- one slot for a free agent that protects itself (Lemma 2₄);
+- ρ_o(x) kept-out goods for the others.
+
+Corollary S (§26) showed that one good can serve two agents. The general form is a direct strengthening.
+
+**Theorem A₄ˢ(o).** Let P, o, W_o, E_o and S be as in Theorem A₄⁺(o), and let E_o^f ⊆ E_o be the agents with
+dem(x) = 1 there (free, holding a pick, at most one good of R_x in B_o). Define the demand
+demˢ(o) = min over F′ ⊆ E_o^f of ( |F′| + min{ |D| : D ⊆ J, no x ∈ E_o ∖ F′ is threatened by W_o ∖ D with its base } ).
+If demˢ(o) ≤ S − cap(o), then o is a valid owner (with its needs from its base).
+
+*Proof.* Take F′ and D attaining the minimum. The completion of Theorem A₄⁺(o)'s proof works with one change:
+1. fill the slots of the agents of F′ first, each with its ≻-best junk good (Lemma 2₄ protects each of them, since
+   later placements only shrink X_o);
+2. then place the goods of D that are still unplaced into the remaining slots of agents other than o;
+3. fill the rest of the slots with junk, and let X_o = B_o ∪ (J ∖ C).
+
+This uses at most |F′| + |D| ≤ S − cap(o) slots before the filling, so D ⊆ C. Then:
+- every x ∈ E_o ∖ F′ is not threatened by W_o ∖ D, hence not by X_o ⊆ W_o ∖ D (monotonicity);
+- every other agent that is not upgraded is not threatened by W_o ⊇ X_o;
+- upgraded agents hold envy-free bases.
+
+Theorem 1′₄ applies as in A₄⁺(o). ∎
+
+Since D may serve several agents and F′ may be empty, demˢ(o) is at most A₄⁺(o)'s demand Σ dem(x). Corollary S is the
+case E_r = {q, x}, F′ = ∅, D = {g}.
+
+**Checked** (`k4/one4_a4s.py`; logs `results/k4_one4_a4s_n3.log`, `results/k4_one4_a4s_n4.log`,
+`results/k4_one4_a4s_n5.log`). On every uncovered q-first run, the script computes both demands for every owner A₄⁺(o)
+allows. It builds the completion of the proof for every owner A₄ˢ certifies and runs `k3algo.raw_efx0` on it: 0 proof
+failures.
+
+| n | uncovered q-first runs | deficit of A₄⁺(r) (= demand − (S − cap(r))) | owner r certified by A₄ˢ(r) | some owner certified by A₄ˢ |
+|---|---|---|---|---|
+| 3 | 120 | 1 in all | 0 | 24 |
+| 4 | 4,368 | 1 in all | 1,008 | 2,724 |
+| 5 | 116,526 | 1 in 111,066, 2 in 5,460 | 44,190, including all 588 of (F2) | 77,690 |
+
+Owner r is certified by A₄ˢ(r) in exactly the runs where the exact owner test of §25 finds it valid: 1,008 at n = 4
+and 44,190 at n = 5.
+
+**A structural fact on the data.** In every uncovered q-first run at n ≤ 5, A₄⁺(r) misses by exactly one or two slots,
+and never more. Two consequences follow.
+- The theorems of `k4/c4.md` fail by a bounded amount. A proof of C₄¹-Q∀ needs to recover at most two slots, by one
+  of:
+  - sharing (A₄ˢ);
+  - the rotation of q (B₄ʷ-end, which frees q's demand and uses block 0's terminal);
+  - the fall of k (Lemma F, which moves Y_r out).
+- The natural lemma to prove next, toward a general count: **in a q-first run with owner r, the exposed agents other
+  than q fit into the slots, apart from LB⁺'s bad case.** The bad case is the leader k\* of r's block being exposed.
+  So the deficit is at most ρ_r(q) + 1.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1802,6 +1856,9 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§28:** Theorem A₄ˢ(o) (A₄⁺(o) with one joint kept-out set) matches the exact owner test for r on all uncovered
+   q-first runs at n ≤ 5, and A₄⁺(r) misses every such run by exactly one or two slots. Next: prove that the agents
+   other than q fit, apart from the bad case.
    **§27:** Lemma F (the fall when q needs Y_r: owner bundle J, Y_r into a slot) covers all of (F1). Every uncovered
    q-first run at n ≤ 5 is now covered by B₄ʷ-end, Corollary S or Lemma F, each checked per run.
    **§26:** Lemma S (one kept-out good protects q and a leader) covers all of (F2); what remains is (F1) (the fall)
