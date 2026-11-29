@@ -1,0 +1,4 @@
+$ python3 k4/one4_qfirst_repair.py results/k4_certs_3.json.gz
+84 ('rotate q to t, O = all',)
+24 ('owner t', 'rotate q to t, O = all')
+12 ('rotate q to t, O a proper subset',)

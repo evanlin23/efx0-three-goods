@@ -1529,3 +1529,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   inserted first, (Tc) and G2 cannot occur, and a need chain from q to r makes B₄ʷ apply. So C₄¹∃ reduces to two
   statements about single states: (Q-Tb) and (Q-NC). With A₄⁺(o), only "q frozen, no chain to r" is left uncovered
   (120 / 4,368 / 116,526 runs at n = 3 / 4 / 5). Next: a B₄ʷ-type theorem for chains from q to a terminal t ≠ r.
+- 10:39 UTC: one repair for the q-first gap (`k4/one4.md` §18, evidence): rotate q along a need chain to a terminal t,
+  with q taking a suitable O ⊆ R_q ∩ (J ∪ {Y_t}) as owner. It covers every uncovered q-first run at n ≤ 4 (120 /
+  4,368) and 25,200 of a 25,216-run n = 5 sample. That leaves 16 exceptions; the smallest is n = 5, m = 9. Target: a
+  B₄ʷ-type theorem for chain ends.
