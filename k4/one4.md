@@ -1225,7 +1225,7 @@ The independent brute-force search (`k4/one4_b4w_end_cross.py` against `k4/one4_
 every run where the hypotheses hold. Of the 192 sampled n = 5 runs where they fail, a rotation (with O allowed to
 contain B_t) still works in 176, and none in 16.
 
-*Correction (2026-11-29, 14:00 UTC).* The first version of this section stated hypothesis (b) with "threatened by W_t ∖
+*Correction (2026-11-29, 13:42 UTC).* The first version of this section stated hypothesis (b) with "threatened by W_t ∖
 H′" and reported the counts from a checker whose threat test removed only goods the agent values. The definition of
 `k4/c4.md` §1 removes any good of the bundle. With the correct test, (b) holds in only 4,104 of the 4,368 n = 4 runs.
 The 264 others need the weaker (b′): there q's bundle is exactly O = {b_x, c_x} for an exposed leader x, which then

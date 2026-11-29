@@ -1542,7 +1542,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   base O inside J, the count follows from three structural conditions (s1)–(s3) on need chains. These hold whenever
   such an O exists (all of n ≤ 4; 25,184 on the n = 5 sample). The q-first route now rests on: proving (s1)–(s3), the
   runs whose exposure needs Y_r (32 on the n = 5 sample), and (Q-Tb).
-- TIME UTC: correction. The checkers of §19–§20 had a bug: their threat test removed only goods the agent values,
+- 13:42 UTC: correction. The checkers of §19–§20 had a bug: their threat test removed only goods the agent values,
   while `k4/c4.md` §1's definition removes any good of the bundle. With the correct test, hypothesis (b) of
   Theorem B₄ʷ-end holds in only 4,104 of the 4,368 n = 4 runs, and (s2) fails in 264. The theorem is restated with the
   weaker (b′), about q's actual bundle O ∪ (J′ ∖ C′). (b′) holds in all n ≤ 4 runs and in 25,024 of the 25,216
