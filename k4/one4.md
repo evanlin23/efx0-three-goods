@@ -1023,6 +1023,38 @@ one sequence.
 When (R) fails, an agent's P-step comes earlier than in ρ, as in Ψᵈ and Δ. That reorders the run and needs a separate
 argument.
 
+## 16. Monotonicity of the entry move, and an iterated-move route to C₄¹∃ (2026-11-29; evidence and plan)
+
+Lemma X asks one move to lower key(τ). For C₄¹∃, a weaker statement is enough: repeated moves must reach a covered
+run. `k4/one4_entry_mono.py` (logs `results/k4_one4_entry_mono_n3.log`, `results/k4_one4_entry_mono_n4.log`, and n = 5 in
+`results/k4_one4_entry_mono_n5.log`) records ω′ − ω for the entry move of §15, for the last-processed entry and for the
+best one:
+
+| n | uncovered runs | last entry: ω falls | last entry: ω unchanged | last entry: ω rises |
+|---|---|---|---|---|
+| 3 | 2,134 | 2,090 | 44 | **0** |
+| 4 | 29,901 | 29,297 | 604 | **0** |
+| 5 | 732,666 | 725,265 | 7,268 | **133** |
+
+So the last-entry move never raised ω at n ≤ 4, but **it does at n = 5**. In 62 of the 133 runs, every entry raises ω
+(`attempts/k4-entry-move-monotone.md`, smallest case there: n = 5, m = 8). So the iterated route below, in the form
+stated, is **refuted**. It is kept here as a record. Every agent that needs a good in an uncovered run is a terminal
+(§14). So a proof that:
+- (a) the last-entry move never raises ω; and
+- (b) when it keeps ω, some secondary potential strictly drops or the run becomes covered;
+
+would give C₄¹∃ by iteration, without needing one move to lower the key. (a) is false at n = 5 for the last entry and
+for every entry. A version with another move or potential would be needed.
+
+**Where (a) stands.** For the Ψ-chain realization of the move (x = t, with (Ψ1), and the chain agents y₀, …, y_{k−1}
+frozen), the frozen count of §15 gives, before upgrades:
+
+Δ#F = [y_k free in P] − #(goods that, in P, only t needs, and that no chain agent needs after the move).
+
+So (a) can fail only when the last chain agent is free while t has no such private need. Upgrades only lower #F: an
+envy-free upgrade of k releases the goods only k needs. Ruling out that one configuration for the last entry, and
+handling cascades that are not a single chain (`attempts/k4-entry-move-R-only.md`), is the open step.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1036,7 +1068,9 @@ for the n = 4 runs with only a key step.
 3. **Exhaustiveness** (§14–§15): the entry lemma gives a terminal t that needs a good in every uncovered run, and
    inserting some entry lowers the key in 100% (n = 3) and 99.8% (n = 4) of them. Next: prove the entry-move lemma of
    §15 by bounding the new needed goods of the cascade that t starts, in the released/new count. Start with the main
-   case t = r (the last needy terminal) under (R), where the cascade is one alternating sequence (§15).
+   case t = r (the last needy terminal) under (R), where the cascade is one alternating sequence (§15). (R) alone covers
+   only 19.6% of that case (`attempts/k4-entry-move-R-only.md`). The iterated route of §16 (monotonicity plus a
+   tie-breaking potential) is refuted at n = 5 (`attempts/k4-entry-move-monotone.md`).
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every

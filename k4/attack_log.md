@@ -1518,3 +1518,10 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   does not reach a proof: (R) holds in only 2,650 of 13,501 n = 4 runs, because agents that lost r's top get their
   P-steps early and reorder the run. Recorded in `attempts/k4-entry-move-R-only.md` with the observed cascade: risers
   move to their tops, frozen fallers drop to junk or Y_r. Next: a matching argument in the released/new count.
+- 08:47 UTC: the last-entry move never raises ω on any uncovered run at n ≤ 4 (`k4/one4.md` §16). This opens an
+  iterated route to C₄¹∃: monotonicity plus a tie-breaking potential, which is weaker than Lemma X. For a single
+  Ψ-chain, the frozen count shows monotonicity can fail only if the last chain agent is free and t has no private
+  need. That case is open. n = 5 check running.
+- 08:52 UTC: refuted the monotone entry move at n = 5. The last-entry move raises ω in 133 of 732,666 runs, and every
+  entry does in 62. Smallest case: n = 5, m = 8 (`attempts/k4-entry-move-monotone.md`). The iterated route of §16 is
+  dropped. The entry move still lowers the key in 99.96% of n = 5 runs, but it is not universal.

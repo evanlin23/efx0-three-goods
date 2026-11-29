@@ -1,0 +1,4 @@
+$ python3 k4/one4_entry_mono.py results/k4_certs_3.json.gz
+44 ('last entry d_omega +0', 'best entry d_omega +0')
+1414 ('last entry d_omega -1', 'best entry d_omega -1')
+676 ('last entry d_omega -2', 'best entry d_omega -2')
