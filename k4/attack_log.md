@@ -1500,3 +1500,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   keeping its slot. Ψᵘ also holds under (R\*). First full check at n = 5 (`k4/one4_coverage.py`, 732,666 uncovered
   runs, 0 proof-step failures): written moves cover 97.0% (refereed alone 80.5%); at n = 4 they cover 99.5%. Left:
   68 key-only runs at n = 4, and 21,789 runs at n = 5.
+- 05:47 UTC: added variants Ψᵘ_q and Ψᶠ_q (written, not yet refereed; ledger K4.ONE4.PSIQ, `k4/one4.md` §13). When the
+  agent that gains a slot is q itself, ω does not rise and q unfreezes, so the key drops. 0 proof-step failures. Every
+  uncovered n = 3 run (2,134) now has a written move; the 12 q-flat runs are instances of Ψᶠ_q. Coverage is 99.9% at
+  n = 4 (28 runs left) and 97.2% at n = 5 (20,429 left).
