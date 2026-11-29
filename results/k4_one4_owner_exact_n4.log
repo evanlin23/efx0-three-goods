@@ -1,0 +1,11 @@
+$ python3 k4/one4_owner_exact.py results/k4_certs_4_n4_1.json.gz
+1524 ('no owner in P', 'b4w', '-')
+1068 ('other owner exact', 'b4w', 'fall k')
+1008 ('owner r exact', 'b4w', '-')
+648 ('other owner exact', 'b4w', '-')
+120 ('no owner in P', 'b4w', 'fall k')
+total 4368
+
+real	0m2.289s
+user	0m6.757s
+sys	0m0.614s
