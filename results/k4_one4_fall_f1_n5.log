@@ -1,0 +1,12 @@
+$ python3 k4/one4_fall_f1.py results/k4_certs_5_n4_1.json.gz
+  uncovered q-first runs: 116526
+  (class of k4/one4.md §25, Lemma F): runs
+    ("B4w-end (b')", 'F-a fails') 115010
+    ("B4w-end (b')", 'F-b fails') 720
+    ('F1', 'holds') 208
+    ('F2', 'F-a fails') 588
+  proof or accounting failures: 0
+
+real	1m27.273s
+user	5m23.559s
+sys	0m12.808s
