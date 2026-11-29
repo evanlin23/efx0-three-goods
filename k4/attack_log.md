@@ -1469,3 +1469,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   proof-step failures. Recount with first insertions in progress.
 - 22:40 UTC: recount after Ψ⁺⁺. At n = 4, written moves cover 90.1% of uncovered runs and written moves plus B₄ʷ
   first-insertion steps 93.1%. 2,065 runs (6.9%) have only Lemma X's step verified ((Tb) 160, G2 673, q frozen 1,232).
+- 23:42 UTC: Lemma Ψᴿ (written, not yet refereed; ledger K4.ONE4.PSIR, `k4/one4.md` §7) is Lemma Ψ with (Ψ5) replaced
+  by Ψᵘ's realization hypothesis (R). The run keeps ρ's relative order after the chain, so the picks argument needs no
+  condition on detached agents. It covers all 160 (Tb) runs and 746 of the 2,946 n = 4 runs left (667 of them
+  key-only), with 0 proof-step failures. n = 4 now: written moves 92.6%, with B₄ʷ steps 95.3%, key-only 1,398 runs.
