@@ -4,7 +4,8 @@ realization hypothesis (R) of Lemma Ψᵘ: the order
 is a run of Phase 1 (at each step where the processed agent has lost no good, no unprocessed agent has lost a good).
 The lemma's Step 1 is Lemma Ψᵘ's picks argument with no grabber; its count is Lemma Ψ's (variant 'Psi'), Lemma Ψ⁺⁺'s
 ((Ψ4) replaced by (C), variant 'Psi++'), Lemma Ψ⁺'s ((Ψ3)/(Ψ4) replaced by (C), y_k not upgraded, variant 'Psi+') or
-Lemma Ψ_q's (y_k = q, no (Ψ3)/(Ψ4), y_k not upgraded, q ends unfrozen, variant 'Psi_q').
+Lemma Ψ_q's (y_k = q, no (Ψ3)/(Ψ4), y_k not upgraded, q ends unfrozen, variant 'Psi_q'), or Lemma Ψ⁰'s
+(k4/one4.md §8: no agent off the chain needs a_x in P and no y_i ranks a_x above g_i; y_k not upgraded, variant 'Psi0').
 
 Hypotheses checked at the state P of a run ρ (LB's key, as written by k4/c4check.c -X -Y KCASE lines):
   (Ψ1)  x not upgraded, Y_x below a_x, no agent other than x ranks Y_x above its Phase 1 pick;
@@ -80,9 +81,13 @@ def check(line, x):
     psi4 = not any(Y[yk] in above(i) for i in range(n) if i not in chain and i != x and i not in upg)
     C = any(g_ != ax and any(Y[h] == g_ and h not in chain and h not in upg and h != x for h in range(n))
             and not any(g_ in above(i) for i in range(n) if i != x and i not in upg) for g_ in above(x))
+    gs = [Y[chain[i_ + 1]] for i_ in range(len(chain) - 1)] + [gk]
+    psi0 = (not any(ax in above(i) for i in range(n) if i not in chain and i != x and i not in upg)
+            and not any(ax in I.ord[z][:I.rank[z][g_]] for z, g_ in zip(chain, gs)))
     if cands and psi4: var = 'Psi'
     elif cands and C: var = 'Psi++'
     elif C: var = 'Psi+'
+    elif psi0: var = 'Psi0'
     elif yk == q and not cands: var = 'Psi_q'
     else: return 'count hypotheses fail'
     # (R), else (R*), and the picks
