@@ -1434,6 +1434,138 @@ What is open:
 - the rotations of agents other than q, needed for the 104 n = 5 profiles;
 - (Q-Tb).
 
+## 24. Theorem Φ: rotating another frozen agent; the fall of k covers the 104 profiles (2026-11-29; written proof, not yet refereed)
+
+**What the 104 profiles need** (`k4/one4_other_rot.py`, brute force; log `results/k4_one4_other_rot_n5.log`). For every
+uncovered q-first run of the 104 profiles §22 leaves, the script tried every rotation of LB₄ʳ's form:
+- any frozen agent k;
+- any need chain k → … → t;
+- any nonempty O ⊆ R_k ∩ (J ∪ B_t);
+- any owner.
+
+**Every one of the 104 profiles has a working rotation with k ≠ q.** All of them have the same shape:
+
+| rotation | profiles (runs) |
+|---|---|
+| k ≠ q frozen, chain k → r of length 1, O = R_k ∩ W_r a single good, owner k | 78 (104) |
+| same, owner q | 30 (40) |
+| same, owner another agent frozen in P | 8 (8) |
+| same, owner a terminal | 4 (4) |
+| k = q, chain of length 1 to a terminal, \|O\| = 2 with v_q(O) < a_q, owner q | 8 (8) |
+
+The counts overlap. For each rotation the brute force records only the first owner that works, trying no owner and
+then the agents by index, so q (agent 0) is often found before k. The exact check below finds owner k working in all
+104 profiles. 96 profiles need k ≠ q.
+
+**Theorem Φ (rotation of a frozen agent with a free owner).** Let P be a state (a run of Phase 1 and envy-free
+upgrades) with q the only 4-good agent. Assume:
+- k ≠ q is frozen and holds a pick Y_k;
+- k = x₀ → x₁ → … → x_s = t is a need chain ending at a terminal t;
+- O ⊆ R_k ∩ W_t is nonempty, with W_t = J ∪ B_t.
+
+Let P′ be the rotation: each x_i (1 ≤ i ≤ s) takes Y_{x_{i−1}}, B_t is released, and k holds the base O. The needs in
+P′ are:
+- for a pick, the goods ranked above it;
+- for k, N′_k = {x ∈ R_k ∖ O : v_k(x) > v_k(O)};
+- for the upgraded agents of P, unchanged.
+
+Suppose P′ is valid ((V1) and (V2)), o is an agent that is free in P′, and
+- **(c′)** some C′ ⊆ J′ with |C′| ≤ S′ − cap′(o) leaves no agent j ≠ o other than the upgraded agents of P
+  threatened, with its base in P′, by X_o := B′_o ∪ (J′ ∖ C′).
+
+Then placing C′ into the slots of the agents other than o, and the rest of J′ into o's bundle, is EFX₀.
+
+*Proof.* P′ is a pre-allocation in the sense of `k4/lb4.md` §1:
+- every base lies in its agent's R: x_i's new pick is in R_{x_i}, since x_i needed it, and O ⊆ R_k;
+- the bases are disjoint;
+- every need set contains the value-based needs. For picks, "ranked above" is "worth more" (strict profile); for k
+  and the upgraded agents, the needs are value-based.
+
+Every base has at most two goods. k is 3-good and Y_k ∉ W_t (it is x₁'s pick), so |O| ≤ 2. The upgraded bases have two
+goods, and the others one or none.
+
+The completion gives each free agent j ≠ o at most cap′(j) = 2 − |B′_j| goods, and frozen agents nothing. So only X_o
+can have more than two goods, and frozen agents hold exactly their base. (OC₄) holds:
+- for j ≠ o not upgraded in P, by (c′) and monotonicity, since B′_j ⊆ X_j;
+- for an upgraded agent j of P, envy-freeness of its base gives
+  v_j(X_o ∖ h) ≤ v_j(R_j ∖ B_j) ≤ v_j(B_j) ≤ v_j(X_j).
+
+Theorem 1′₄ (K4.LB4.S) applies. ∎
+
+Like Theorem B₄ʷ-end, the content of Theorem Φ lies in its hypotheses: validity of P′ and the count (c′). Neither
+needs a realization argument, since P′ is a state, not a run.
+
+**The fall of k (s = 1, t = r).** In every one of the 104 profiles, Theorem Φ applies with the shape:
+- k ≠ q is frozen, and r needs Y_k;
+- r takes Y_k, and its pick Y_r (if it has one) is released;
+- k holds its only good g in W_r = J ∪ B_r;
+- k is the owner.
+
+One lemma explains why this helps.
+
+**Lemma (fall accounting).** In this setting, let R_k = {Y_k, g, h}. Suppose that v_k(h) < v_k(g), or that h lies in
+no base of two goods. Then:
+1. P′ is valid. k is free in P′, and r is frozen in P′.
+2. B′_k ∪ J′ = W_r. So owner k's bundle in P′ and owner r's bundle in P range over the same set W_r. Owner r must
+   keep B_r ∋ Y_r and may put any part of J into slots. Owner k must keep g and **may put Y_r into a slot**.
+3. S′ − cap′(k) = S − cap(r) + |F_r| − ε, where:
+   - F_r is the set of agents i ≠ k whose pick r ranks strictly between Y_k and Y_r, that no other agent needs in P,
+     and that k does not need in P′ (they become free);
+   - ε = 1 if v_k(h) > v_k(g) and h is the pick of an agent free in P (it becomes frozen), and ε = 0 otherwise.
+4. Compared with owner r in P:
+   - r is less exposed in P′ (its pick moves up);
+   - k was not exposed in P, because it values only g in W_r;
+   - every other agent keeps its base.
+
+*Proof.*
+1. **k ranks Y_k above g.** If g ∈ J, otherwise k would need a junk good, against (V1). If g = Y_r, otherwise k would
+   need Y_r, but r is a terminal. So Y_k ∈ N′_k and r is frozen in P′.
+   - Needs shrink for r (N′_r ⊆ N_r) and change only for k: N′_k ⊆ {Y_k, h}, with Y_k ∈ NA since r needs it. So
+     NA′ ⊆ NA ∪ {h}.
+   - (V1): J′ ⊆ W_r, W_r ∩ NA = ∅ ((V1) in P, and r ∈ T), and h ∉ W_r, since R_k ∩ W_r = {g}.
+   - (V2): the two-good bases are the upgraded ones of P, which avoid NA, and they avoid h by hypothesis when k needs
+     h.
+   - g ∈ W_r and g ≠ h, so g ∉ NA′ and k is free.
+2. J′ = W_r ∖ {g}.
+3. Count the agents whose status changes:
+   - r: free → frozen, so −cap(r);
+   - k: frozen → free, so +1 = cap′(k);
+   - the agents of F_r: r no longer needs their picks (they rank below Y_k), and by definition no one else does, so
+     +1 each. Every other pick needed in P stays needed: by r if r ranks it above Y_k, and by its other needers
+     otherwise;
+   - the holder of h when ε = 1: −1.
+
+   No other need changes.
+4. r's new pick ranks above its old one. k's goods in W_r are {g}, and one good is never a threat. ∎
+
+So the fall trades r's slot for k's, gains one slot per agent that only r needed, and frees Y_r from the owner's
+bundle. In the 104 profiles q's exposure depends on Y_r (§20: no O ⊆ R_q ∩ J is worth more than a_q, or (b′) fails).
+The fall lets Y_r go to a slot.
+
+**Checked** (`k4/one4_rot_owner.py`, log `results/k4_one4_rot_owner_n5.log`). The script evaluates the hypotheses of
+Theorem Φ exactly: validity of P′, o free in P′, and a search for C′ under the threat test of `k4/c4.md` §1. It also
+confirms each completion with `k3algo.raw_efx0`.
+- **All 104 profiles** have an uncovered q-first run satisfying them.
+- In every one, the shape s = 1, t = r, |O| = 1, owner k works.
+- There are **0** proof failures: the completion is EFX₀ wherever the hypotheses hold.
+
+**Consequence: the q-first route covers every profile at n ≤ 5 through written theorems, checked per run.** Every
+strict profile of every certified core with one 4-good agent and n ≤ 5 has a q-first run covered by one of:
+- the theorems of `k4/c4.md` with A₄⁺(o), so the profile is not a FAIL line of `k4/c4check.c -X -P2 -Q -i2`;
+- Theorem B₄ʷ-end with (b′), §19 (§22: all such profiles at n ≤ 4, and 65,076 at n = 5);
+- Theorem Φ with (c′), for the other 104 n = 5 profiles.
+
+C₄¹∃ at n ≤ 5 was already certified, so the gain is again the proof structure. Each theorem's count hypothesis is
+checked per run. It is not yet derived from the structure of P.
+
+**Open for all n.** The three counts:
+- (b′) of B₄ʷ-end, "(s2) or fallback", §20–§21;
+- (c′) of the fall of k, through the accounting lemma above;
+- (Q-Tb).
+
+A general proof also has to show that, when the count for q's rotation fails, a fall of some k is available: some
+frozen k whose pick r needs, with R_k ∩ W_r a single good.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1458,6 +1590,9 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§24:** Theorem Φ, the fall of a frozen k ≠ q whose pick r needs, covers the 104 n = 5 profiles §22 left. So every
+   profile at n ≤ 5 has a q-first run covered by a written theorem, checked per run. Next: derive (c′) for the fall
+   from the accounting lemma of §24, and show that a fall is available whenever q's rotation fails its count.
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every

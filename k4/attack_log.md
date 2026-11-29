@@ -1560,3 +1560,9 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   n ≤ 5 (574,615,296 at n = 5) has a q-first run that LB₄ʳ completes with at most one rotation, under all three
   conventions. Proving this statement, C₄¹-Q, would give TARGET₄¹. B₄ʷ-end covers the rotations of q; the 104 n = 5
   profiles §22 leaves need rotations of other agents, which is the next piece.
+- TIME UTC: Theorem Φ (`k4/one4.md` §24; ledger K4.ONE4.PHI, PROVED, written proof, not yet refereed; K4.ONE4.QFIRST5,
+  EVIDENCE). The theorem is a rotation of any frozen agent k ≠ q with an owner that is free after it; it follows from
+  Theorem 1′₄. All 104 n = 5 profiles the q-first route missed are covered by one shape, the fall of k: r takes Y_k,
+  and k drops to its single good of J ∪ B_r and becomes the owner. The accounting lemma explains why: the owner's set
+  stays W_r, Y_r can now go to a slot, and every agent only r needed becomes free. 0 proof failures (raw_efx0). Every
+  profile at n ≤ 5 now has a q-first run covered by a written theorem, with its count checked per run.
