@@ -1525,7 +1525,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
 - 08:52 UTC: refuted the monotone entry move at n = 5. The last-entry move raises ω in 133 of 732,666 runs, and every
   entry does in 62. Smallest case: n = 5, m = 8 (`attempts/k4-entry-move-monotone.md`). The iterated route of §16 is
   dropped. The entry move still lowers the key in 99.96% of n = 5 runs, but it is not universal.
-- TIME UTC: second route, q first (`k4/one4.md` §17; ledger K4.ONE4.QFIRST, written proof, not yet refereed). With q
+- 09:39 UTC: second route, q first (`k4/one4.md` §17; ledger K4.ONE4.QFIRST, written proof, not yet refereed). With q
   inserted first, (Tc) and G2 cannot occur, and a need chain from q to r makes B₄ʷ apply. So C₄¹∃ reduces to two
   statements about single states: (Q-Tb) and (Q-NC). With A₄⁺(o), only "q frozen, no chain to r" is left uncovered
   (120 / 4,368 / 116,526 runs at n = 3 / 4 / 5). Next: a B₄ʷ-type theorem for chains from q to a terminal t ≠ r.
