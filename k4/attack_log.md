@@ -1538,3 +1538,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   hypothesis. The count holds in every uncovered q-first run at n ≤ 4 and in 25,184 of 25,216 sampled at n = 5, and
   brute force agrees. So the q-first route is complete at n ≤ 4 case by case. Open: the general count, via the
   (α)/(β) argument of §19, and (Q-Tb).
+- 12:39 UTC: count lemma for B₄ʷ-end (written, not yet refereed; ledger K4.ONE4.B4WCOUNT, `k4/one4.md` §20). With q's
+  base O inside J, the count follows from three structural conditions (s1)–(s3) on need chains. These hold whenever
+  such an O exists (all of n ≤ 4; 25,184 on the n = 5 sample). The q-first route now rests on: proving (s1)–(s3), the
+  runs whose exposure needs Y_r (32 on the n = 5 sample), and (Q-Tb).
