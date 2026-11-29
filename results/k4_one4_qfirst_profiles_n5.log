@@ -1,0 +1,9 @@
+$ python3 k4/one4_qfirst_profiles.py results/k4_certs_5_n4_1.json.gz
+  profiles with no q-first run covered by the theorems: 65180
+    of which some uncovered q-first run satisfies B4w-end (b'): 65076
+    of which none does: 104
+  smallest uncovered q-first run of a profile covered by neither: KCASE n=5 m=8 sets=[[0,2,3,4],[1,6,7],[2,5,6],[3,5,7],[4,6,7]] vals=[[2,7,4,8],[2,4,3],[2,3,4],[3,4,2],[4,2,3]] order=0 4 1 3 2  picks=4,6,2,5,7 blocks=0,0,0,0,0 upg= frozen=0 1 3  J=b w=1
+
+real	1m31.117s
+user	5m34.667s
+sys	0m16.404s

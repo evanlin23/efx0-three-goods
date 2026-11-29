@@ -1,0 +1,4 @@
+$ python3 k4/one4_qfirst_profiles.py results/k4_certs_4_n4_1.json.gz
+  profiles with no q-first run covered by the theorems: 3660
+    of which some uncovered q-first run satisfies B4w-end (b'): 3660
+    of which none does: 0

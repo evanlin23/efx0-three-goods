@@ -1368,6 +1368,37 @@ On the n = 5 sample, (s2) ∨ fallback holds exactly in the 25,024 runs where (b
    all but 16 of them (§19).
 3. (Q-Tb).
 
+## 22. The q-first route per profile (2026-11-29; computational)
+
+C₄¹∃ needs, for each profile, **one** covered run. So the right count for the q-first route is per profile. A profile
+is covered if some run with q inserted first is covered, either:
+- by the theorems of `k4/c4.md` with A₄⁺(o), so the profile is not a FAIL line of `k4/c4check.c -X -P2 -Q -i2`; or
+- by Theorem B₄ʷ-end with (b′) (§19), on one of its uncovered q-first runs.
+
+`k4/one4_qfirst_profiles.py` (logs `results/k4_one4_qfirst_profiles_n3.log`, `results/k4_one4_qfirst_profiles_n4.log`,
+and n = 5 in `results/k4_one4_qfirst_profiles_n5.log`):
+
+| n | profiles with no q-first run covered by the theorems | rescued by B₄ʷ-end | covered by neither |
+|---|---|---|---|
+| 3 | 120 | 120 | **0** |
+| 4 | 3,660 | 3,660 | **0** |
+| 5 | 65,180 | 65,076 | **104** |
+
+So at n ≤ 4 the q-first route covers every profile. At n = 5 it misses 104 profiles out of all strict profiles of the
+1,735 certified cores. In each of these, every uncovered q-first run fails (b′).
+
+Smallest such run: n = 5, m = 8, sets [[0,2,3,4],[1,6,7],[2,5,6],[3,5,7],[4,6,7]],
+vals [[2,7,4,8],[2,4,3],[2,3,4],[3,4,2],[4,2,3]] (q = agent 0), one block, order (0, 4, 1, 3, 2),
+picks (4, 6, 2, 5, 7), ω = 1. For these 104 profiles the route needs one more construction:
+- a rotation of another frozen agent;
+- or a rotation of q with O containing B_t (§19).
+
+The proof status of the q-first route is:
+- **proved:** the structure lemma (§17), Theorem B₄ʷ-end (§19), (s1′) and (s3) (§20), and the two-junk fallback
+  (§21);
+- **checked per run, not proved:** (s2) or the fallback, at n ≤ 4;
+- **open:** (Q-Tb), which the theorems cover on all data, and the 104 n = 5 profiles.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
