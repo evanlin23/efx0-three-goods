@@ -1055,6 +1055,63 @@ So (a) can fail only when the last chain agent is free while t has no such priva
 envy-free upgrade of k releases the goods only k needs. Ruling out that one configuration for the last entry, and
 handling cascades that are not a single chain (`attempts/k4-entry-move-R-only.md`), is the open step.
 
+## 17. A second route: runs with q inserted first (2026-11-29; structure lemma proved, rest open)
+
+Lemma X compares runs. C₄¹∃ needs only one covered run per profile, so one may fix the first insertion to be q and
+ask which states remain uncovered. `k4/c4one.md` §3 recorded that with q first, G2, (Tc) and the failures of B₄ʷ's
+(i)/(ii) never occur at n ≤ 5, and that every remaining run had a repair. Three of these facts have short proofs.
+
+**Lemma (q-first structure).** Let P come from a run of Phase 1 whose first insertion is the 4-good agent q, followed by
+envy-free upgrades, with ω ≥ 1 and q the only 4-good agent. Then q leads block 0, holds its top a_q, and:
+- **(a)** (Tc) of Theorem A₄ᵀ does not hold;
+- **(b)** G2 does not occur: there is no LB⁺ bad case with r = q;
+- **(c)** if q is frozen, exposed, and has a need chain to r, then all hypotheses of Theorem B₄ʷ hold, so q is a valid
+  owner after the rotation.
+
+*Proof.*
+- (a) (Tc) needs ℓ_q ∈ F. But ℓ_q = q, and in Theorem A₄ᵀ q ∈ T.
+- (b) Suppose r = q. Every agent processed after r is upgraded (A2), and every agent other than q is processed after
+  q. So U = N ∖ {q}. Upgraded agents need nothing, and q holds its top, so NA = ∅ and F = ∅. LB⁺'s bad case needs
+  k* ∈ F, so it cannot hold.
+- (c) The need chain lies in one block (B2) and ends at r ∈ B\*, so q ∈ B\*. B\* is the last block (A2), so block 0 is
+  the only block and k\* = q. Now check B₄ʷ's conditions:
+  - Condition (ii) holds since k* = w = q.
+  - By Lemma E(i) of `k4/c4.md`, every exposed 3-good agent leads its block. The only leader is q, so E_r ∖ {q} = ∅,
+    and condition (i) holds trivially.
+  - Finally r ≠ q, since q ∈ F and r ∈ T. So r is 3-good and cannot be a 4-good agent exposed after the rotation.
+  - Theorem B₄ʷ then applies. ∎
+
+**The reduction.** With one 4-good agent, the runs the theorems leave open are those of K4.C4.GAP (ledger;
+`k4/c4.md` §6.2). By the lemma, an uncovered q-first run lies in one of two classes:
+- (Tb), where q is a free exposed agent;
+- "q frozen and exposed with no need chain to r" (G1F_nochain).
+
+So C₄¹∃ follows from two statements about single states, with no comparison of runs:
+- **(Q-Tb)** In (Tb) with q first, some owner satisfies the count of Theorem A₄⁺ (`k4/c4one.md` §5). On the data,
+  owner q always does.
+- **(Q-NC)** In G1F_nochain with q first, for some choice of the rest of the insertion sequence, some valid completion
+  exists.
+
+**Data** (`k4/one4_qfirst.py`; logs `results/k4_one4_qfirst_n3.log`, `results/k4_one4_qfirst_n4.log`, and n = 5 in
+`results/k4_one4_qfirst_n5.log`). Take q first, every order of the rest, and the theorems with A₄⁺(o).
+- The only class left uncovered is G1F_nochain: 120 runs at n = 3, 4,368 at n = 4, and 116,526 at n = 5 (distinct
+  KCASE lines).
+- (Tb) never appears: A₄⁺(o) covers all of it, so (Q-Tb) holds on the data, case by case.
+- For G1F_nochain, `k4/c4one_run.py` (`results/k4_c4one_classes.log`) found a repair in every q-first run at n ≤ 5:
+
+| repair | n = 4 runs (of 14,812) | n = 5 runs (of 626,364) |
+|---|---|---|
+| rotate q along a need chain to a terminal t, then owner q | 12,628 | 568,488 |
+| owner t | 10,700 | 506,248 |
+| any other owner | 11,772 | 539,756 |
+| `lb4.c`'s single-rotation search | 14,536 | 625,936 |
+
+  The counts are not exclusive.
+
+**What this route needs.** A theorem like B₄ʷ for need chains that end at a terminal t ≠ r ("B₄ʷ(t)"), and owner-t
+and other-owner theorems, together covering G1F_nochain with q first. Each is a statement about one state. Unlike the
+moves of §2–§13, none needs a realization hypothesis.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1071,6 +1128,8 @@ for the n = 4 runs with only a key step.
    case t = r (the last needy terminal) under (R), where the cascade is one alternating sequence (§15). (R) alone covers
    only 19.6% of that case (`attempts/k4-entry-move-R-only.md`). The iterated route of §16 (monotonicity plus a
    tie-breaking potential) is refuted at n = 5 (`attempts/k4-entry-move-monotone.md`).
+   **Second route (§17):** with q inserted first, a proved structure lemma leaves only (Tb) and G1F_nochain. Next: a
+   B₄ʷ-type theorem for need chains from q ending at a terminal t ≠ r.
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
