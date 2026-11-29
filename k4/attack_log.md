@@ -1553,6 +1553,6 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   fallback covers every uncovered q-first run at n ≤ 4: 4,104 + 264 runs at n = 4, 0 left. On the n = 5 sample it
   covers 25,024 of 25,216, matching (b′) exactly. Open: a general proof of "(s2) or fallback", the 192 n = 5 sample
   runs, and (Q-Tb).
-- TIME UTC: q-first route per profile (`k4/one4.md` §22; ledger K4.ONE4.QFIRSTPROF, EVIDENCE). Every profile at n ≤ 4
+- 15:40 UTC: q-first route per profile (`k4/one4.md` §22; ledger K4.ONE4.QFIRSTPROF, EVIDENCE). Every profile at n ≤ 4
   has a q-first run covered by the theorems or by B₄ʷ-end; B₄ʷ-end alone rescues 120 / 3,660 profiles at n = 3 / 4. At
   n = 5, B₄ʷ-end rescues 65,076 of 65,180 profiles; 104 are left. Smallest: n = 5, m = 8.
