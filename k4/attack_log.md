@@ -1490,3 +1490,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   second good. It covers all 160 G2 runs left at n = 4, with 0 proof-step failures, so G2 and (Tb) are done at n = 4.
   n = 4 now: written moves 95.1%, with B₄ʷ steps 97.3%, key-only 800 runs, all with q frozen (610 of them with q
   holding its top).
+- 03:38 UTC: Lemma Δ (written, not yet refereed; ledger K4.ONE4.DELTA, `k4/one4.md` §10) handles an agent with no pick
+  taking a displaced top. u, which had no pick (two slots), takes the top Y_d of d, and d falls to junk. ω drops by
+  the number F ≥ 1 of holders of u-goods that only u needed. It covers 372 of the 486 key-only q-frozen (i)/(ii) runs
+  at n = 4, with 0 proof-step failures. n = 4 now: written moves 96.4%, with B₄ʷ steps 98.6%, key-only 428 runs
+  (114 (i)/(ii), 314 no chain).
