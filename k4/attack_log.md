@@ -1495,3 +1495,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   the number F ≥ 1 of holders of u-goods that only u needed. It covers 372 of the 486 key-only q-frozen (i)/(ii) runs
   at n = 4, with 0 proof-step failures. n = 4 now: written moves 96.4%, with B₄ʷ steps 98.6%, key-only 428 runs
   (114 (i)/(ii), 314 no chain).
+- 04:57 UTC: Lemma Ψᶠ and two relaxations (written, not yet refereed; ledger K4.ONE4.PSIF, `k4/one4.md` §11–§12).
+  Under (R\*), fall chains may run into later blocks, and the last chain agent may be free, paid for by (C) or by x
+  keeping its slot. Ψᵘ also holds under (R\*). First full check at n = 5 (`k4/one4_coverage.py`, 732,666 uncovered
+  runs, 0 proof-step failures): written moves cover 97.0% (refereed alone 80.5%); at n = 4 they cover 99.5%. Left:
+  68 key-only runs at n = 4, and 21,789 runs at n = 5.
