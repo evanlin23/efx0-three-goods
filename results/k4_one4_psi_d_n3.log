@@ -1,0 +1,10 @@
+$ python3 k4/one4_psi_d.py results/k4_certs_3.json.gz
+  runs left after the written moves of k4/one4.md §2-§4, §7-§8: 12
+  (class, Lemma Psi-d verdict, first-insertion outcome of k4/one4_firstins.py): count
+    ('q frozen, no chain to r', 'Psi1/Psi2 fail', 'B4w') 12
+  total by verdict: {'Psi1/Psi2 fail': 12}
+  proof-step failures: 0
+
+real	0m0.946s
+user	0m2.695s
+sys	0m0.186s
