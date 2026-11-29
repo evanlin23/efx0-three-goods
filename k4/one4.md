@@ -930,6 +930,65 @@ the upgraded-grabber ones (§12). At n = 5:
 Proving that step 1 or step 2 succeeds for some entry, or for some agent on the way, is the exhaustiveness problem in
 its sharpest form.
 
+## 15. One quantity and one move: the frozen count and the entry move (2026-11-29)
+
+**The frozen-count identity (proved).** For every state P (a run of Phase 1 followed by envy-free upgrades),
+ω(P) = m − 2n + |F(P)|, and |F(P)| = |NA(P)|.
+
+*Proof.* Let p₀ be the number of agents with no pick. Such agents are not upgraded, since an upgrade needs a pick, and
+are not frozen, since they hold nothing. So they are terminals with cap 2.
+- An upgraded agent holds two goods, and every other agent with a pick holds one. So
+  |J| = m − (n − p₀) − |U|.
+- S = (|T| − p₀) + 2p₀ = |T| + p₀.
+
+Hence ω = |J| − S = m − n − |U| − |T| = m − 2n + |F|, using n = |U| + |T| + |F|.
+
+For |F| = |NA|: every good of NA is the pick of an agent outside U.
+- Junk goods are in no N_i by (I2).
+- An upgraded agent's goods were not in NA when its base was formed, and NA only shrinks.
+
+So NA consists of picks of non-upgraded agents, whose holders are frozen by definition, and every frozen agent's pick
+is in NA. ∎
+
+So m − 2n is fixed by the instance, and **lowering ω means lowering the number of frozen agents**, equivalently the
+number of needed goods. key(τ) orders runs by (|NA|, q frozen, −pos(q)).
+
+Every count argument of §2–§13 is an instance of one bookkeeping rule: |NA(P′)| = |NA(P)| − (released) + (new), where:
+- a good is *released* if it is needed in P but not in P′ (for example, its only needers rose to it or above, or were
+  upgraded);
+- a good is *new* if it is needed in P′ but not in P (for example, the old pick of a falling agent that was free in P).
+
+For instance, Lemma Ψ's count is:
+- y_k's upgrade releases Y_{y_k}, which by (Ψ4) only y_k needs after the fall;
+- nothing is new, because the chain agents were frozen, so their picks were already needed, and g_k is junk;
+- so |NA| falls by 1.
+
+Ψᶠ's free y_k is exactly one new good (its old pick), paid for by a release under (C) or (X).
+
+**The entry move (computational).** In Ψ's move, x is inserted at the start of its block. §14's entry t is the natural
+choice of x. The move is:
+1. ρ's earlier blocks as in ρ;
+2. then t;
+3. then the other agents in ρ's order, an agent that has lost a good first (a P-step), otherwise the next one;
+4. then envy-free upgrades to a fixpoint.
+
+`k4/one4_entry_move.py` (logs `results/k4_one4_entry_move_n3.log`, `results/k4_one4_entry_move_n4.log`) tries every
+entry t of every uncovered run. The identity has 0 failures, and the move lowers key(τ) for some entry in:
+- **every one of the 2,134 uncovered runs at n = 3**;
+- **29,837 of the 29,901 at n = 4 (99.8%)**.
+
+The 64 exceptions at n = 4 are G2 runs whose only entry is q. In them, inserting first a frozen agent that holds its top
+lowers the key instead.
+
+**The target, stated precisely (open, not claimed).** *Entry-move lemma:* if a run is uncovered, then inserting some
+entry t at its block's start lowers key(τ), or (in the exception shape) inserting some frozen agent that holds its
+top does.
+
+With §14 this would prove Lemma X, hence C₄¹∃ and TARGET₄¹. In the language above, it asks: when t takes its top, the
+goods only t needed are released, and the fall cascade it starts must create fewer new needed goods than it releases.
+Every lemma of §2–§13 proves this for one shape of cascade. A general proof must bound the new goods of an arbitrary
+cascade. That is the remaining mathematical step.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -940,8 +999,9 @@ for the n = 4 runs with only a key step.
    and 20 with no chain to r. Most have a free chain agent before the last. n = 3 is fully covered (§13).
 2. **The 20,429 n = 5 runs with no written move** (§12), led by q frozen with (i)/(ii) failing (9,684). Start from
    the smallest run of each class in `results/k4_one4_coverage_n5_sec13.log`.
-3. **Exhaustiveness** (§14): the entry lemma gives a terminal t that needs a good in every uncovered run. Next:
-   classify how the fall chain from t can fail (Ψ2), and show that each failure hands a move to another agent.
+3. **Exhaustiveness** (§14–§15): the entry lemma gives a terminal t that needs a good in every uncovered run, and
+   inserting some entry lowers the key in 100% (n = 3) and 99.8% (n = 4) of them. Next: prove the entry-move lemma of
+   §15 by bounding the new needed goods of the cascade that t starts, in the released/new count.
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every

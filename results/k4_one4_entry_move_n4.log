@@ -1,0 +1,8 @@
+$ python3 k4/one4_entry_move.py results/k4_certs_4_n4_1.json.gz
+    ('(Tb)', 'identity holds', 'entry move lowers the key') 3080
+    ('(Tc)', 'identity holds', 'entry move lowers the key') 6976
+    ('G2', 'identity holds', 'entry move lowers the key') 10639
+    ('G2', 'identity holds', 'no entry move works (q the only entry)') 64
+    ('q frozen, (i)/(ii) of B4w fail', 'identity holds', 'entry move lowers the key') 2290
+    ('q frozen, no chain to r', 'identity holds', 'entry move lowers the key') 6852
+  uncovered runs: 29901  identity failures: 0  entry move lowers the key: 29837
