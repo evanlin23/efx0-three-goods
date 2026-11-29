@@ -1168,13 +1168,14 @@ count they were used to prove.
 - O ⊆ R_q ∩ W_t.
 
 Let P′ be the rotation: each x_i (1 ≤ i ≤ s) takes Y_{x_{i−1}}, B_t is released, and q takes the base O and joins U′.
-So J′ = W_t ∖ O. Let E′ be the set of agents x ∉ U′ (x ≠ q) that are threatened by W_t with their base in P′.
-Suppose
+So J′ = W_t ∖ O. Suppose
 - **(a)** v_q(O) > v_q(a_q), and
-- **(b)** some H′ ⊆ J′ with |H′| ≤ S′ (the slots of P′) leaves every x ∈ E′ not threatened by W_t ∖ H′.
+- **(b′)** some C′ ⊆ J′ with |C′| ≤ S′ (the slots of P′) is such that no agent x ∉ U′, x ≠ q, is threatened, with
+  its base in P′, by X_q := O ∪ (J′ ∖ C′).
 
-Then q is a valid owner of P′: placing H′ (and further goods of J′, up to S′) into the slots and giving the rest of J′
-to q, X_q = O ∪ (J′ ∖ C′), is EFX₀.
+Then q is a valid owner of P′: placing C′ into the slots (at most cap′ goods each) and giving the rest of J′ to q is
+EFX₀. A sufficient form of (b′) is **(b)**: some H′ ⊆ J′ with |H′| ≤ S′ leaves every agent threatened by W_t with its
+base not threatened by W_t ∖ H′. Take C′ ⊇ H′; then X_q ⊆ W_t ∖ H′, and monotonicity gives (b′).
 
 *Proof.*
 1. **Validity of P′.**
@@ -1194,11 +1195,9 @@ to q, X_q = O ∪ (J′ ∖ C′), is EFX₀.
    - terminal picks, which are not in NA′;
    - slot goods from J′, which are not in NA′ by (V1);
    - upgraded pairs, which avoid NA′ by (V2).
-4. **The other agents and X_q ⊆ W_t.**
-   - An agent not threatened by W_t with its base is safe, by monotonicity: X_q ⊆ W_t, and its bundle contains its
-     base.
-   - An agent x ∈ E′ is safe because X_q ⊆ W_t ∖ H′ (H′ ⊆ C′ lies outside X_q), and by (b) x is not threatened by
-     W_t ∖ H′.
+4. **The other agents and X_q.** By (b′), no agent outside U′ other than q is threatened by X_q with its base. Its
+   bundle contains its base, so by monotonicity it is not threatened by X_q with its bundle. Upgraded agents hold
+   envy-free bases.
 5. Only X_q has more than two goods, and frozen agents hold exactly their base. So Theorem 1′₄ (K4.LB4.S) applies. ∎
 
 The proof does not use that q was inserted first; that was only needed for q to hold its top. With q first, q holds
@@ -1216,16 +1215,24 @@ only failure is an LB⁺-type bad case: every terminal of P′ is used by the le
 that remains to be proved in general.
 
 **Checked** (`k4/one4_b4w_end.py`; logs `results/k4_one4_b4w_end_n3.log`, `results/k4_one4_b4w_end_n4.log`,
-`results/k4_one4_b4w_end_n5_sample300.log`). The checker evaluates (a) and (b) directly, with no completion search.
-On the uncovered q-first runs, the hypotheses hold in:
+`results/k4_one4_b4w_end_n5_sample300.log`). The checker evaluates (a) and (b′) directly: it searches for C′, but runs
+no EFX₀ completion check. On the uncovered q-first runs, the hypotheses hold in:
 - **every run at n = 3 (120) and n = 4 (4,368)**;
-- 25,184 of 25,216 runs on a sample of 300 n = 5 cores.
+- 25,024 of 25,216 runs on a sample of 300 n = 5 cores.
 
 The independent brute-force search (`k4/one4_b4w_end_cross.py` against `k4/one4_qfirst_repair.py`; logs
 `results/k4_one4_b4w_end_cross_n4.log`, `results/k4_one4_b4w_end_cross_n5_sample300.log`) finds an EFX₀ completion in
-every run where the hypotheses hold. Of the 32 where they fail, a rotation still works in 16 and none in 16.
+every run where the hypotheses hold. Of the 192 sampled n = 5 runs where they fail, a rotation (with O allowed to
+contain B_t) still works in 176, and none in 16.
 
-**Consequence.** With the q-first structure lemma (§17), a q-first run at n ≤ 4 is covered by:
+*Correction (2026-11-29, 14:00 UTC).* The first version of this section stated hypothesis (b) with "threatened by W_t ∖
+H′" and reported the counts from a checker whose threat test removed only goods the agent values. The definition of
+`k4/c4.md` §1 removes any good of the bundle. With the correct test, (b) holds in only 4,104 of the 4,368 n = 4 runs.
+The 264 others need the weaker (b′): there q's bundle is exactly O = {b_x, c_x} for an exposed leader x, which then
+sees one good after a removal. The theorem is now stated with (b′), and the counts above come from the corrected
+checker.
+
+**Consequence.** With the q-first structure lemma (§17), every q-first run at n ≤ 4 is covered by:
 - the theorems of `k4/c4.md`, with A₄⁺(o);
 - or Theorem B₄ʷ-end, whose count is checked per run.
 
@@ -1234,13 +1241,14 @@ gain is the proof structure, not the result. For all n, two things are open:
 - the general count (b), via the (α)/(β) argument above;
 - (Q-Tb) for the (Tb) runs.
 
-At n = 5 the count also fails in 32 of the sampled runs.
+At n = 5, (b′) also fails in 192 of the sampled runs.
 
 ## 20. The count of Theorem B₄ʷ-end from three structural conditions (2026-11-29; written proof, not yet refereed)
 
 **Lemma (count).** Let P come from a q-first run, with q frozen and exposed, and q = x₀ → … → x_s = t a need chain to a
 terminal t ≠ r. Let O ⊆ R_q ∩ J with v_q(O) > a_q, and let P′ be the rotation of Theorem B₄ʷ-end. Suppose:
-- **(s1)** the good Y_{x_{s−1}} is needed in P by no agent other than t;
+- **(s1′)** the good Y_{x_{s−1}} is needed in P by no agent other than t, or q's block has a terminal of P other than t
+  and r;
 - **(s2)** no agent x of class (β) below has {b_x, c_x} ⊆ O;
 - **(s3)** if r is in class (β), then for every leader x of class (β) whose need chains all end at r, x and r share a
   good of J ∖ O.
@@ -1265,8 +1273,10 @@ Then hypothesis (b) of Theorem B₄ʷ-end holds, so q is a valid owner of P′.
    - Hence the (β) agents other than r lead distinct blocks, none of them block 0, whose leader is q.
 4. **H′ and the slots.** Take H′ = {Y_t} ∪ {h_x}, with one good h_x ∈ {b_x, c_x} ∖ O for each (β) agent x; it exists
    by (s2). Assign distinct slots of P′:
-   - **Y_t → t.** t takes Y_{x_{s−1}}. By (s1) nobody else needed it in P, and needs only shrink, so nobody needs it
-     in P′. So t ∈ T′.
+   - **Y_t → t, or to the other terminal of q's block.** If Y_{x_{s−1}} is needed by no one but t, then after t takes it
+     nobody needs it in P′ (needs only shrink), so t ∈ T′. Otherwise (s1′) gives a terminal of P in block 0 other
+     than t and r, which keeps its pick and is in T′. Neither is τ(x) for a (β) leader, whose terminals lie in other
+     blocks, and neither is r.
    - **h_x → τ(x)** for a (β) leader x: τ(x) is a terminal ending a need chain from x (x itself if x ∈ T). It lies
      in x's block, which is not block 0. So it is not on q's chain, keeps its pick, and is in T′, since
      NA′ ⊆ NA. Distinct blocks give distinct τ(x), all different from t.
@@ -1276,26 +1286,45 @@ Then hypothesis (b) of Theorem B₄ʷ-end holds, so q is a valid owner of P′.
    So |H′| ≤ S′, and every x ∈ E′ has a good of L′_x in H′. Then x sees at most one good of R_x in W_t ∖ H′, worth
    less than a_x, so it is not threatened. ∎
 
-**Corollary.** In a q-first run where q is frozen and exposed with no need chain to r, if (s1)–(s3) hold for some need
-chain q → t and some O ⊆ R_q ∩ J with v_q(O) > a_q, then rotating q to t and making q the owner gives an EFX₀
-allocation.
+**(s1′) and (s3) always hold** (when q is first, frozen and exposed, with no need chain to r). So only (s2) is a real
+hypothesis.
 
-**Checked** (`k4/one4_b4w_end_s123.py`; logs `results/k4_one4_b4w_end_s123_n3.log`, `results/k4_one4_b4w_end_s123_n4.log`,
-`results/k4_one4_b4w_end_s123_n5_sample300.log`). In **every** uncovered q-first run that has some O ⊆ R_q ∩ J worth more
-than a_q, some chain and some such O satisfy all of (s1)–(s3):
-- n = 3: 120 of 120;
-- n = 4: 4,368 of 4,368;
-- n = 5: 25,184 on the 300-core sample.
+*(s3).* A (β) leader x whose need chains all end at r lies in r's block (B2). If r is in class (β), r also leads its
+block, by step 3. Two leaders of one block coincide, so x = r, which is excluded.
 
-The only failures, 32 n = 5 sample runs, are runs with **no** O ⊆ R_q ∩ J worth more than a_q: there q's exposure
-needs Y_r, which a rotation to t ≠ r cannot use.
+*(s1′).* Let t be the end of a need chain from q. If q's block has a terminal other than t and r, we are done.
+Otherwise, let w be the agent processed last among those that have a need chain from q and whose pick t needs (the
+chain's last agent is one). Suppose some u ≠ t also needs Y_w. Then u is in block 0 (B2) and is not upgraded.
+- If u were a terminal, it would be r, since t and r are the only terminals of block 0. Then q → … → w → r would be a
+  need chain to r, which is excluded.
+- So u ∈ F. By (A4) it has a need chain to a terminal of block 0. That terminal is not r (that would again give a
+  chain from q to r), so it is t.
+- That chain is increasing in processing order (A4). Its last agent before t is processed after u, hence after w. It
+  has a need chain from q (through w and u), and t needs its pick. This contradicts the choice of w.
+
+So Y_w is needed by t alone, and the chain q → … → w → t satisfies (s1′). ∎
+
+**Corollary.** In a q-first run where q is frozen and exposed with no need chain to r, suppose some O ⊆ R_q ∩ J with
+v_q(O) > a_q satisfies (s2) for some need chain from q to a terminal t. Then rotating q to t and making q the owner
+gives an EFX₀ allocation.
+
+**Checked** (`k4/one4_b4w_end_s123.py`, with the corrected threat test of §19; logs `results/k4_one4_b4w_end_s123_n3.log`,
+`results/k4_one4_b4w_end_s123_n4.log`, `results/k4_one4_b4w_end_s123_n5_sample300.log`).
+- (s1) and (s3) hold in every run checked, as they must.
+- (s2) holds, for some chain and O, in:
+  - n = 3: 120 of 120;
+  - n = 4: 4,104 of 4,368 (it fails in 264);
+  - n = 5: 23,196 of 25,216 on the 300-core sample (it fails in 1,988).
+- 32 of the sampled n = 5 runs have **no** O ⊆ R_q ∩ J worth more than a_q: there q's exposure needs Y_r.
+
+In the runs where (s2) fails, every valid O contains {b_x, c_x} for some exposed leader x. Theorem B₄ʷ-end still
+applies to all of them at n = 4, through (b′) with X_q = O: all other goods fit into slots, and x then sees one good of
+{b_x, c_x} after a removal.
 
 **So the q-first route now rests on three open statements:**
-1. **(s1)–(s3) always hold** when some O ⊆ R_q ∩ J is worth more than a_q. These are statements about need chains in
-   one block: (s1) an end of a chain whose last good only that end needs; (s2) a choice of O avoiding an exposed
-   leader's {b, c}; (s3) no conflict at r.
-2. **The runs with no such O** (q's exposure depends on Y_r). In these, the general rotation search still finds a
-   repair in 16 of the 32 sampled runs (§19).
+1. **(s2), or its replacement by (b′) with X_q = O,** when every valid O contains an exposed leader's {b_x, c_x}. That
+   needs all other goods of J′ to fit into the slots.
+2. **The runs with no O ⊆ R_q ∩ J worth more than a_q** (q's exposure depends on Y_r).
 3. **(Q-Tb).**
 
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
@@ -1317,9 +1346,10 @@ for the n = 4 runs with only a key step.
    **Second route (§17–§18):** with q inserted first, a proved structure lemma leaves only (Tb) and G1F_nochain. One
    repair (rotate q to a chain end t, q taking a suitable O) covers every such run at n ≤ 4, and all but 16 of a
    25,216-run n = 5 sample. **Theorem B₄ʷ-end** (§19) proves the repair under a count hypothesis that holds in every
-   uncovered q-first run at n ≤ 4 and in 25,184 of the 25,216 sampled at n = 5. §20 proves the count from three
-   structural conditions (s1)–(s3), which hold in every such run where q has a set O ⊆ J worth more than a_q. Next:
-   prove (s1)–(s3), handle the runs where q's exposure needs Y_r, then (Q-Tb).
+   uncovered q-first run at n ≤ 4 and in 25,024 of the 25,216 sampled at n = 5 (corrected checker, §19). §20 proves
+   the count from (s1′), (s2), (s3); (s1′) and (s3) always hold, and (s2) holds in 4,104 of the 4,368 n = 4 runs (the
+   rest go through (b′) with q's bundle exactly O). Next: prove (s2) or the (b′) fallback in general, handle the runs
+   where q's exposure needs Y_r, then (Q-Tb).
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
