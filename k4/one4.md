@@ -1897,6 +1897,69 @@ at most 2, matching §28. The repairs then line up with the two cases:
 2. explain why |T₀| = 1 and ρ(q) ≤ 2 in uncovered runs. If |T₀| ≥ 2, or q needs at most |T₀| goods, and β = 0, then
    Lemma D gives owner r directly.
 
+## 30. Lemma P: a two-good rotation of q lowers ω; the case split of Lemma D, completed at ω = 1 (2026-11-29; written proof, not yet refereed)
+
+**Lemma P.** In the setting of Theorem B₄ʷ-end, suppose:
+- O ⊆ R_q ∩ J has two goods, with v_q(O) > v_q(a_q);
+- the chain end t is still a terminal of P′ (its new pick Y_{x_{s−1}} is needed by no agent of P′).
+
+Then ω′ ≤ ω − 1.
+
+*Proof.*
+- **J′.** t is a terminal, so it is not upgraded, and B_t = {Y_t} or ∅. So J′ = (J ∖ O) ∪ B_t, and
+  |J′| = |J| − 2 + |B_t|.
+- **Slots.** Compare each agent's cap in P and P′:
+  - q has cap 0 in both: frozen in P, upgraded in P′.
+  - The chain agents x_i (1 ≤ i < s) have cap 0 in P, since they are frozen.
+  - t has cap(t) = 2 − |B_t| in P and cap′(t) = 1 in P′.
+  - Every other agent keeps its base. NA′ ⊆ NA (B₄ʷ-end, step 1; q has no needs since v_q(O) > a_q), so such an
+    agent frozen in P′ was frozen in P, and its cap does not drop.
+
+  So S′ ≥ S − (2 − |B_t|) + 1 = S − 1 + |B_t|.
+- Hence ω′ = |J′| − S′ ≤ ω − 1. ∎
+
+**Corollary P.** Suppose P is a q-first state with q frozen and exposed, no need chain from q to r, ω = 1, and some
+O ⊆ R_q ∩ J with two goods and v_q(O) > a_q. If q's block has exactly one terminal t₀ other than r, then B₄ʷ-end
+applies. The rotation of q along a chain to t₀, with base O, leaves ω′ ≤ 0, and q is a valid owner of P′ by the
+two-junk fallback (§21).
+
+*Proof.* The proof of (s1′) (§20) gives a need chain q → … → w → t₀ with Y_w needed in P by t₀ alone. Needs only
+shrink, so t₀ ∈ T′. Lemma P gives ω′ ≤ 0, and §21 applies. ∎
+
+**When block 0 has one terminal.** In a q-first run with q frozen and no need chain to r, q's chains end at
+terminals of block 0 other than r (A4), so |T₀| ≥ 1. If β = 0 and ρ(q) ≤ |T₀|, Lemma D makes owner r valid. So in an
+uncovered run with β = 0 and ρ(q) ≤ 2, **|T₀| = 1**. This explains the data of §29.
+
+**Checked** (`k4/one4_lemma_p.py`; logs `results/k4_one4_lemma_p_n3.log`, `results/k4_one4_lemma_p_n4.log`,
+`results/k4_one4_lemma_p_n5.log`). The script takes every chain whose end stays a terminal and every two-good
+O ⊆ R_q ∩ J, on every uncovered q-first run. It finds:
+- ω′ ≤ ω − 1 in all of them, with 0 violations (288, 9,816 and 270,658 pairs at n = 3, 4, 5);
+- at ω = 1 with a valid O, the fallback applies in all of them (216, 7,644 and 177,602);
+- |T₀| = 1 in every uncovered run with β = 0 and ρ(q) ≤ 2.
+
+**Where (s2) fails** (structure tally on all uncovered q-first runs with a valid O). In every such run, exactly one
+leader x has {b_x, c_x} ⊆ Q = R_q ∩ J.
+
+| case | runs at n = 5 | covered by |
+|---|---|---|
+| β = 0, \|Q\| = 2, Y_r ∈ R_q, ω = 1 | 2,772 | Corollary P |
+| β = 0, \|Q\| = 2, Y_r ∈ R_q, ω = 2 | 444 | the fallback (checked per run; why it holds is open) |
+| β = 1, \|Q\| = 2, ω = 1 | 150 + 1,908 + 180 | Corollary P |
+| β = 1, \|Q\| = 3, ω = 1, a two-good valid O exists | 168 | Corollary P |
+| β = 1, \|Q\| = 3, no two-good valid O (class F2) | 588 | Corollary S (§26) |
+
+At n = 4 the only case is the first (264 runs).
+
+**The proof of C₄¹-Q∀ so far, for an uncovered q-first run.**
+1. **(U1) or (U2)** (Lemma D). For β = 0, |T₀| = 1 (above).
+2. **Some O ⊆ Q is worth more than a_q.**
+   - If (s2) holds: B₄ʷ-end, by the count lemma (§20).
+   - If (s2) fails and a two-good valid O exists with ω = 1: Corollary P.
+   - If (s2) fails and no two-good valid O exists: Corollary S, if its hypotheses hold.
+   - **Open:** (s2) failing with ω ≥ 2 (444 runs at n = 5), and why (s2) fails only with one pair inside Q.
+3. **No O ⊆ Q is worth more than a_q (F-a):** Lemma F. **Open:** deriving (F-b), (F-c) and (F-d).
+4. **Open:** deriving Corollary S's hypotheses (the exposed set {q, k\*} and a free slot) in class F2.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1921,6 +1984,9 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§30:** Lemma P (a two-good rotation of q lowers ω) and Corollary P (at ω = 1, B₄ʷ-end applies through the
+   fallback whenever a two-good valid O exists); with Lemma D, |T₀| = 1 is explained. Open in the case split: (s2)
+   failing at ω ≥ 2, and the hypotheses of Lemma F and Corollary S.
    **§29:** Lemma D: owner r's deficit is at most max(0, ρ(q) − |T₀|) + β, so an uncovered q-first run is (U1) q
    needs more kept-out goods than block 0 has terminals besides r, or (U2) LB⁺'s bad case; on the data |T₀| = 1 and
    ρ(q) ≤ 2 always.
