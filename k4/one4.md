@@ -1382,10 +1382,22 @@ and n = 5 in `results/k4_one4_qfirst_profiles_n5.log`):
 |---|---|---|---|
 | 3 | 120 | 120 | **0** |
 | 4 | 3,660 | 3,660 | **0** |
-| 5 | NFIVE |
+| 5 | 65,180 | 65,076 | **104** |
 
-On a 300-core n = 5 sample, 16 profiles are covered by neither. In each of them, every uncovered q-first run fails
-(b′).
+So at n ≤ 4 the q-first route covers every profile. At n = 5 it misses 104 profiles out of all strict profiles of the
+1,735 certified cores. In each of these, every uncovered q-first run fails (b′).
+
+Smallest such run: n = 5, m = 8, sets [[0,2,3,4],[1,6,7],[2,5,6],[3,5,7],[4,6,7]],
+vals [[2,7,4,8],[2,4,3],[2,3,4],[3,4,2],[4,2,3]] (q = agent 0), one block, order (0, 4, 1, 3, 2),
+picks (4, 6, 2, 5, 7), ω = 1. For these 104 profiles the route needs one more construction:
+- a rotation of another frozen agent;
+- or a rotation of q with O containing B_t (§19).
+
+The proof status of the q-first route is:
+- **proved:** the structure lemma (§17), Theorem B₄ʷ-end (§19), (s1′) and (s3) (§20), and the two-junk fallback
+  (§21);
+- **checked per run, not proved:** (s2) or the fallback, at n ≤ 4;
+- **open:** (Q-Tb), which the theorems cover on all data, and the 104 n = 5 profiles.
 
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
