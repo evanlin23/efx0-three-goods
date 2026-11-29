@@ -1514,3 +1514,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   the key in 100% / 99.8% / 99.96% of uncovered runs at n = 3 / 4 / 5. That beats the whole catalogue (97.2% at n = 5).
   The last entry, r when r is needy, is nearly canonical. Under (R) the cascade is one alternating sequence of fallers
   and risers. Target: prove the entry-move lemma, starting with t = r under (R).
+- TIME UTC: tried the main case of the entry move (r needy) by the one-swap single-sequence analysis under (R). It
+  does not reach a proof: (R) holds in only 2,650 of 13,501 n = 4 runs, because agents that lost r's top get their
+  P-steps early and reorder the run. Recorded in `attempts/k4-entry-move-R-only.md` with the observed cascade: risers
+  move to their tops, frozen fallers drop to junk or Y_r. Next: a matching argument in the released/new count.
