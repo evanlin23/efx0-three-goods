@@ -1,0 +1,15 @@
+$ python3 k4/one4_psi_d.py results/k4_certs_4_n4_1.json.gz
+  runs left after the written moves of k4/one4.md §2-§4, §7-§8: 1616
+  (class, Lemma Psi-d verdict, first-insertion outcome of k4/one4_firstins.py): count
+    ('G2', 'holds', 'B4w') 6
+    ('G2', 'holds', 'key drops') 154
+    ('q frozen, (i)/(ii) of B4w fail', 'Psi1/Psi2 fail', 'key drops') 486
+    ('q frozen, no chain to r', 'D fails', 'key drops') 10
+    ('q frozen, no chain to r', 'Psi1/Psi2 fail', 'B4w') 656
+    ('q frozen, no chain to r', 'Psi1/Psi2 fail', 'key drops') 304
+  total by verdict: {'Psi1/Psi2 fail': 1446, 'holds': 160, 'D fails': 10}
+  proof-step failures: 0
+
+real	0m8.207s
+user	0m27.316s
+sys	0m2.375s

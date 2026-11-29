@@ -1485,3 +1485,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   one. It covers 400 more n = 4 runs (all 172 G2 runs where Ψᴿ's count failed), with 0 proof-step failures. n = 4 now:
   written moves 94.6%, with B₄ʷ steps 96.8%, key-only 954 runs. Ω with (R\*) in place of (H4)/(H5′) covers none of the
   runs left: (H1)–(H2c) already fail there, so it gets no ledger row.
+- 02:38 UTC: Lemma Ψᵈ (written, not yet refereed; ledger K4.ONE4.PSID, `k4/one4.md` §9) is the fall chain with a
+  displaced top. Inserting x first lets a frozen z take its top Y_d from d, which held its own top, and d falls to its
+  second good. It covers all 160 G2 runs left at n = 4, with 0 proof-step failures, so G2 and (Tb) are done at n = 4.
+  n = 4 now: written moves 95.1%, with B₄ʷ steps 97.3%, key-only 800 runs, all with q frozen (610 of them with q
+  holding its top).
