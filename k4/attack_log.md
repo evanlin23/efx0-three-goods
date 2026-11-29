@@ -1576,3 +1576,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   protects both, because the reason B₄ʷ-end fails (every O worth more than a_q contains g) also makes keeping g out
   of r's bundle safe for q. Corollary S covers all 588 (F2) runs, with 0 raw_efx0 failures. C₄¹-Q∀ now rests on three
   per-run counts: B₄ʷ-end (b′), Corollary S, and the fall for (F1) (208 runs).
+- 20:39 UTC: Lemma F (`k4/one4.md` §27; ledger K4.ONE4.LEMMAF, PROVED, written proof, not yet refereed). In class (F1)
+  (208 runs) q is threatened only through Y_r. The fall of k is owner r with its own pick moved into a slot: k's
+  bundle is exactly J, and q's junk is worth at most a_q. It holds in all 208 (F1) runs, with 0 raw_efx0 or
+  accounting failures. Every uncovered q-first run at n ≤ 5 is now covered by B₄ʷ-end, Corollary S or Lemma F,
+  split by whether q's junk alone beats a_q. Next: derive the per-run hypotheses from the structure of P.

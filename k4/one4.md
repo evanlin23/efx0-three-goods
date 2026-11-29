@@ -1709,6 +1709,75 @@ A proof for all n has to derive one of these from the structure of an uncovered 
 is: "the exposed set is {q, k\*} and S − cap(r) ≥ 1" whenever B₄ʷ-end fails with an O ⊆ R_q ∩ J worth more than
 a_q.
 
+## 27. Lemma F: the fall when q needs Y_r; it covers class (F1) (2026-11-29; written proof, not yet refereed)
+
+The 208 runs of class (F1) (§25) also have one shape (structure tally on all n = 5 runs; the hypotheses are checked
+below):
+- with owner r, q is the only exposed agent, and S − cap(r) = 1;
+- q is threatened only through Y_r ∈ R_q, which owner r cannot keep out of its bundle;
+- after the fall of a frozen k whose pick r needs, keeping out Y_r alone protects q.
+
+**Lemma F.** Let P be a state, and r the last agent of Phase 1 that is not upgraded. Suppose:
+- **(F-a)** q holds its top a_q, and v_q(R_q ∩ J) ≤ v_q(a_q);
+- **(F-b)** no agent other than q, r, k and the upgraded agents is threatened by J with its base;
+- **(F-c)** r holds a pick Y_r, and k ≠ q is frozen, holds Y_k, and is needed by r: r needs Y_k. Also:
+  - R_k ∩ (J ∪ {Y_r}) = {g} with g ∈ J;
+  - k's third good h lies in no base of two goods, or v_k(h) < v_k(g);
+- **(F-d)** after the fall, S′ − cap′(k) ≥ 1. By the accounting lemma of §24, S′ − cap′(k) = S − cap(r) + |F_r| − ε.
+
+Let P′ be the fall of k: r takes Y_k, Y_r is released, and k holds {g}. Then the following completion of P′ is EFX₀:
+- Y_r goes into the slot of a free agent other than k;
+- k's bundle is the rest of the junk, which is **exactly J**.
+
+*Proof.*
+1. **P′.** By the accounting lemma (§24), using (F-c), P′ is valid, k is free, and r is frozen.
+2. **k's bundle.** J′ = (J ∖ {g}) ∪ {Y_r}. With Y_r placed in a slot, X_k = {g} ∪ (J ∖ {g}) = J. Check (OC₄) for
+   every j ≠ k:
+   - **q:** v_q(J ∖ {h}) ≤ v_q(R_q ∩ J) ≤ v_q(a_q) by (F-a), and q's base is {a_q}.
+   - **r:** its base is now {Y_k}. r is 3-good: r ≠ q, because r needs Y_k while q holds its top and needs nothing. r ranks Y_k above Y_r. Every good of R_r
+     ranked above Y_r is needed by r, so it is not junk ((V1) in P). Hence R_r ∩ J contains at most r's third good,
+     ranked below Y_r. One good, worth less than Y_k, is no threat.
+   - **Other agents that are not upgraded:** their bases are unchanged, and (F-b) applies.
+   - **Upgraded agents:** they hold envy-free bases.
+3. **The slot.** The free agent receiving Y_r exists by (F-d).
+4. Only X_k has more than two goods, and frozen agents hold their bases. Theorem 1′₄ (K4.LB4.S) applies, with owner k
+   free. ∎
+
+So the fall of k is **owner r with its own pick moved into a slot**. The owner's bundle J is the same as in P. r gives
+up Y_r and takes k's pick, which it prefers. k, who values only g in W_r, takes r's role as owner.
+
+**Checked** (`k4/one4_fall_f1.py`; logs `results/k4_one4_fall_f1_n3.log`, `results/k4_one4_fall_f1_n4.log`,
+`results/k4_one4_fall_f1_n5.log`). The script evaluates (F-a) to (F-d) exactly. It also checks the accounting
+identity, computing F_r and ε from their definitions in §24, and confirms each completion with `k3algo.raw_efx0`.
+- Lemma F holds in **all 208 runs of (F1)**.
+- (F-a) fails in every other uncovered run except 720 B₄ʷ-end runs, where (F-b) fails.
+- There are 0 proof failures and 0 accounting failures.
+
+**The q-first route at n ≤ 5, summarized.** Every uncovered q-first run is covered by a written theorem whose
+hypotheses are checked on that run (§25–§27):
+
+| hypotheses | statement | uncovered q-first runs at n = 5 (of 116,526) |
+|---|---|---|
+| some O ⊆ R_q ∩ J with v_q(O) > a_q | B₄ʷ-end with (b′) | 115,730 |
+| some O ⊆ R_q ∩ J with v_q(O) > a_q | Corollary S (exposed {q, k\*}, one slot) | 588 (F2) |
+| v_q(R_q ∩ J) ≤ a_q | Lemma F (the fall of k; owner bundle J, Y_r in a slot) | 208 (F1) |
+
+At n ≤ 4, B₄ʷ-end covers every uncovered q-first run.
+
+**The dichotomy behind the table.**
+- **q's junk alone beats a_q.** Then q can be rotated (B₄ʷ-end). If that fails, a shared good protects q and k\*
+  (Corollary S).
+- **q's junk alone does not beat a_q.** Then Y_r is what threatens q, and the fall of k moves it into a slot
+  (Lemma F).
+
+**What remains for a proof for all n.** Derive, in an uncovered q-first run, the remaining hypotheses of these three
+statements from the structure of P:
+- (b′) of B₄ʷ-end;
+- the exposed set and the slot of Corollary S;
+- (F-b), (F-c) and (F-d) of Lemma F.
+
+(F-a), and the matching first hypothesis of Corollary S, split the cases.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1733,6 +1802,8 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§27:** Lemma F (the fall when q needs Y_r: owner bundle J, Y_r into a slot) covers all of (F1). Every uncovered
+   q-first run at n ≤ 5 is now covered by B₄ʷ-end, Corollary S or Lemma F, each checked per run.
    **§26:** Lemma S (one kept-out good protects q and a leader) covers all of (F2); what remains is (F1) (the fall)
    and deriving each count from the structure of P.
    **§25:** per run, every uncovered q-first run at n ≤ 5 is covered by B₄ʷ-end or by a fall (target statement
