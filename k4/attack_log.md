@@ -1581,3 +1581,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   bundle is exactly J, and q's junk is worth at most a_q. It holds in all 208 (F1) runs, with 0 raw_efx0 or
   accounting failures. Every uncovered q-first run at n ≤ 5 is now covered by B₄ʷ-end, Corollary S or Lemma F,
   split by whether q's junk alone beats a_q. Next: derive the per-run hypotheses from the structure of P.
+- 21:39 UTC: Theorem A₄ˢ(o) (`k4/one4.md` §28; ledger K4.ONE4.A4S, PROVED, written proof, not yet refereed). This is
+  A₄⁺(o) with one joint kept-out set D, and a choice of which free exposed agents use their own slot. On every
+  uncovered q-first run at n ≤ 5 it certifies owner r in exactly the runs where the exact owner test finds it valid
+  (44,190 at n = 5, including all of (F2)), with 0 raw_efx0 failures. A₄⁺(r) misses every uncovered q-first run by
+  exactly 1 or 2 slots. Next: a deficit lemma (agents other than q fit, apart from LB⁺'s bad case).

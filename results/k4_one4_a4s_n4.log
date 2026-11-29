@@ -1,0 +1,13 @@
+$ python3 k4/one4_a4s.py results/k4_certs_4_n4_1.json.gz
+  uncovered q-first runs: 4368
+  (class of §25, deficit of A4+(r) = dem+ - room, deficit of A4s(r) = dems - room (9 = none/infinite), some owner by A4s): runs
+    ("B4w-end (b')", 'deficit A4+(r) 1', 'A4s(r) 0', 'some owner by A4s') 1008
+    ("B4w-end (b')", 'deficit A4+(r) 1', 'A4s(r) 1', 'no owner by A4s') 1644
+    ("B4w-end (b')", 'deficit A4+(r) 1', 'A4s(r) 1', 'some owner by A4s') 1716
+  runs with owner r certified by A4s(r): 1008
+  runs with owner r certified by A4+(r): 0
+  proof failures (certified owner, completion not EFX0): 0
+
+real	0m2.633s
+user	0m7.688s
+sys	0m0.637s
