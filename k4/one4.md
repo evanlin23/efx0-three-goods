@@ -975,10 +975,25 @@ choice of x. The move is:
 `k4/one4_entry_move.py` (logs `results/k4_one4_entry_move_n3.log`, `results/k4_one4_entry_move_n4.log`) tries every
 entry t of every uncovered run. The identity has 0 failures, and the move lowers key(τ) for some entry in:
 - **every one of the 2,134 uncovered runs at n = 3**;
-- **29,837 of the 29,901 at n = 4 (99.8%)**.
+- **29,837 of the 29,901 at n = 4 (99.8%)**;
+- **732,376 of the 732,666 at n = 5 (99.96%)** (`results/k4_one4_entry_move_n5.log`).
+
+This one move does more than the whole catalogue of §2–§13, which covers 97.2% at n = 5.
 
 The 64 exceptions at n = 4 are G2 runs whose only entry is q. In them, inserting first a frozen agent that holds its top
-lowers the key instead.
+lowers the key instead. The 290 exceptions at n = 5 are:
+- (Tb): 80;
+- G2 with q the only entry: 128;
+- q frozen: 82.
+
+**A canonical choice.** Take t = the entry processed last in ρ. When r needs a good, this is r itself.
+- At n = 4 it works in every run where some entry works (29,837).
+- On a random sample of 300 n = 5 cores (93,635 runs) it works in all but 80. In 12 of those 80, the first entry works
+  instead, and in the other 68 no entry works.
+- In most runs there is exactly one entry.
+
+So the main case of the target is: **insert r at the start of the last block B\* when r needs a good**. When r needs
+nothing, insert the last needy terminal.
 
 **The target, stated precisely (open, not claimed).** *Entry-move lemma:* if a run is uncovered, then inserting some
 entry t at its block's start lowers key(τ), or (in the exception shape) inserting some frozen agent that holds its
@@ -988,6 +1003,25 @@ With §14 this would prove Lemma X, hence C₄¹∃ and TARGET₄¹. In the lang
 goods only t needed are released, and the fall cascade it starts must create fewer new needed goods than it releases.
 Every lemma of §2–§13 proves this for one shape of cascade. A general proof must bound the new goods of an arbitrary
 cascade. That is the remaining mathematical step.
+
+**Structure of the cascade (one-swap property of serial dictatorship).** Suppose the agents after t keep ρ's relative
+order, which is the case (R). Then before each agent's turn, the goods available in ρ′ differ from those in ρ by:
+- one missing good, before t's old position;
+- one missing and one extra good, after it.
+
+Induction:
+- If an agent's ρ-pick is the missing good, it takes another good: it *falls*, and the good it takes becomes missing
+  (or closes the difference if it is the extra one).
+- If it ranks the extra good above its ρ-pick, it takes the extra good: it *rises*, and its ρ-pick becomes the extra
+  good.
+- Otherwise it keeps its pick.
+
+The fall chain of Lemma Ψ is the part before t's old position. The grabber of Ψᵘ is the first riser. So with (R), the
+cascade is a single alternating sequence of fallers and risers, and the released/new count has to be bounded along that
+one sequence.
+
+When (R) fails, an agent's P-step comes earlier than in ρ, as in Ψᵈ and Δ. That reorders the run and needs a separate
+argument.
 
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
@@ -1001,7 +1035,8 @@ for the n = 4 runs with only a key step.
    the smallest run of each class in `results/k4_one4_coverage_n5_sec13.log`.
 3. **Exhaustiveness** (§14–§15): the entry lemma gives a terminal t that needs a good in every uncovered run, and
    inserting some entry lowers the key in 100% (n = 3) and 99.8% (n = 4) of them. Next: prove the entry-move lemma of
-   §15 by bounding the new needed goods of the cascade that t starts, in the released/new count.
+   §15 by bounding the new needed goods of the cascade that t starts, in the released/new count. Start with the main
+   case t = r (the last needy terminal) under (R), where the cascade is one alternating sequence (§15).
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
