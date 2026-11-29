@@ -867,6 +867,162 @@ runs of §3 and §5, which earlier needed a B₄ʷ re-rooting, are instances of 
 runs left are all key-only (8 with (i)/(ii) failing and 20 with no chain to r), and no run is left whose only move is a
 B₄ʷ step.
 
+## 14. Toward exhaustiveness: the entry lemma (2026-11-29; written proof, not yet refereed)
+
+The catalogue of §2–§13 proves Lemma X run by run. A proof for every n needs the converse: every uncovered run satisfies
+the hypotheses of some move. This section proves the first step of that, the existence of a starting agent.
+
+**Lemma (entry).** Let P be the state after a run ρ of Phase 1 and envy-free upgrades. Suppose:
+- the instance has at most one 4-good agent q;
+- ω(P) ≥ 1;
+- none of Theorems A₄ and A₄ᵀ (`k4/c4.md` §3–§4b) applies to P.
+
+Then F ≠ ∅, and every need chain from a frozen agent ends at a terminal t (free, not upgraded) with N_t ≠ ∅. So, for
+every such t, either:
+- **(e1)** t has no pick, which is the setting of (Δ1) with u = t; or
+- **(e2)** t holds a good Y_t below its top, and no agent outside U ranks Y_t above its Phase 1 pick. If no upgraded
+  agent does either, this is (Ψ1) for x = t. Otherwise every agent ranking Y_t above its pick is upgraded, which is the
+  setting of (Ψᵘ1).
+
+*Proof.* *F ≠ ∅.* Suppose F = ∅.
+- If q is not exposed, then no 4-good agent is exposed, and Theorem A₄ says r is a valid owner except in LB⁺'s bad
+  case. That case needs k* ∈ F, by its condition (1).
+- If q is exposed, then q ∉ F = ∅, so q ∈ T, and q is the only exposed 4-good agent. Theorem A₄ᵀ says r is a valid
+  owner except in (Tc) or (Tb). (Tc) needs ℓ_q ∈ E_r ∩ F, and (Tb) needs k* ∈ E_r ∩ F.
+
+Either way a theorem applies, against the hypothesis. So F ≠ ∅.
+
+*The chain ends.* Take x ∈ F. By (A4) of `k4/c4.md` §1 there is a need chain x = x₀, x₁, …, x_s with x_s ∈ T and
+Y_{x_{s−1}} ∈ N_{x_s}. So t := x_s needs a good, N_t ≠ ∅. If t has a pick, the goods of N_t are ranked above it, so
+Y_t is below t's top. Since t ∈ T, Y_t ∉ NA, which means no agent outside U ranks Y_t above its pick. ∎
+
+So every uncovered run has an entry: a terminal that needs something. Theorems B₄, B₄ʷ and A₄⁺ are not used. The
+uncovered runs of the data are those where none of the five theorems applies, so the lemma covers them a fortiori.
+
+**Checked** (`k4/one4_entry.py`; logs `results/k4_one4_entry_n3.log`, `results/k4_one4_entry_n4.log`, and n = 5 in
+`results/k4_one4_entry_n5.log`). In every uncovered run:
+- F ≠ ∅;
+- every frozen agent has a need chain to a terminal;
+- every chain end needs a good.
+
+There were 0 violations: 2,134 runs at n = 3, 29,901 at n = 4, and **all 732,666 at n = 5**. By kind of entry at n = 4:
+- (e2) with (Ψ1): 28,961 runs;
+- (e2) with upgraded grabbers only: 560;
+- (e1): 380.
+
+At n = 4 each run had entries of one kind only; Lemma Δ handles 372 of the 380 (e1) runs, and Ψᵘ or Ψᵘ_q handles many of
+the upgraded-grabber ones (§12). At n = 5:
+- (e2) with (Ψ1) only: 692,174 runs;
+- upgraded grabbers only: 10,808;
+- (e1) only: 26,126;
+- entries of two kinds: 3,558.
+
+**What the lemma leaves open.** From the entry t, the remaining case analysis has two steps:
+1. The fall chain from x = t must satisfy (Ψ2) in the weak form of §11. The ways this fails, as seen in the checkers'
+   failure messages (not yet tallied by entry):
+   - a chain agent is upgraded;
+   - the chain returns to an earlier agent;
+   - the chain reaches a good that is an upgraded agent's second good;
+   - a chain agent before the last is free.
+2. One of the count hypotheses of §2–§13 must hold. The 28 runs left at n = 4 and 20,429 at n = 5 are exactly where
+   both steps fail for every entry.
+
+Proving that step 1 or step 2 succeeds for some entry, or for some agent on the way, is the exhaustiveness problem in
+its sharpest form.
+
+## 15. One quantity and one move: the frozen count and the entry move (2026-11-29)
+
+**The frozen-count identity (proved).** For every state P (a run of Phase 1 followed by envy-free upgrades),
+ω(P) = m − 2n + |F(P)|, and |F(P)| = |NA(P)|.
+
+*Proof.* Let p₀ be the number of agents with no pick. Such agents are not upgraded, since an upgrade needs a pick, and
+are not frozen, since they hold nothing. So they are terminals with cap 2.
+- An upgraded agent holds two goods, and every other agent with a pick holds one. So
+  |J| = m − (n − p₀) − |U|.
+- S = (|T| − p₀) + 2p₀ = |T| + p₀.
+
+Hence ω = |J| − S = m − n − |U| − |T| = m − 2n + |F|, using n = |U| + |T| + |F|.
+
+For |F| = |NA|: every good of NA is the pick of an agent outside U.
+- Junk goods are in no N_i by (I2).
+- An upgraded agent's goods were not in NA when its base was formed, and NA only shrinks.
+
+So NA consists of picks of non-upgraded agents, whose holders are frozen by definition, and every frozen agent's pick
+is in NA. ∎
+
+So m − 2n is fixed by the instance, and **lowering ω means lowering the number of frozen agents**, equivalently the
+number of needed goods. key(τ) orders runs by (|NA|, q frozen, −pos(q)).
+
+Every count argument of §2–§13 is an instance of one bookkeeping rule: |NA(P′)| = |NA(P)| − (released) + (new), where:
+- a good is *released* if it is needed in P but not in P′ (for example, its only needers rose to it or above, or were
+  upgraded);
+- a good is *new* if it is needed in P′ but not in P (for example, the old pick of a falling agent that was free in P).
+
+For instance, Lemma Ψ's count is:
+- y_k's upgrade releases Y_{y_k}, which by (Ψ4) only y_k needs after the fall;
+- nothing is new, because the chain agents were frozen, so their picks were already needed, and g_k is junk;
+- so |NA| falls by 1.
+
+Ψᶠ's free y_k is exactly one new good (its old pick), paid for by a release under (C) or (X).
+
+**The entry move (computational).** In Ψ's move, x is inserted at the start of its block. §14's entry t is the natural
+choice of x. The move is:
+1. ρ's earlier blocks as in ρ;
+2. then t;
+3. then the other agents in ρ's order, an agent that has lost a good first (a P-step), otherwise the next one;
+4. then envy-free upgrades to a fixpoint.
+
+`k4/one4_entry_move.py` (logs `results/k4_one4_entry_move_n3.log`, `results/k4_one4_entry_move_n4.log`) tries every
+entry t of every uncovered run. The identity has 0 failures, and the move lowers key(τ) for some entry in:
+- **every one of the 2,134 uncovered runs at n = 3**;
+- **29,837 of the 29,901 at n = 4 (99.8%)**;
+- **732,376 of the 732,666 at n = 5 (99.96%)** (`results/k4_one4_entry_move_n5.log`).
+
+This one move does more than the whole catalogue of §2–§13, which covers 97.2% at n = 5.
+
+The 64 exceptions at n = 4 are G2 runs whose only entry is q. In them, inserting first a frozen agent that holds its top
+lowers the key instead. The 290 exceptions at n = 5 are:
+- (Tb): 80;
+- G2 with q the only entry: 128;
+- q frozen: 82.
+
+**A canonical choice.** Take t = the entry processed last in ρ. When r needs a good, this is r itself.
+- At n = 4 it works in every run where some entry works (29,837).
+- On a random sample of 300 n = 5 cores (93,635 runs) it works in all but 80. In 12 of those 80, the first entry works
+  instead, and in the other 68 no entry works.
+- In most runs there is exactly one entry.
+
+So the main case of the target is: **insert r at the start of the last block B\* when r needs a good**. When r needs
+nothing, insert the last needy terminal.
+
+**The target, stated precisely (open, not claimed).** *Entry-move lemma:* if a run is uncovered, then inserting some
+entry t at its block's start lowers key(τ), or (in the exception shape) inserting some frozen agent that holds its
+top does.
+
+With §14 this would prove Lemma X, hence C₄¹∃ and TARGET₄¹. In the language above, it asks: when t takes its top, the
+goods only t needed are released, and the fall cascade it starts must create fewer new needed goods than it releases.
+Every lemma of §2–§13 proves this for one shape of cascade. A general proof must bound the new goods of an arbitrary
+cascade. That is the remaining mathematical step.
+
+**Structure of the cascade (one-swap property of serial dictatorship).** Suppose the agents after t keep ρ's relative
+order, which is the case (R). Then before each agent's turn, the goods available in ρ′ differ from those in ρ by:
+- one missing good, before t's old position;
+- one missing and one extra good, after it.
+
+Induction:
+- If an agent's ρ-pick is the missing good, it takes another good: it *falls*, and the good it takes becomes missing
+  (or closes the difference if it is the extra one).
+- If it ranks the extra good above its ρ-pick, it takes the extra good: it *rises*, and its ρ-pick becomes the extra
+  good.
+- Otherwise it keeps its pick.
+
+The fall chain of Lemma Ψ is the part before t's old position. The grabber of Ψᵘ is the first riser. So with (R), the
+cascade is a single alternating sequence of fallers and risers, and the released/new count has to be bounded along that
+one sequence.
+
+When (R) fails, an agent's P-step comes earlier than in ρ, as in Ψᵈ and Δ. That reorders the run and needs a separate
+argument.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -877,7 +1033,11 @@ for the n = 4 runs with only a key step.
    and 20 with no chain to r. Most have a free chain agent before the last. n = 3 is fully covered (§13).
 2. **The 20,429 n = 5 runs with no written move** (§12), led by q frozen with (i)/(ii) failing (9,684). Start from
    the smallest run of each class in `results/k4_one4_coverage_n5_sec13.log`.
-3. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
-4. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
-5. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
+3. **Exhaustiveness** (§14–§15): the entry lemma gives a terminal t that needs a good in every uncovered run, and
+   inserting some entry lowers the key in 100% (n = 3) and 99.8% (n = 4) of them. Next: prove the entry-move lemma of
+   §15 by bounding the new needed goods of the cascade that t starts, in the released/new count. Start with the main
+   case t = r (the last needy terminal) under (R), where the cascade is one alternating sequence (§15).
+4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
+5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
+6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
    residual class, followed by a proof that the classes are exhaustive.

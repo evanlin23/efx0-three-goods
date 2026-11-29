@@ -1,0 +1,23 @@
+$ python3 k4/one4_entry.py results/k4_certs_5_n4_1.json.gz
+    ('(Tb)', 'below top, (Psi1)') 71788
+    ('(Tb)', 'below top, (Psi1) + below top, upgraded grabbers only') 996
+    ('(Tb)', 'no pick') 1344
+    ('(Tc)', 'below top, (Psi1)') 202338
+    ('(Tc)', 'below top, (Psi1) + below top, upgraded grabbers only') 1062
+    ('(Tc)', 'below top, upgraded grabbers only') 192
+    ('G2', 'below top, (Psi1)') 151477
+    ('G2', 'below top, (Psi1) + below top, upgraded grabbers only') 384
+    ('G2', 'below top, upgraded grabbers only') 3032
+    ('q frozen, (i)/(ii) of B4w fail', 'below top, (Psi1)') 44230
+    ('q frozen, (i)/(ii) of B4w fail', 'below top, (Psi1) + below top, upgraded grabbers only') 132
+    ('q frozen, (i)/(ii) of B4w fail', 'below top, (Psi1) + no pick') 48
+    ('q frozen, (i)/(ii) of B4w fail', 'below top, upgraded grabbers only') 1848
+    ('q frozen, (i)/(ii) of B4w fail', 'no pick') 24782
+    ('q frozen, no chain to r', 'below top, (Psi1)') 222341
+    ('q frozen, no chain to r', 'below top, (Psi1) + below top, upgraded grabbers only') 936
+    ('q frozen, no chain to r', 'below top, upgraded grabbers only') 5736
+  uncovered runs: 732666  violations of the entry lemma: 0
+
+real	8m47.503s
+user	33m1.273s
+sys	1m18.050s

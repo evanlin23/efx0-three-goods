@@ -1504,3 +1504,17 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   agent that gains a slot is q itself, ω does not rise and q unfreezes, so the key drops. 0 proof-step failures. Every
   uncovered n = 3 run (2,134) now has a written move; the 12 q-flat runs are instances of Ψᶠ_q. Coverage is 99.9% at
   n = 4 (28 runs left) and 97.2% at n = 5 (20,429 left).
+- 06:48 UTC: first exhaustiveness step: the entry lemma (written, not yet refereed; ledger K4.ONE4.ENTRY, `k4/one4.md`
+  §14). With one 4-good agent, an uncovered run has a frozen agent, since otherwise Theorem A₄ or A₄ᵀ applies. Every
+  need chain then ends at a terminal t that needs a good. t has no pick (Δ's setting), or holds a good below its top
+  that only upgraded agents want (Ψ's or Ψᵘ's setting). 0 violations on every uncovered run at n = 3, 4, 5. Next:
+  classify how the fall chain from t fails.
+- 07:28 UTC: reformulation (`k4/one4.md` §15; ledger K4.ONE4.FCOUNT). ω = m − 2n + #F for every state, so every count is
+  new needed goods minus released ones. One move, inserting a needy terminal (an entry) at its block's start, lowers
+  the key in 100% / 99.8% / 99.96% of uncovered runs at n = 3 / 4 / 5. That beats the whole catalogue (97.2% at n = 5).
+  The last entry, r when r is needy, is nearly canonical. Under (R) the cascade is one alternating sequence of fallers
+  and risers. Target: prove the entry-move lemma, starting with t = r under (R).
+- 07:39 UTC: tried the main case of the entry move (r needy) by the one-swap single-sequence analysis under (R). It
+  does not reach a proof: (R) holds in only 2,650 of 13,501 n = 4 runs, because agents that lost r's top get their
+  P-steps early and reorder the run. Recorded in `attempts/k4-entry-move-R-only.md` with the observed cascade: risers
+  move to their tops, frozen fallers drop to junk or Y_r. Next: a matching argument in the released/new count.
