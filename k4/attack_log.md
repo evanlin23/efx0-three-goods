@@ -1533,3 +1533,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   with q taking a suitable O ⊆ R_q ∩ (J ∪ {Y_t}) as owner. It covers every uncovered q-first run at n ≤ 4 (120 /
   4,368) and 25,200 of a 25,216-run n = 5 sample. That leaves 16 exceptions; the smallest is n = 5, m = 9. Target: a
   B₄ʷ-type theorem for chain ends.
+- 11:40 UTC: Theorem B₄ʷ-end (written, not yet refereed; ledger K4.ONE4.B4WEND, `k4/one4.md` §19). q rotates along a
+  need chain to any terminal t and takes O ⊆ J ∪ B_t worth more than a_q; then q is a valid owner under a count
+  hypothesis. The count holds in every uncovered q-first run at n ≤ 4 and in 25,184 of 25,216 sampled at n = 5, and
+  brute force agrees. So the q-first route is complete at n ≤ 4 case by case. Open: the general count, via the
+  (α)/(β) argument of §19, and (Q-Tb).
