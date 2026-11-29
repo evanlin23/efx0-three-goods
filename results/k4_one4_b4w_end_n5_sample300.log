@@ -1,0 +1,2 @@
+$ python3 k4/one4_b4w_end.py results/k4_certs_5_n4_1.json.gz 300
+{'count holds': 25184, 'count fails': 32}
