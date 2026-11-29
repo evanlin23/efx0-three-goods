@@ -1094,7 +1094,8 @@ So C₄¹∃ follows from two statements about single states, with no comparison
 
 **Data** (`k4/one4_qfirst.py`; logs `results/k4_one4_qfirst_n3.log`, `results/k4_one4_qfirst_n4.log`, and n = 5 in
 `results/k4_one4_qfirst_n5.log`). Take q first, every order of the rest, and the theorems with A₄⁺(o).
-- The only class left uncovered is G1F_nochain: 120 runs at n = 3 and 4,368 at n = 4.
+- The only class left uncovered is G1F_nochain: 120 runs at n = 3, 4,368 at n = 4, and 116,526 at n = 5 (distinct
+  KCASE lines).
 - (Tb) never appears: A₄⁺(o) covers all of it, so (Q-Tb) holds on the data, case by case.
 - For G1F_nochain, `k4/c4one_run.py` (`results/k4_c4one_classes.log`) found a repair in every q-first run at n ≤ 5:
 

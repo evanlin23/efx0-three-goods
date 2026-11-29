@@ -1,0 +1,7 @@
+$ python3 k4/one4_qfirst.py results/k4_certs_5_n4_1.json.gz
+116526 ('q frozen, no chain to r', 'q first')
+uncovered q-first runs: 116526
+
+real	1m24.500s
+user	5m11.564s
+sys	0m13.468s
