@@ -1,0 +1,10 @@
+$ python3 k4/one4_shared.py results/k4_certs_3.json.gz
+  uncovered q-first runs: 120
+  (class of k4/one4.md §25, Lemma S corollary): runs
+    ("B4w-end (b')", 'S1 fails') 36
+    ("B4w-end (b')", 'S2 fails') 84
+  proof failures: 0
+
+real	0m0.970s
+user	0m2.665s
+sys	0m0.089s

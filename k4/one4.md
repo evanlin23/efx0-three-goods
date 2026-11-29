@@ -1643,6 +1643,72 @@ several agents, as in the (F2) example.
    counts the slots gained.
 3. **The general count of B₄ʷ-end**, "(s2) or fallback", §20–§21. It covers 115,730 of the 116,526 runs.
 
+## 26. Lemma S: one good protects q and a leader; it covers class (F2) (2026-11-29; written proof, not yet refereed)
+
+The 588 runs of class (F2) (§25) have one shape (`k4/one4_shared.py`; logs `results/k4_one4_shared_n3.log`,
+`results/k4_one4_shared_n4.log`, `results/k4_one4_shared_n5.log`, and the structure tally of §25):
+- with owner r, the exposed agents are exactly q and the leader k\* of r's block (LB⁺'s bad case);
+- no free agent is exposed;
+- S − cap(r) = 1;
+- one good of J protects both q and k\*.
+
+The theorems of `k4/c4.md` charge q and k\* one kept-out good each, which is 2 > 1, so they do not cover these runs. The
+following lemma gives the shared good.
+
+**Lemma S.** Let P be a state (a run of Phase 1 and envy-free upgrades), r the last agent of Phase 1 that is not
+upgraded, and W = J ∪ B_r. Suppose:
+- q holds its top a_q, and B_r ∩ R_q = ∅;
+- x is a 3-good agent holding its top a_x, with b_x, c_x ∈ J;
+- some g ∈ {b_x, c_x} lies in every O ⊆ R_q ∩ J with v_q(O) > v_q(a_q). Equivalently,
+  v_q((R_q ∩ J) ∖ {g}) ≤ v_q(a_q).
+
+Then neither q nor x is threatened by W ∖ {g} with its base.
+
+*Proof.*
+- **q.** Since B_r ∩ R_q = ∅, R_q ∩ (W ∖ {g}) = (R_q ∩ J) ∖ {g}. That set does not contain g, so it is worth at most
+  v_q(a_q). So for every h, v_q((W ∖ {g}) ∖ {h}) ≤ v_q(a_q) = v_q(B_q).
+- **x.** a_x is x's base, so a_x ∉ W, and R_x ∩ (W ∖ {g}) ⊆ {b_x, c_x} ∖ {g} is at most one good. That good is worth
+  less than a_x, its top. ∎
+
+**Corollary S (owner r with a shared good).** In the setting of Lemma S, suppose also:
+- the agents exposed w.r.t. W (not upgraded, ≠ r, threatened by W with their base) are exactly q and x;
+- S − cap(r) ≥ 1.
+
+Then placing g into the slot of any free agent other than r, and the rest of J into r's bundle, is EFX₀.
+
+*Proof.* P is valid and r is free (r ∈ T by (A1) of `k4/c4.md`). Only X_r = W ∖ {g} has more than two goods, and
+frozen agents hold their bases. Check (OC₄) for each agent j ≠ r:
+- q and x by Lemma S, since base ⊆ bundle;
+- every other agent j that is not upgraded is not threatened by W, so not by X_r ⊆ W;
+- upgraded agents hold envy-free bases.
+
+Theorem 1′₄ (K4.LB4.S) applies. ∎
+
+**Checked** (`k4/one4_shared.py`). The script evaluates the hypotheses exactly and confirms each completion with
+`k3algo.raw_efx0`.
+
+| n | uncovered q-first runs | B₄ʷ-end (b′) holds | of these, Corollary S also holds | (F1): Corollary S fails | (F2): Corollary S holds |
+|---|---|---|---|---|---|
+| 3 | 120 | 120 | 0 | 0 | 0 |
+| 4 | 4,368 | 4,368 | 0 | 0 | 0 |
+| 5 | 116,526 | 115,730 | 9,786 | 208 | **588 of 588** |
+
+There are 0 proof failures. In (F1), the first hypothesis fails: B_r ∩ R_q ≠ ∅, since Y_r ∈ R_q.
+
+**Why (F2) has this shape.** When B₄ʷ-end's (s2) fails (§20), every valid O contains {b_x, c_x} for an exposed leader
+x of class (β). If x is the only such leader, every O ⊆ R_q ∩ J worth more than a_q contains b_x, which is the third
+hypothesis of Lemma S with g = b_x. In (F2) that leader is k\*, and the two-junk fallback fails, so B₄ʷ-end does not
+apply. Yet the very reason it fails, that q needs b_x to beat a_q, makes b_x protect q against owner r.
+
+**C₄¹-Q∀ now rests on three counts.** Every uncovered q-first run at n ≤ 5 is covered by:
+- **(a) B₄ʷ-end:** 115,730 runs at n = 5, with (b′) checked per run;
+- **(b) Corollary S:** the 588 runs of (F2), with its hypotheses checked per run;
+- **(c) the fall of k:** the 208 runs of (F1), with (c′) checked per run.
+
+A proof for all n has to derive one of these from the structure of an uncovered q-first run. For (b), what is missing
+is: "the exposed set is {q, k\*} and S − cap(r) ≥ 1" whenever B₄ʷ-end fails with an O ⊆ R_q ∩ J worth more than
+a_q.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1667,6 +1733,8 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§26:** Lemma S (one kept-out good protects q and a leader) covers all of (F2); what remains is (F1) (the fall)
+   and deriving each count from the structure of P.
    **§25:** per run, every uncovered q-first run at n ≤ 5 is covered by B₄ʷ-end or by a fall (target statement
    C₄¹-Q∀); the 796 n = 5 runs that need the fall split into (F1) Y_r-dependent and (F2), where owner r is exactly
    valid but the theorems' count is too coarse.

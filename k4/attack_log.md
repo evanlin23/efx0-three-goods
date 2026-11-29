@@ -1571,3 +1571,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   completion. So TARGET₄¹ reduces to one statement about single states, C₄¹-Q∀, with no search over runs. The 796
   runs that need the fall: (F1) 208 where q's exposure needs Y_r, and (F2) 588 where owner r is already valid by the
   exact owner test but the theorems' per-agent count is too coarse. Next: a Hall-type count for owner r for (F2).
+- 19:40 UTC: Lemma S (`k4/one4.md` §26; ledger K4.ONE4.LEMMAS, PROVED, written proof, not yet refereed). All 588
+  class (F2) runs share one shape: owner r, exposed agents {q, k*}, one free slot. One kept-out good g ∈ {b_k*, c_k*}
+  protects both, because the reason B₄ʷ-end fails (every O worth more than a_q contains g) also makes keeping g out
+  of r's bundle safe for q. Corollary S covers all 588 (F2) runs, with 0 raw_efx0 failures. C₄¹-Q∀ now rests on three
+  per-run counts: B₄ʷ-end (b′), Corollary S, and the fall for (F1) (208 runs).
