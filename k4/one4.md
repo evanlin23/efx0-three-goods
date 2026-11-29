@@ -1156,6 +1156,86 @@ B₄ʷ's proof gives the frame:
 The difficulty is that Lemma E(i) does not hold for W_t: an exposed 3-good agent need not lead its block if t was
 processed before it.
 
+## 19. Theorem B₄ʷ-end: rotating q to any chain end (2026-11-29; written proof, not yet refereed)
+
+Theorem B₄ʷ rotates a frozen exposed 4-good agent along a need chain to r. This section does the same for a chain to
+**any terminal t**, with the owner's bundle inside W_t := J ∪ B_t, and replaces B₄ʷ's conditions (i) and (ii) by the
+count they were used to prove.
+
+**Theorem B₄ʷ-end.** Let P be a state (a run of Phase 1 and envy-free upgrades) with q the only 4-good agent. Assume:
+- q holds its top a_q, and q ∈ F;
+- q = x₀ → x₁ → … → x_s = t is a need chain ending at a terminal t;
+- O ⊆ R_q ∩ W_t.
+
+Let P′ be the rotation: each x_i (1 ≤ i ≤ s) takes Y_{x_{i−1}}, B_t is released, and q takes the base O and joins U′.
+So J′ = W_t ∖ O. Let E′ be the set of agents x ∉ U′ (x ≠ q) that are threatened by W_t with their base in P′.
+Suppose
+- **(a)** v_q(O) > v_q(a_q), and
+- **(b)** some H′ ⊆ J′ with |H′| ≤ S′ (the slots of P′) leaves every x ∈ E′ not threatened by W_t ∖ H′.
+
+Then q is a valid owner of P′: placing H′ (and further goods of J′, up to S′) into the slots and giving the rest of J′
+to q, X_q = O ∪ (J′ ∖ C′), is EFX₀.
+
+*Proof.*
+1. **Validity of P′.**
+   - Each x_i takes Y_{x_{i−1}}, which it needed. So its new pick is ranked above its old one, and its needs shrink.
+   - q is upgraded.
+   - Every other agent keeps its base.
+
+   So NA′ ⊆ NA. Then:
+   - (V1): J′ ⊆ J ∪ B_t. Here J ∩ NA = ∅ by (V1) in P, and B_t ∩ NA = ∅ since t ∈ T.
+   - (V2): the old upgraded bases avoid NA ⊇ NA′, and O ⊆ W_t avoids it too.
+2. **The owner q.** By (a), no good is worth more to q than O, since a_q is q's top. So q's needs from its base are
+   empty. Every other bundle has at most two goods, so after removing one good q sees at most one good, worth at most
+   a_q < v_q(O) ≤ v_q(X_q). So q is never threatened.
+3. **The other agents and the bundles of at most two goods.** As in Theorem 1′₄, an agent is threatened by a bundle of at
+   most two goods only if it needs one of its goods. Those goods are:
+   - singletons of frozen agents, which no one can be threatened by;
+   - terminal picks, which are not in NA′;
+   - slot goods from J′, which are not in NA′ by (V1);
+   - upgraded pairs, which avoid NA′ by (V2).
+4. **The other agents and X_q ⊆ W_t.**
+   - An agent not threatened by W_t with its base is safe, by monotonicity: X_q ⊆ W_t, and its bundle contains its
+     base.
+   - An agent x ∈ E′ is safe because X_q ⊆ W_t ∖ H′ (H′ ⊆ C′ lies outside X_q), and by (b) x is not threatened by
+     W_t ∖ H′.
+5. Only X_q has more than two goods, and frozen agents hold exactly their base. So Theorem 1′₄ (K4.LB4.S) applies. ∎
+
+The proof does not use that q was inserted first; that was only needed for q to hold its top. With q first, q holds
+a_q by construction, and (a) asks for a set of q's lower goods inside W_t worth more than a_q.
+
+**How (b) can be proved in general.** Choose O ⊆ R_q ∩ J, so Y_t stays in J′, and put Y_t into H′. Classify E′:
+- **(α)** Agents threatened through Y_t, that is, Y_t ∈ R_x. Keeping Y_t out serves all of them at once.
+- **(β)** The rest are threatened by J alone, hence by W, so they lie in E_r (monotonicity).
+  - They are not chain agents: a chain agent exposed w.r.t. W is a 3-good exposed agent, hence a block leader by
+    Lemma E(i), but it is processed after q in q's block.
+  - So they are 3-good leaders of blocks other than q's, one per block.
+
+So (b) holds if no such x has {b_x, c_x} ⊆ O, and if P′ has a slot for Y_t besides one terminal per block of (β). The
+only failure is an LB⁺-type bad case: every terminal of P′ is used by the leaders' chains. This is the counting step
+that remains to be proved in general.
+
+**Checked** (`k4/one4_b4w_end.py`; logs `results/k4_one4_b4w_end_n3.log`, `results/k4_one4_b4w_end_n4.log`,
+`results/k4_one4_b4w_end_n5_sample300.log`). The checker evaluates (a) and (b) directly, with no completion search.
+On the uncovered q-first runs, the hypotheses hold in:
+- **every run at n = 3 (120) and n = 4 (4,368)**;
+- 25,184 of 25,216 runs on a sample of 300 n = 5 cores.
+
+The independent brute-force search (`k4/one4_b4w_end_cross.py` against `k4/one4_qfirst_repair.py`; logs
+`results/k4_one4_b4w_end_cross_n4.log`, `results/k4_one4_b4w_end_cross_n5_sample300.log`) finds an EFX₀ completion in
+every run where the hypotheses hold. Of the 32 where they fail, a rotation still works in 16 and none in 16.
+
+**Consequence.** With the q-first structure lemma (§17), a q-first run at n ≤ 4 is covered by:
+- the theorems of `k4/c4.md`, with A₄⁺(o);
+- or Theorem B₄ʷ-end, whose count is checked per run.
+
+That is a written proof of C₄¹∃ at n ≤ 4, case by case. C₄¹∃ at n ≤ 4 was already known from the certificates, so the
+gain is the proof structure, not the result. For all n, two things are open:
+- the general count (b), via the (α)/(β) argument above;
+- (Q-Tb) for the (Tb) runs.
+
+At n = 5 the count also fails in 32 of the sampled runs.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1174,7 +1254,9 @@ for the n = 4 runs with only a key step.
    tie-breaking potential) is refuted at n = 5 (`attempts/k4-entry-move-monotone.md`).
    **Second route (§17–§18):** with q inserted first, a proved structure lemma leaves only (Tb) and G1F_nochain. One
    repair (rotate q to a chain end t, q taking a suitable O) covers every such run at n ≤ 4, and all but 16 of a
-   25,216-run n = 5 sample. Next: prove that repair's count, and find the wider rotation the n = 5 exceptions need.
+   25,216-run n = 5 sample. **Theorem B₄ʷ-end** (§19) proves the repair under a count hypothesis that holds in every
+   uncovered q-first run at n ≤ 4 and in 25,184 of the 25,216 sampled at n = 5. Next: prove the count in general (the
+   (α)/(β) argument of §19), then (Q-Tb).
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
