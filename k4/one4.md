@@ -780,22 +780,26 @@ first-insertion search is made here.
 
 | n | uncovered runs | refereed moves | all written moves | proof-step failures | log |
 |---|---|---|---|---|---|
-| 3 | 2,134 | 1,916 (89.8%) | 2,122 (99.4%) | 0 | `results/k4_one4_coverage_n3.log` |
-| 4 | 29,901 | 24,058 (80.5%) | 29,761 (99.5%) | 0 | `results/k4_one4_coverage_n4.log` |
-| 5 | 732,666 | 589,765 (80.5%) | **710,877 (97.0%)** | 0 | `results/k4_one4_coverage_n5.log` |
+| 3 | 2,134 | 1,916 (89.8%) | 2,122 (99.4%); with §13: **2,134 (100%)** | 0 | `results/k4_one4_coverage_n3.log` |
+| 4 | 29,901 | 24,058 (80.5%) | 29,761 (99.5%); with §13: **29,873 (99.9%)** | 0 | `results/k4_one4_coverage_n4_sec11.log`, `results/k4_one4_coverage_n4.log` |
+| 5 | 732,666 | 589,765 (80.5%) | 710,877 (97.0%); with §13: **712,237 (97.2%)** | 0 | `results/k4_one4_coverage_n5.log`, `results/k4_one4_coverage_n5_sec13.log` |
 
 The n = 5 runs come from the 1,735 certified n = 5 cores with one 4-good agent (`results/k4_certs_5_n4_1.json.gz`). No
 class reached the 100,000-line cap of k4/c4check.c. With the catalogue through §10 only, n = 5 was at 693,439 (94.6%)
 (`results/k4_one4_coverage_n5_sec10.log`). §11's relaxations take 17,438 more.
 
-**What is left at n = 5:** 21,789 runs (3.0%):
+**What is left at n = 5** (after §13): 20,429 runs (2.8%):
 
 | class | runs |
 |---|---|
 | (Tb) | 3,423 |
 | G2 | 3,766 |
-| q frozen, (i)/(ii) of B₄ʷ failing | 9,768 |
-| q frozen, no chain to r | 4,832 |
+| q frozen, (i)/(ii) of B₄ʷ failing | 9,684 |
+| q frozen, no chain to r | 3,556 |
+
+The checker scripts are extended section by section, and the per-lemma logs (`results/k4_one4_psi_r_n*.log`,
+`results/k4_one4_psi_u_n*.log`) are regenerated with each extension. The counts quoted in the ledger rows are as of each
+row's date. Earlier versions of the logs are in git history.
 
 (Tc) is fully covered. The smallest run with no written move in each class is printed at the end of the log. For
 example, the (Tb) one is n = 5, m = 8, sets [[0,2,3],[1,3,6,7],[2,5,7],[4,5,6],[4,6,7]],
@@ -871,8 +875,8 @@ for the n = 4 runs with only a key step.
 
 1. **The 28 n = 4 runs with no written move** (§13 recount), all key-only with q frozen: 8 with (i)/(ii) of B₄ʷ failing
    and 20 with no chain to r. Most have a free chain agent before the last. n = 3 is fully covered (§13).
-2. **The 21,789 n = 5 runs with no written move** (§12), led by q frozen with (i)/(ii) failing (9,768). Start from
-   the smallest run of each class in `results/k4_one4_coverage_n5.log`.
+2. **The 20,429 n = 5 runs with no written move** (§12), led by q frozen with (i)/(ii) failing (9,684). Start from
+   the smallest run of each class in `results/k4_one4_coverage_n5_sec13.log`.
 3. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 4. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 5. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
