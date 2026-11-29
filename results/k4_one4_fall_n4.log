@@ -1,0 +1,19 @@
+$ python3 k4/one4_fall.py results/k4_certs_4_n4_1.json.gz
+  uncovered q-first runs: 4368
+  per run (B4w-end, fall):
+    ("B4w-end (b')", 'fall fails') 1404
+    ("B4w-end (b')", 'fall, other owner') 192
+    ("B4w-end (b')", 'fall, owner k') 1188
+    ("B4w-end (b')", 'no fall') 1584
+  runs where the fall with owner k holds with |O| = 1: 1188 , with t = r of k4/c4.md: 0
+  runs covered by B4w-end or the fall with owner k: 4368 or some fall: 4368
+  runs with no pair (k ≠ q frozen, terminal t needing Y_k): 1584 {'ok': 1584}
+  profiles with an uncovered q-first run: 2620
+  profiles where every uncovered q-first run is covered by the fall with owner k: 692
+  profiles where some uncovered q-first run is covered by the fall with owner k: 878
+  runs covered by neither B4w-end nor any fall: 0
+  smallest run where the fall with owner k fails or does not exist: KCASE n=4 m=8 sets=[[0,2,5,6],[1,5,7],[3,6,7],[4,6,7]] vals=[[3,5,7,6],[3,4,2],[4,2,3],[2,3,4]] order=0 1 2 3  picks=5,1,3,7 blocks=0,0,1,2 upg= frozen=0  J=55 w=1
+
+real	0m2.365s
+user	0m6.762s
+sys	0m0.644s

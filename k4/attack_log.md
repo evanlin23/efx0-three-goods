@@ -1566,3 +1566,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   and k drops to its single good of J ∪ B_r and becomes the owner. The accounting lemma explains why: the owner's set
   stays W_r, Y_r can now go to a slot, and every agent only r needed becomes free. 0 proof failures (raw_efx0). Every
   profile at n ≤ 5 now has a q-first run covered by a written theorem, with its count checked per run.
+- 18:46 UTC: per run (`k4/one4.md` §25; ledger K4.ONE4.QALL, EVIDENCE). Every uncovered q-first run at n ≤ 5 (116,526
+  at n = 5) is covered by B₄ʷ-end with (b′) or by the fall of a frozen k ≠ q with owner k, and raw_efx0 confirms every
+  completion. So TARGET₄¹ reduces to one statement about single states, C₄¹-Q∀, with no search over runs. The 796
+  runs that need the fall: (F1) 208 where q's exposure needs Y_r, and (F2) 588 where owner r is already valid by the
+  exact owner test but the theorems' per-agent count is too coarse. Next: a Hall-type count for owner r for (F2).

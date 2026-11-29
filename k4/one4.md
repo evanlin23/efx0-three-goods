@@ -1566,6 +1566,83 @@ checked per run. It is not yet derived from the structure of P.
 A general proof also has to show that, when the count for q's rotation fails, a fall of some k is available: some
 frozen k whose pick r needs, with R_k ∩ W_r a single good.
 
+## 25. Per run: every uncovered q-first run is covered by B₄ʷ-end or by a fall (2026-11-29; evidence)
+
+§22–§24 counted profiles. The two moves are stronger than that: they cover the q-first runs **one by one**.
+
+**The fall of k, in general.** In a state P, let k ≠ q be frozen and let t be a terminal that needs Y_k. The fall:
+- t takes Y_k, and B_t is released;
+- k holds O = R_k ∩ W_t, which may be empty, in which case k has no pick and needs R_k;
+- k is the owner.
+
+Theorem Φ (§24) covers the case |O| ≥ 1. For O = ∅ its proof is unchanged: Theorem 1′₄ allows empty bases, and k then
+has cap′(k) = 2.
+
+**Data** (`k4/one4_fall.py`; logs `results/k4_one4_fall_n3.log`, `results/k4_one4_fall_n4.log`,
+`results/k4_one4_fall_n5_sample300.log`, `results/k4_one4_fall_n5.log`). The script takes every uncovered q-first run
+(KCASE lines of `k4/one4_qfirst.py`: every insertion sequence with q first that the theorems of `k4/c4.md` with
+A₄⁺(o) leave open). On each run it checks the hypotheses of B₄ʷ-end with (b′), and of Theorem Φ for every fall with
+owner k, exactly as in §24. It confirms each completion with `k3algo.raw_efx0` (0 failures).
+
+| n | uncovered q-first runs | B₄ʷ-end (b′) holds | B₄ʷ-end fails, a fall with owner k holds | neither |
+|---|---|---|---|---|
+| 3 | 120 | 120 | 0 | 0 |
+| 4 | 4,368 | 4,368 | 0 | 0 |
+| 5 | 116,526 | 115,730 | **796** | **0** |
+
+So on all data, **every q-first run is covered by one of three proved statements, checked on that run**:
+- the theorems of `k4/c4.md`;
+- Theorem B₄ʷ-end;
+- Theorem Φ for a fall.
+
+This is a statement about each state P, with no choice of run. q first is a fixed first step, and every order of the
+rest works.
+
+**Target statement C₄¹-Q∀ (open, not claimed).** Let P be any state reached by a run of Phase 1 whose first insertion
+is the only 4-good agent q, followed by envy-free upgrades. Then:
+- either the theorems of `k4/c4.md` with A₄⁺(o) cover P;
+- or B₄ʷ-end applies to P with (b′), for some need chain from q and some O;
+- or Theorem Φ applies to the fall of some frozen k ≠ q, with owner k.
+
+With Theorem 1′₄, K4.ONE.FRAME, K4.CORE and K4.TIE, C₄¹-Q∀ gives TARGET₄¹. It contains (Q-Tb), since a (Tb) run not
+covered by the theorems would have to satisfy one of the other two alternatives.
+
+**The 796 runs that need the fall** (all n = 5). Every working fall in them ends at r, the last agent of Phase 1 that
+is not upgraded (`k4/c4.md` (A1)), and r is needy. Two classes, each split into ω = 1 and ω = 2:
+
+| class | runs | structure |
+|---|---|---|
+| (F1) | 208 | no O ⊆ R_q ∩ J is worth more than a_q; Y_r ∈ R_q, and r is in q's block |
+| (F2) | 588 | some O ⊆ R_q ∩ J is worth more than a_q, but (b′) fails for every chain and O; Y_r ∉ R_q, and r is in another block |
+
+Smallest (F1) run: n = 5, m = 8, the run of §22.
+
+Smallest (F2) run: n = 5, m = 8, sets [[0,2,3,4],[1,4,7],[2,3,7],[5,6,7],[5,6,7]],
+vals [[3,2,4,8],[3,4,2],[2,3,4],[2,3,4],[2,3,4]], order (0, 1, 2, 3, 4), picks (4, 1, 7, 6, 5), blocks (0, 0, 1, 1, 1),
+J = {0, 2, 3}, ω = 1.
+- Rotating q fails. q must take all of {0, 2, 3} to beat a_q = 4, and that contains b and c of the leader 2 of
+  block 1.
+- The fall works. r = 4 takes 6, k = 3 drops to 5, and the slot keeps 3 out of k's bundle, which protects q and agent
+  2 at once.
+
+**Where the theorems' count is conservative** (`k4/one4_owner_exact.py`; logs `results/k4_one4_owner_exact_n3.log`,
+`results/k4_one4_owner_exact_n4.log`, `results/k4_one4_owner_exact_n5.log`). The script runs the exact owner test of
+Theorem 1′₄ on P itself: some C ⊆ J with |C| ≤ S − cap(o), no agent other than the upgraded ones threatened by
+B_o ∪ (J ∖ C).
+- At n = 5 it finds owner r valid in 44,190 of the 116,526 uncovered runs, including **588 of the 796**: exactly
+  class (F2).
+- At n = 4, owner r is valid in 1,008 of the 4,368.
+
+The theorems charge each exposed agent its own kept-out good (A₄⁺'s demand). The exact count lets one good protect
+several agents, as in the (F2) example.
+
+**What a proof of C₄¹-Q∀ needs.**
+1. **(F2)** A Hall-type form of Theorem A₄⁺ for owner r: the kept-out goods form a hitting set of the exposed agents'
+   threat families, which may share goods. In (F2), r is in a block other than q's.
+2. **(F1)** Y_r is a good of q, and r is in q's block. The fall to r releases Y_r, and its accounting lemma (§24)
+   counts the slots gained.
+3. **The general count of B₄ʷ-end**, "(s2) or fallback", §20–§21. It covers 115,730 of the 116,526 runs.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1590,6 +1667,9 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§25:** per run, every uncovered q-first run at n ≤ 5 is covered by B₄ʷ-end or by a fall (target statement
+   C₄¹-Q∀); the 796 n = 5 runs that need the fall split into (F1) Y_r-dependent and (F2), where owner r is exactly
+   valid but the theorems' count is too coarse.
    **§24:** Theorem Φ, the fall of a frozen k ≠ q whose pick r needs, covers the 104 n = 5 profiles §22 left. So every
    profile at n ≤ 5 has a q-first run covered by a written theorem, checked per run. Next: derive (c′) for the fall
    from the accounting lemma of §24, and show that a fall is available whenever q's rotation fails its count.
