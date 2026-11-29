@@ -1,0 +1,45 @@
+$ python3 k4/one4_coverage.py results/k4_certs_5_n4_1.json.gz
+  cores with one 4-good agent: 1735
+  uncovered runs: 732666  classes capped at 100000 lines per core: 0
+    ('(Tb)', 'delta') 1344
+    ('(Tb)', 'none') 3579
+    ('(Tb)', 'plus') 1270
+    ('(Tb)', 'psi-R') 12137
+    ('(Tb)', 'psi-d') 84
+    ('(Tb)', 'refereed') 55714
+    ('(Tc)', 'none') 264
+    ('(Tc)', 'plus') 64
+    ('(Tc)', 'psi-R') 604
+    ('(Tc)', 'psi-u') 60
+    ('(Tc)', 'refereed') 202600
+    ('G2', 'none') 3766
+    ('G2', 'plus') 15077
+    ('G2', 'psi-R') 8586
+    ('G2', 'psi-d') 1028
+    ('G2', 'psi-u') 2896
+    ('G2', 'refereed') 123540
+    ('q frozen, (i)/(ii) of B4w fail', 'delta') 16336
+    ('q frozen, (i)/(ii) of B4w fail', 'none') 11142
+    ('q frozen, (i)/(ii) of B4w fail', 'plus') 1966
+    ('q frozen, (i)/(ii) of B4w fail', 'psi-R') 2500
+    ('q frozen, (i)/(ii) of B4w fail', 'psi-d') 212
+    ('q frozen, (i)/(ii) of B4w fail', 'psi-u') 1608
+    ('q frozen, (i)/(ii) of B4w fail', 'refereed') 37276
+    ('q frozen, no chain to r', 'none') 20476
+    ('q frozen, no chain to r', 'plus') 17206
+    ('q frozen, no chain to r', 'psi-R') 16908
+    ('q frozen, no chain to r', 'psi-d') 892
+    ('q frozen, no chain to r', 'psi-u') 2896
+    ('q frozen, no chain to r', 'refereed') 170635
+  by first applicable move: {'none': 39227, 'delta': 17680, 'plus': 35583, 'refereed': 589765, 'psi-R': 40735, 'psi-d': 2216, 'psi-u': 7460}
+  written moves (all but none): 693439 of 732666 (94.6%)
+  proof-step failures: 0
+  smallest run with no written move [(Tb)]: KCASE n=5 m=8 sets=[[0,2,3],[1,3,6,7],[2,5,7],[4,5,6],[4,6,7]] vals=[[2,3,4],[2,8,3,4],[2,4,3],[3,4,2],[4,2,3]] order=0 1 2 4 3  picks=3,7,5,6,4 blocks=0,0,0,0,0 upg= frozen=0 2 4  J=7 w=1
+  smallest run with no written move [(Tc)]: KCASE n=5 m=8 sets=[[0,3,4,6],[1,6,7],[2,3,6],[2,5,7],[4,5,7]] vals=[[4,3,8,2],[2,3,4],[4,2,3],[3,4,2],[2,4,3]] order=1 3 4 0 2  picks=0,7,2,5,4 blocks=0,0,1,0,0 upg= frozen=1 3 4  J=4a w=1
+  smallest run with no written move [G2]: KCASE n=5 m=7 sets=[[0,2,4,6],[1,4,5],[2,4,6],[3,5,6],[3,5,6]] vals=[[2,8,3,4],[2,3,4],[4,2,3],[3,4,2],[3,4,2]] order=1 3 4 2 0  picks=4,5,2,3,6 blocks=0,0,0,0,0 upg= frozen=1 2 3 4  J=3 w=1
+  smallest run with no written move [q frozen, (i)/(ii) of B4w fail]: KCASE n=5 m=8 sets=[[0,4,5],[1,6,7],[2,3,4,6],[2,3,7],[5,6,7]] vals=[[2,4,3],[2,4,3],[3,5,7,6],[2,3,4],[3,2,4]] order=3 1 2 4 0  picks=0,6,4,7,5 blocks=0,0,0,0,0 upg= frozen=2 3 4  J=e w=1
+  smallest run with no written move [q frozen, no chain to r]: KCASE n=5 m=8 sets=[[0,1,2,3],[2,5,7],[3,6,7],[4,5,6],[4,6,7]] vals=[[3,5,7,6],[4,3,2],[2,3,4],[2,3,4],[2,3,4]] order=0 1 3 2 4  picks=2,5,7,6,4 blocks=0,0,0,0,0 upg= frozen=0 2 3  J=b w=1
+
+real	9m28.068s
+user	35m45.975s
+sys	1m13.691s

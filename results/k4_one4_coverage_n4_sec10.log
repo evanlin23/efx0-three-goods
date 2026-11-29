@@ -1,0 +1,27 @@
+$ python3 k4/one4_coverage.py results/k4_certs_4_n4_1.json.gz
+  cores with one 4-good agent: 135
+  uncovered runs: 29901  classes capped at 100000 lines per core: 0
+    ('(Tb)', 'psi-R') 160
+    ('(Tb)', 'refereed') 2920
+    ('(Tc)', 'refereed') 6976
+    ('G2', 'plus') 1651
+    ('G2', 'psi-R') 598
+    ('G2', 'psi-d') 160
+    ('G2', 'psi-u') 248
+    ('G2', 'refereed') 8046
+    ('q frozen, (i)/(ii) of B4w fail', 'delta') 372
+    ('q frozen, (i)/(ii) of B4w fail', 'none') 114
+    ('q frozen, (i)/(ii) of B4w fail', 'plus') 174
+    ('q frozen, (i)/(ii) of B4w fail', 'psi-R') 88
+    ('q frozen, (i)/(ii) of B4w fail', 'psi-u') 144
+    ('q frozen, (i)/(ii) of B4w fail', 'refereed') 1398
+    ('q frozen, no chain to r', 'none') 970
+    ('q frozen, no chain to r', 'plus') 624
+    ('q frozen, no chain to r', 'psi-R') 484
+    ('q frozen, no chain to r', 'psi-u') 56
+    ('q frozen, no chain to r', 'refereed') 4718
+  by first applicable move: {'refereed': 24058, 'plus': 2449, 'delta': 372, 'psi-R': 1330, 'psi-d': 160, 'none': 1084, 'psi-u': 448}
+  written moves (all but none): 28817 of 29901 (96.4%)
+  proof-step failures: 0
+  smallest run with no written move [q frozen, (i)/(ii) of B4w fail]: KCASE n=4 m=7 sets=[[0,5,6],[1,5,6],[2,3,4,6],[2,3,4]] vals=[[2,3,4],[2,3,4],[3,5,6,7],[2,3,4]] order=3 2 0 1  picks=5,1,6,4 blocks=0,0,0,0 upg= frozen=0 2  J=d w=1
+  smallest run with no written move [q frozen, no chain to r]: KCASE n=4 m=7 sets=[[0,1,3,4],[2,3,6],[2,5,6],[4,5,6]] vals=[[2,3,8,4],[2,4,3],[2,3,4],[4,3,2]] order=1 0 3 2  picks=4,3,6,5 blocks=0,0,0,0 upg= frozen=0 1  J=7 w=1
