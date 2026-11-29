@@ -1236,6 +1236,68 @@ gain is the proof structure, not the result. For all n, two things are open:
 
 At n = 5 the count also fails in 32 of the sampled runs.
 
+## 20. The count of Theorem B₄ʷ-end from three structural conditions (2026-11-29; written proof, not yet refereed)
+
+**Lemma (count).** Let P come from a q-first run, with q frozen and exposed, and q = x₀ → … → x_s = t a need chain to a
+terminal t ≠ r. Let O ⊆ R_q ∩ J with v_q(O) > a_q, and let P′ be the rotation of Theorem B₄ʷ-end. Suppose:
+- **(s1)** the good Y_{x_{s−1}} is needed in P by no agent other than t;
+- **(s2)** no agent x of class (β) below has {b_x, c_x} ⊆ O;
+- **(s3)** if r is in class (β), then for every leader x of class (β) whose need chains all end at r, x and r share a
+  good of J ∖ O.
+
+Then hypothesis (b) of Theorem B₄ʷ-end holds, so q is a valid owner of P′.
+
+*Proof.* Since O ⊆ J, the good Y_t is not in O, and J′ = (J ∖ O) ∪ {Y_t}.
+
+1. **Who is threatened.** Let x ∈ E′. Then x is 3-good, since q is the only 4-good agent and q ∈ U′. W_t ∩ NA′ = ∅
+   (Theorem B₄ʷ-end, step 1), and the goods x ranks above its P′-pick are in NA′. So L′_x := R_x ∩ W_t lies below
+   x's pick. If |L′_x| ≤ 1, then W_t minus any good is worth at most one good below the pick, and x is not threatened.
+   So |L′_x| ≥ 2, x's pick is a_x, and L′_x = {b_x, c_x}. Keeping one of b_x, c_x out of X_q makes x safe.
+2. **Two classes.**
+   - (α): Y_t ∈ L′_x. All of them are served by putting Y_t into H′.
+   - (β): Y_t ∉ L′_x, so {b_x, c_x} ⊆ J.
+3. **Class (β) is off the chain, and its agents lead their blocks.**
+   - A chain agent x_i (i ≥ 1) has its P-pick below its top (it needs Y_{x_{i−1}}). If b and c were junk, its P-pick
+     would have to be its top, which is a contradiction.
+   - So a (β) agent x keeps its base: its pick is a_x in P too, and b_x, c_x are junk, never picked in Phase 1. So at
+     x's turn every good of R_x was available, and x was processed by an insertion step (I3): **x leads its block**.
+     This is the argument of Lemma E(i), and it does not need x ∈ E_r.
+   - Hence the (β) agents other than r lead distinct blocks, none of them block 0, whose leader is q.
+4. **H′ and the slots.** Take H′ = {Y_t} ∪ {h_x}, with one good h_x ∈ {b_x, c_x} ∖ O for each (β) agent x; it exists
+   by (s2). Assign distinct slots of P′:
+   - **Y_t → t.** t takes Y_{x_{s−1}}. By (s1) nobody else needed it in P, and needs only shrink, so nobody needs it
+     in P′. So t ∈ T′.
+   - **h_x → τ(x)** for a (β) leader x: τ(x) is a terminal ending a need chain from x (x itself if x ∈ T). It lies
+     in x's block, which is not block 0. So it is not on q's chain, keeps its pick, and is in T′, since
+     NA′ ⊆ NA. Distinct blocks give distinct τ(x), all different from t.
+   - **h_r → r**, if r is in class (β). r is not on the chain (t ≠ r), and r ∈ T′. If some (β) leader can only use
+     τ(x) = r, (s3) gives a good of J ∖ O shared by x and r, and that one good serves both from r's slot.
+
+   So |H′| ≤ S′, and every x ∈ E′ has a good of L′_x in H′. Then x sees at most one good of R_x in W_t ∖ H′, worth
+   less than a_x, so it is not threatened. ∎
+
+**Corollary.** In a q-first run where q is frozen and exposed with no need chain to r, if (s1)–(s3) hold for some need
+chain q → t and some O ⊆ R_q ∩ J with v_q(O) > a_q, then rotating q to t and making q the owner gives an EFX₀
+allocation.
+
+**Checked** (`k4/one4_b4w_end_s123.py`; logs `results/k4_one4_b4w_end_s123_n3.log`, `results/k4_one4_b4w_end_s123_n4.log`,
+`results/k4_one4_b4w_end_s123_n5_sample300.log`). In **every** uncovered q-first run that has some O ⊆ R_q ∩ J worth more
+than a_q, some chain and some such O satisfy all of (s1)–(s3):
+- n = 3: 120 of 120;
+- n = 4: 4,368 of 4,368;
+- n = 5: 25,184 on the 300-core sample.
+
+The only failures, 32 n = 5 sample runs, are runs with **no** O ⊆ R_q ∩ J worth more than a_q: there q's exposure
+needs Y_r, which a rotation to t ≠ r cannot use.
+
+**So the q-first route now rests on three open statements:**
+1. **(s1)–(s3) always hold** when some O ⊆ R_q ∩ J is worth more than a_q. These are statements about need chains in
+   one block: (s1) an end of a chain whose last good only that end needs; (s2) a choice of O avoiding an exposed
+   leader's {b, c}; (s3) no conflict at r.
+2. **The runs with no such O** (q's exposure depends on Y_r). In these, the general rotation search still finds a
+   repair in 16 of the 32 sampled runs (§19).
+3. **(Q-Tb).**
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1255,8 +1317,9 @@ for the n = 4 runs with only a key step.
    **Second route (§17–§18):** with q inserted first, a proved structure lemma leaves only (Tb) and G1F_nochain. One
    repair (rotate q to a chain end t, q taking a suitable O) covers every such run at n ≤ 4, and all but 16 of a
    25,216-run n = 5 sample. **Theorem B₄ʷ-end** (§19) proves the repair under a count hypothesis that holds in every
-   uncovered q-first run at n ≤ 4 and in 25,184 of the 25,216 sampled at n = 5. Next: prove the count in general (the
-   (α)/(β) argument of §19), then (Q-Tb).
+   uncovered q-first run at n ≤ 4 and in 25,184 of the 25,216 sampled at n = 5. §20 proves the count from three
+   structural conditions (s1)–(s3), which hold in every such run where q has a set O ⊆ J worth more than a_q. Next:
+   prove (s1)–(s3), handle the runs where q's exposure needs Y_r, then (Q-Tb).
 4. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 5. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 6. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
