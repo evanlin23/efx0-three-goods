@@ -1816,7 +1816,7 @@ failures.
 |---|---|---|---|---|
 | 3 | 120 | 1 in all | 0 | 24 |
 | 4 | 4,368 | 1 in all | 1,008 | 2,724 |
-| 5 | 116,526 | 1 in 111,066, 2 in 5,460 | 44,190, including all 588 of (F2) | 77,690 |
+| 5 | 116,526 | 1 in 111,066, 2 in 5,460 | 44,190, including all 588 of (F2) | 74,722 |
 
 Owner r is certified by A₄ˢ(r) in exactly the runs where the exact owner test of §25 finds it valid: 1,008 at n = 4
 and 44,190 at n = 5.
