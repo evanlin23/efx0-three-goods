@@ -1399,6 +1399,41 @@ The proof status of the q-first route is:
 - **checked per run, not proved:** (s2) or the fallback, at n ≤ 4;
 - **open:** (Q-Tb), which the theorems cover on all data, and the 104 n = 5 profiles.
 
+## 23. q first plus one rotation covers every profile at n ≤ 5 (2026-11-29; evidence)
+
+The 104 n = 5 profiles left by §22 need a rotation of an agent other than q. In the smallest one (n = 5, m = 8), every
+EFX₀ allocation gives q its b_q, which is r's pick. That frees up only if r first moves up to its top, displacing
+another agent. But LB₄ʳ's own search over single rotations (any frozen agent, any need chain, any O) does find them.
+
+`k4/one4_qfirst_onerot.py` asks, for every strict profile: is there a run with q inserted first (`-Q`, with the rest
+of the insertion sequence searched, `-i2`) that LB₄ʳ completes with **at most one rotation** (`-r1`)? Logs:
+`results/k4_one4_qfirst_onerot_n3.log`, `results/k4_one4_qfirst_onerot_n4.log`, `results/k4_one4_qfirst_onerot_n5.log`.
+
+| n | strict profiles | with no such run, under `-w0 -c0` (C₄¹'s conventions) / `-w1 -c0` / `-w1 -c1` |
+|---|---|---|
+| 3 | 119,232 | 0 / 0 / 0 |
+| 4 | 7,247,232 | 0 / 0 / 0 |
+| 5 | 574,615,296 | **0 / 0 / 0** |
+
+So, on all data, **one construction suffices**: insert q first, choose the rest of the order, then make an owner, or
+rotate one frozen agent along one need chain and then make an owner. Earlier, C₄¹ (every run) failed on 140 n = 5
+run–profile pairs (`k4/c4one.md` §2), and Lemma X compared runs. This statement fixes the first insertion and asks for
+existence over the rest.
+
+**Target statement C₄¹-Q (open, not claimed).** Take every strict profile of a k = 4 core with one 4-good agent q. Some
+run of Phase 1 whose first insertion is q, followed by envy-free upgrades, has a valid owner, or has a valid owner after
+one rotation. With Theorem 1′₄, K4.ONE.FRAME, K4.CORE and K4.TIE, it would give TARGET₄¹.
+
+What is proved toward it:
+- q-first runs leave only two classes (§17);
+- the rotation of q is valid under (b′) (§19);
+- (b′) follows from (s2) or the two-junk fallback (§20–§21).
+
+What is open:
+- the general count;
+- the rotations of agents other than q, needed for the 104 n = 5 profiles;
+- (Q-Tb).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the

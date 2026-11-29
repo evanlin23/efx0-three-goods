@@ -1556,3 +1556,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
 - 15:40 UTC: q-first route per profile (`k4/one4.md` §22; ledger K4.ONE4.QFIRSTPROF, EVIDENCE). Every profile at n ≤ 4
   has a q-first run covered by the theorems or by B₄ʷ-end; B₄ʷ-end alone rescues 120 / 3,660 profiles at n = 3 / 4. At
   n = 5, B₄ʷ-end rescues 65,076 of 65,180 profiles; 104 are left. Smallest: n = 5, m = 8.
+- TIME UTC: q first plus one rotation (`k4/one4.md` §23; ledger K4.ONE4.QFIRST1ROT, EVIDENCE). Every strict profile at
+  n ≤ 5 (574,615,296 at n = 5) has a q-first run that LB₄ʳ completes with at most one rotation, under all three
+  conventions. Proving this statement, C₄¹-Q, would give TARGET₄¹. B₄ʷ-end covers the rotations of q; the 104 n = 5
+  profiles §22 leaves need rotations of other agents, which is the next piece.
