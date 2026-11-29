@@ -1368,6 +1368,25 @@ On the n = 5 sample, (s2) ∨ fallback holds exactly in the 25,024 runs where (b
    all but 16 of them (§19).
 3. (Q-Tb).
 
+## 22. The q-first route per profile (2026-11-29; computational)
+
+C₄¹∃ needs, for each profile, **one** covered run. So the right count for the q-first route is per profile. A profile
+is covered if some run with q inserted first is covered, either:
+- by the theorems of `k4/c4.md` with A₄⁺(o), so the profile is not a FAIL line of `k4/c4check.c -X -P2 -Q -i2`; or
+- by Theorem B₄ʷ-end with (b′) (§19), on one of its uncovered q-first runs.
+
+`k4/one4_qfirst_profiles.py` (logs `results/k4_one4_qfirst_profiles_n3.log`, `results/k4_one4_qfirst_profiles_n4.log`,
+and n = 5 in `results/k4_one4_qfirst_profiles_n5.log`):
+
+| n | profiles with no q-first run covered by the theorems | rescued by B₄ʷ-end | covered by neither |
+|---|---|---|---|
+| 3 | 120 | 120 | **0** |
+| 4 | 3,660 | 3,660 | **0** |
+| 5 | NFIVE |
+
+On a 300-core n = 5 sample, 16 profiles are covered by neither. In each of them, every uncovered q-first run fails
+(b′).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
