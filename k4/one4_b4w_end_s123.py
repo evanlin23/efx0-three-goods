@@ -20,7 +20,7 @@ def analyse(l):
     r = max((i for i in range(n) if i not in upg), key=order.index)
     W = J | ({Y[r]} if Y[r] is not None else set())
     base = lambda i: frozenset([Y[i]]) if Y[i] is not None else frozenset()
-    Er = [x for x in range(n) if x not in upg and x != r and x != q and threatened(I, x, sorted(I.R[x] & W), base(x))]
+    Er = [x for x in range(n) if x not in upg and x != r and x != q and threatened(I, x, sorted(W), base(x))]
     def ends(x):   # terminal ends of need chains from x (x itself if terminal)
         if x in Tm: return {x}
         out, seen, fr = set(), {x}, [x]
@@ -47,7 +47,7 @@ def analyse(l):
         g_last = Y[ch[-2]]
         s1 = not any(g_last in above(Y, i) for i in range(n) if i not in upg and i != t)
         Wt = J | ({Y[t]} if Y[t] is not None else set())
-        r_exp = r != t and threatened(I, r, sorted(I.R[r] & Wt), base(r))
+        r_exp = r != t and threatened(I, r, sorted(Wt), base(r))
         for kk in (3, 2):
             for Oq in itertools.combinations(sorted(I.R[q] & J), kk):
                 if I.val(q, Oq) <= I.val(q, [aq]): continue
