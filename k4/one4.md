@@ -585,19 +585,97 @@ There were **0 proof-step failures**. At n = 4, Ψᵈ applies to all 160 G2 runs
 (a) and (b) together reach 29,101 (97.3%). Every run left, in (b) or (c), has q frozen. In all of them but 10, Ψ fails
 at (Ψ1) or (Ψ2) for every x (`results/k4_one4_psi_d_n4.log`).
 
+## 10. Lemma Δ: an agent with no pick takes a displaced top (2026-11-29; written proof, not yet refereed)
+
+In 372 of the 486 key-only runs with q frozen and (i)/(ii) of B₄ʷ failing, the first-insertion change that lowers the
+key is a single swap in one block:
+- an agent u that ended Phase 1 with *no pick* (every good of u was taken before its turn) is processed early and takes
+  a good Y_d;
+- the agent d that held Y_d as its top falls to its second good, which is junk.
+
+u had two slots and loses both, d gains one, and every holder of a u-good that only u needed becomes free. So ω drops.
+
+Smallest case: n = 4, m = 6, sets [[0,1,5],[1,4,5],[2,3,4,5],[2,3,4]], vals [[2,4,3],[2,4,3],[3,5,6,7],[2,3,4]] (q = agent 2),
+one block, order (3, 2, 0, 1).
+- Picks: 3 → 4, q → 5, 0 → 1, and agent 1 gets nothing. Junk {0, 2, 3}. Agents 0, q and 3 are frozen (agent 1 needs all
+  of its goods), and ω = 3 − 2 = 1.
+- Inserting 0 first gives 0 → 1, 1 → 4 (its top, taken from d = 3), q → 5, 3 → 3 (junk). Junk {0, 2}; 0, q and 3 are
+  free, 1 is frozen, and ω = −1.
+
+**Lemma Δ.** Let P be the state after a run ρ of Phase 1 and envy-free upgrades. Suppose:
+- **(Δ1)** u ∉ U has no pick in P.
+- **(Δ2)** d ∉ U holds its top, Y_d = a_d; Y_d is a good of u; and d's second good b_d is junk in P.
+- **(Δ3)** F ≥ 1, where F is the number of agents h ∉ U ∪ {u, d} such that:
+  - Y_h is a good of u that u does not rank above Y_d;
+  - in P no agent other than u needs Y_h.
+- **(RΔ)** some run ρ′ of Phase 1 has picks Y′ with Y′_u = Y_d, Y′_d = b_d, and Y′_p = Y_p for every other agent p.
+
+Then replaying ρ's upgrades after ρ′ gives a state P″ with ω(P″) ≤ ω(P) − F. Further envy-free upgrades never raise ω.
+
+*Proof. Upgrades.* Compare needs.
+- In P, u (no pick, not upgraded) needs every good of R_u, so R_u ⊆ NA(P).
+- In P″, u needs only the goods it ranks above Y_d, a subset of R_u.
+- d needs only a_d = Y_d ∈ R_u, since b_d is its second good.
+- Every other agent keeps its pick and its needs.
+
+So NA(P″) ⊆ NA(P). ρ's upgrades then replay validly:
+- the upgraded agents are not u or d, and they keep their picks;
+- their second goods lie in J₀ and are not b_d, which is in J(P);
+- NA only shrinks.
+
+*Counting.*
+- **Junk:** J(P″) = J(P) ∖ {b_d}, since u now holds d's old pick and d holds the junk good b_d. So
+  |J(P″)| = |J(P)| − 1.
+- **u** had no pick, was not upgraded, and was not frozen (it holds nothing), so it had 2 slots. In P″ it holds Y_d,
+  which d needs: frozen, **−2**.
+- **d** was frozen in P (u needed Y_d). In P″ it holds b_d, which nobody needs:
+  - every agent other than u and d keeps its needs, which exclude junk goods (I2);
+  - u needs only goods of R_u, and b_d ∉ R_u: u got nothing in ρ, so every good of R_u was picked in Phase 1, while
+    b_d is junk;
+  - d does not need its own pick.
+
+  So d is free: **+1**.
+- **Each of the F agents h** was frozen in P, since u needed Y_h. In P″, u does not need Y_h (it does not rank it
+  above Y_d), nobody else does (Δ3), and h keeps its pick. So h is free: **+1** each.
+- **Everyone else** keeps its base. NA(P″) ⊆ NA(P), so no one else loses a slot.
+
+So S(P″) ≥ S(P) − 2 + 1 + F, and ω(P″) = |J(P)| − 1 − S(P″) ≤ ω(P) − F. ∎
+
+(RΔ) is a hypothesis: it asks for a run with the stated picks and says nothing about how to find it. In the data, the
+run inserts first an agent z that holds one of u's goods as its top (z keeps it), so u loses a good at once and takes
+its P-step before d.
+
+**Checked** (`k4/one4_delta.py`; logs `results/k4_one4_delta_n3.log`, `results/k4_one4_delta_n4.log`). For each run left
+after §2–§4 and §7–§9, the script:
+- checks (Δ1)–(Δ3) for every pair (u, d);
+- searches for a legal run with the picks Y′, by depth-first search over P-step and insertion choices, pruning as
+  soon as a pick differs from Y′;
+- replays the upgrades and checks ω(P″) ≤ ω(P) − F, before and after envy-free upgrades.
+
+There were **0 proof-step failures**. At n = 4, Lemma Δ applies to 372 runs, all key-only with (i)/(ii) of B₄ʷ failing
+(F = 1 in 220, F = 2 in 152). At n = 3 it applies to none of the 12 runs left.
+
+**Recount at n = 4** (29,901 uncovered runs):
+- (a) written moves: 28,445 + 372 = **28,817 (96.4%)**;
+- (b) a B₄ʷ first-insertion step and no written move: 656;
+- (c) only Lemma X's step verified: 800 − 372 = **428 (1.4%)**. That is 114 with (i)/(ii) failing and 314 with no
+  chain to r.
+
+(a) and (b) together reach 29,473 (98.6%).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
-q-frozen runs; Ψ⁺⁺ (§2), Ψᴿ (§7), Ψ⁰ (§8) and Ψᵈ (§9) for the n = 4 runs with only a key step.
+q-frozen runs; Ψ⁺⁺ (§2), Ψᴿ (§7), Ψ⁰ (§8), Ψᵈ (§9) and Δ (§10) for the n = 4 runs with only a key step.
 
-1. **The 800 key-only n = 4 runs** (§9 recount), all with q frozen: 486 with (i)/(ii) of B₄ʷ failing and 314 with no
-   chain to r. G2 and (Tb) are done (Ψᴿ, Ψ⁰ and Ψᵈ).
+1. **The 428 key-only n = 4 runs** (§10 recount), all with q frozen: 114 with (i)/(ii) of B₄ʷ failing and 314 with no
+   chain to r. G2 and (Tb) are done (Ψᴿ, Ψ⁰ and Ψᵈ), and Lemma Δ took 372 of the (i)/(ii) runs.
    - The 800 key-only q-frozen runs: over every x, Ψ fails at (Ψ1) (some agent ranks Y_x above its pick) or at (Ψ2)
      (the chain leaves the block, or a chain agent is free). Only 10 of the q-frozen runs left, B₄ʷ ones included, get
      as far as the count.
-   - In 610 of the 800, q holds its top (so Ψ with x = q is out): 406 with (i)/(ii) failing, where q does not lead its
-     block, and 204 with no chain, 180 of them with q leading its block. The other 190 have q below its top and not
-     leading. A move for these needs x ≠ q or a re-rooting (§5), and the re-rooting is not yet a lemma.
+   - Before Lemma Δ, q held its top in 610 of the 800 (so Ψ with x = q was out). Of the 314 no-chain runs, 204 have q
+     holding its top (180 with q leading its block), and 110 have q below its top. A move for these needs x ≠ q or a
+     re-rooting (§5), and the re-rooting is not yet a lemma.
 2. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).
 3. **Turn the re-rooting of §5 into a lemma**, with its B₄ʷ hypotheses derived.
 4. Each proved move goes into this file with its coverage numbers. The target is a set of moves covering every
