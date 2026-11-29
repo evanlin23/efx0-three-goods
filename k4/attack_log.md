@@ -1586,3 +1586,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   uncovered q-first run at n ≤ 5 it certifies owner r in exactly the runs where the exact owner test finds it valid
   (44,190 at n = 5, including all of (F2)), with 0 raw_efx0 failures. A₄⁺(r) misses every uncovered q-first run by
   exactly 1 or 2 slots. Next: a deficit lemma (agents other than q fit, apart from LB⁺'s bad case).
+- TIME UTC: Lemma D (`k4/one4.md` §29; ledger K4.ONE4.DEFICIT, PROVED, written proof, not yet refereed). In a q-first
+  state, owner r's A₄ˢ demand exceeds its slots by at most max(0, ρ(q) − #T₀) + β. So the failing count is (U1) q
+  needs more kept-out goods than its block has terminals besides r, or (U2) LB⁺'s bad case. 0 violations at n ≤ 5,
+  and there #T₀ = 1 and ρ(q) ≤ 2 always. The repairs line up: (U1) rotate q (B₄ʷ-end) or the fall of k (Lemma F);
+  (U2) a shared good (A₄ˢ / Corollary S) or rotate q.
