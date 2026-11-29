@@ -1,0 +1,5 @@
+$ python3 k4/one4_qfirst_onerot.py results/k4_certs_4_n4_1.json.gz
+  cores with one 4-good agent: 135
+  -w0 -c0: profiles 7247232, with no q-first run completed by LB4r with one rotation: 0
+  -w1 -c0: profiles 7247232, with no q-first run completed by LB4r with one rotation: 0
+  -w1 -c1: profiles 7247232, with no q-first run completed by LB4r with one rotation: 0
