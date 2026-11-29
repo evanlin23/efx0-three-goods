@@ -10,7 +10,8 @@ Hypotheses checked at the state P of a run ρ (LB's key, as written by k4/c4chec
   (Ψ1)  x not upgraded, Y_x below a_x, no agent other than x ranks Y_x above its Phase 1 pick;
   (Ψ2)  the fall chain y_0 (holder of a_x), ..., y_k lies in β, is never upgraded, is frozen in P, never returns and
         never reaches x; g_k is junk in P or equals Y_x;
-  count hypotheses of the variant;  (R).
+  count hypotheses of the variant;  (R), or else (R*): some order of the other agents makes "prefix, x, y_0..y_k, that
+        order" a run of Phase 1, and puts z before p whenever p ranks Y_z above Y_p (found by depth-first search).
 What the script then CHECKS (it does not assume): ρ' gives the picks x -> a_x, y_i -> g_i, everyone else unchanged;
 replaying ρ's upgrades is valid; y_k's upgrade with {g_k, c} is valid (variants Psi, Psi++); after envy-free upgrades
 to a fixpoint (c4trace) omega' <= omega - 1 (Psi, Psi++, Psi+), or omega' <= omega with q not frozen (Psi_q).
@@ -21,6 +22,30 @@ import os, sys, re, json, gzip, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'c4tools')); sys.path.insert(0, HERE)
 import c4omega1 as O, c4trace as T
 from one4_psi_u import run_auto
+
+
+STAR = True   # also try (R*) when (R) fails
+
+
+def rstar_order(I, head, rest, above, Y):
+    """(R*): an order of `rest` such that head + order is a run of Phase 1 (an agent that has lost no good is processed
+    only when no unprocessed agent has lost a good) and z comes before p whenever p ranks Y_z above Y_p (all of R_p
+    when p has no pick).  Depth-first search, ρ's relative order first; returns the order or None."""
+    G0 = set(range(I.m))
+    for a in head:
+        g = next((h for h in I.ord[a] if h in G0), None)
+        if g is not None: G0.discard(g)
+    def dfs(G, done, todo):
+        if not todo: return []
+        lost = [a for a in todo if not I.R[a] <= G]
+        for p in todo:
+            if lost and p not in lost: continue
+            if any(z in todo and z != p and Y[z] is not None and Y[z] in above(p) for z in rest): continue
+            g = next((h for h in I.ord[p] if h in G), None)
+            r = dfs(G - {g}, done + [p], [a for a in todo if a != p])
+            if r is not None: return [p] + r
+        return None
+    return dfs(G0, [], list(rest))
 
 
 def check(line, x):
@@ -60,11 +85,17 @@ def check(line, x):
     elif C: var = 'Psi+'
     elif yk == q and not cands: var = 'Psi_q'
     else: return 'count hypotheses fail'
-    # (R) and the picks
+    # (R), else (R*), and the picks
     prefix = [a for a in order if blocks[a] < blocks[x]]
-    new = prefix + [x] + chain + [a for a in order if a not in prefix and a != x and a not in chain]
-    Y2 = run_auto(I, new)
-    if isinstance(Y2, str): return 'R fails: ' + Y2
+    rest = [a for a in order if a not in prefix and a != x and a not in chain]
+    new = prefix + [x] + chain + rest
+    Y2 = run_auto(I, new); tagR = 'R'
+    if isinstance(Y2, str):
+        if not STAR: return 'R fails: ' + Y2
+        tail = rstar_order(I, prefix + [x] + chain, rest, above, Y)
+        if tail is None: return 'R* fails'
+        Y2 = run_auto(I, prefix + [x] + chain + tail); tagR = 'R*'
+        if isinstance(Y2, str): return 'PROOF STEP 1 FAILS: the (R*) order is not a run: ' + Y2
     want = list(Y); want[x] = ax
     for i_, z in enumerate(chain): want[z] = Y[chain[i_ + 1]] if i_ + 1 < len(chain) else gk
     if Y2 != want: return 'PROOF STEP 1 FAILS: picks %s, expected %s' % (Y2, want)
@@ -84,7 +115,7 @@ def check(line, x):
     if var == 'Psi_q':
         if w1 > w or w2 > w1 or fin.frozen()[q]: return 'PROOF COUNT FAILS (Psi_q): omega %d -> %d -> %d' % (w, w1, w2)
     elif w1 > w - 1 or w2 > w1: return 'PROOF COUNT FAILS (%s): omega %d -> %d -> %d' % (var, w, w1, w2)
-    return 'holds [%s]; omega %d -> %d' % (var, w, w2)
+    return 'holds [%s, %s]; omega %d -> %d' % (var, tagR, w, w2)
 
 
 def best(line):
@@ -94,7 +125,7 @@ def best(line):
     if ok: return ok[0].split(';')[0]
     bad = [v for v in vs if 'FAILS' in v]
     if bad: return bad[0]
-    return 'R fails' if any(v.startswith('R fails') for v in vs) else 'hypotheses fail'
+    return 'R* fails' if any(v.startswith('R* fails') for v in vs) else 'hypotheses fail'
 
 
 def collect_job(c):

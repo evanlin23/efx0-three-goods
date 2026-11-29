@@ -1473,3 +1473,10 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   by Ψᵘ's realization hypothesis (R). The run keeps ρ's relative order after the chain, so the picks argument needs no
   condition on detached agents. It covers all 160 (Tb) runs and 746 of the 2,946 n = 4 runs left (667 of them
   key-only), with 0 proof-step failures. n = 4 now: written moves 92.6%, with B₄ʷ steps 95.3%, key-only 1,398 runs.
+
+### 2026-11-29
+- 00:38 UTC: Lemma Ψᴿ now takes the weaker hypothesis (R\*): any legal order of the other agents that puts z before p
+  whenever p ranks Y_z above Y_p. Ψᴿ's picks argument is unchanged. (R\*) covers the 184 q-frozen n = 4 runs where only
+  (R) failed (their P-steps must come first), with 0 proof-step failures. n = 4 now: written moves 93.3%, with B₄ʷ
+  steps 95.9%, key-only 1,214 runs. The 160 G2 runs where (R\*) fails have one shape, Ψ's fall plus an Ω-type rise
+  d → z (`k4/one4.md` §7). That combined move is the next lemma.

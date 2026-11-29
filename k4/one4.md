@@ -356,6 +356,12 @@ and
   of Phase 1 in the general sense of `k4/c4.md` §1. That is, at each step where the processed agent has lost no good,
   no unprocessed agent has lost a good.
 
+More generally, it is enough to assume
+- **(R\*)** some order ≺ of the other agents (not x, not the y_i) makes "ρ's prefix; x; y₀, …, y_k; the other agents
+  in the order ≺" a run of Phase 1, with z ≺ p whenever p ranks Y_z above Y_p (every good of R_p, if p has no pick).
+  This hypothesis is (R) when ≺ is ρ's relative order: an agent p that ranks Y_z above Y_p found Y_z taken at its
+  turn in ρ, so z precedes p in ρ.
+
 Then in this run ρ′, x takes a_x, each y_i takes g_i, and every other agent keeps its pick. Moreover:
 - **(Ψ)** if (Ψ3) and (Ψ4) also hold, the conclusion of Lemma Ψ holds: ω(P′) ≤ ω(P) − 1;
 - **(Ψ⁺⁺)** if (Ψ3) and (C) hold, the conclusion of Lemma Ψ⁺⁺ holds;
@@ -367,17 +373,19 @@ Then in this run ρ′, x takes a_x, each y_i takes g_i, and every other agent k
   good of β's agents is available (B1). So x takes a_x.
 - Each y_i has lost Y_{y_i} (to x if i = 0, else to y_{i−1}), so its step is a P-step. At its turn the goods taken in
   β are Y_{y₀}, …, Y_{y_i}, so it takes g_i, as in Lemma Ψ's Step 1.
-- Every later agent p takes Y_p, by induction along ρ′:
+- Every later agent p takes Y_p, by induction along ρ′ (under (R\*); (R) is the case of ρ's relative order):
   - *Y_p is available.* Before p, ρ′ has taken the prefix picks, a_x = Y_{y₀}, the g_i (Y_{y_{i+1}} for i < k, and g_k,
     which is junk in P or Y_x), and the picks Y_z of earlier agents. None is Y_p, since p ≠ y_0, …, y_k and Y_p is
     neither junk nor Y_x.
   - *Every good h that p ranks above Y_p is taken.* In ρ, h was taken before p's turn by some z, with Y_z = h.
     - z ≠ x, since by (Ψ1) no agent ranks Y_x above its pick.
     - If z = y_i, then h = Y_{y_i} is taken in ρ′ by x or y_{i−1}, before every later agent.
-    - Otherwise z precedes p in ρ, so in ρ′ (relative order), and takes Y_z = h by induction.
+    - Otherwise z is in the prefix (same pick in ρ′) or is another agent, so z ≺ p by (R\*), and z takes Y_z = h by
+      induction.
 
   (When p has no pick, the same argument shows all of R_p is taken.) Agents in later blocks are covered by the same
-  induction. Block boundaries play no role once (R) gives legality.
+  induction. Block boundaries play no role once (R\*) gives legality. Only the picks enter the count, so the new
+  blocks do not matter either.
 
 *The state and the count.* The picks are exactly those of Lemma Ψ's Step 1, and the counts of Lemmas Ψ, Ψ⁺⁺, Ψ⁺ and
 variant Ψ_q use only those picks and their own count hypotheses, not (Ψ5). So each count goes through word for word:
@@ -392,36 +400,46 @@ grabber u taking Y_x.
 **Checked** (`k4/one4_psi_r.py`; logs `results/k4_one4_psi_r_n3.log`, `results/k4_one4_psi_r_n4.log`). For every run
 that no written move of §2–§4 covers, and every agent as x, the script:
 - checks (Ψ1), (Ψ2) and the count hypotheses, then (R);
+- if (R) fails, looks for an (R\*) order by depth-first search;
 - simulates ρ′ and checks the stated picks;
 - replays the upgrades and checks the ω drop (or q unfrozen for Ψ_q).
 
 There were **0 proof-step failures**. At n = 3 none of the 12 runs left qualifies (they stay with B₄ʷ, §5). At n = 4,
 of the 2,946 runs left:
 
-| class | Ψᴿ applies | of which §6 had only "key drops" | (R) fails | other hypotheses fail |
-|---|---|---|---|---|
-| (Tb) | **160** (Ψ) | 160 | 0 | 0 |
-| G2 | 426 (Ψ⁺) | 347 | 160 | 172 |
-| q frozen, (i)/(ii) of B₄ʷ fail | 88 (Ψ⁺) | 88 | 0 | 486 |
-| q frozen, no chain to r | 72 (28 Ψ, 44 Ψ_q) | 72 | 184 | 1,198 |
-| total | 746 | 667 | 344 | 1,856 |
+| class | Ψᴿ applies with (R) | with (R\*) only | of which §6 had only "key drops" | (R\*) fails | other hypotheses fail |
+|---|---|---|---|---|---|
+| (Tb) | **160** (Ψ) | 0 | 160 | 0 | 0 |
+| G2 | 426 (Ψ⁺) | 0 | 347 | 160 | 172 |
+| q frozen, (i)/(ii) of B₄ʷ fail | 88 (Ψ⁺) | 0 | 88 | 0 | 486 |
+| q frozen, no chain to r | 72 (28 Ψ, 44 Ψ_q) | 184 (Ψ) | 256 | 0 | 1,198 |
+| total | 746 | 184 | 851 | 160 | 1,856 |
+
+In the 184 (R\*) runs, ρ's relative order breaks legality: an agent that lost nothing would be inserted while another
+had lost a good. Processing that agent's P-step first gives the same picks.
 
 **Recount at n = 4** (one 4-good agent, LB's P-step key, every insertion sequence; 29,901 uncovered runs):
-- (a) written moves: 26,955 + 746 = **27,701 (92.6%)**;
+- (a) written moves: 26,955 + 930 = **27,885 (93.3%)**;
 - (b) a B₄ʷ first-insertion step, checked per case, and no written move: 881 − 79 = 802;
-- (c) only Lemma X's step verified: 2,065 − 667 = **1,398 (4.7%)**. That is G2 326, q frozen with (i)/(ii) failing
-  486, and q frozen with no chain 586.
+- (c) only Lemma X's step verified: 2,065 − 851 = **1,214 (4.1%)**. That is G2 326, q frozen with (i)/(ii) failing
+  486, and q frozen with no chain 402.
 
-(a) and (b) together reach 28,503 (95.3%). No run is left in class (Tb).
+(a) and (b) together reach 28,687 (95.9%). No run is left in class (Tb).
+
+**The 160 G2 runs where (R\*) fails: a rising agent** (next target). These all have one block and x = q processed
+last, with ρ = (d, …, q). Inserting q first, the fall chain is one agent y₀ (the holder of a_q), which falls to g₀.
+Then an agent z that lost a_q or g₀ gets its P-step before d, takes Y_d, which it needed, and d falls (to junk or to
+Y_q). So Ψ's fall chain is combined with an Ω-type rise along the need chain d → z. Under the first-insertion change
+ω drops by 2 or 3 in every one of the 160 runs. A lemma for this combined move is not yet written.
 
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
 q-frozen runs; Ψ⁺⁺ (§2) and Ψᴿ (§7) for the n = 4 runs with only a key step.
 
-1. **The 1,398 key-only n = 4 runs** (§7 recount): G2 326, q frozen with (i)/(ii) failing 486, q frozen with no chain 586.
-   - In 338 of them Ψᴿ's other hypotheses hold and only (R) fails (an insertion while an agent has lost a good).
-     Next: a version of Ψᴿ whose ρ′ lets such P-steps go first, with a hypothesis that keeps the picks argument.
+1. **The 1,214 key-only n = 4 runs** (§7 recount): G2 326, q frozen with (i)/(ii) failing 486, q frozen with no chain 402.
+   - (R\*) (§7) took 184 of the 338 where only (R) failed. The other 154 (and 6 B₄ʷ runs) are the G2 "rising
+     agent" shape at the end of §7. Next: a lemma for Ψ's fall combined with that rise.
    - The rest need a move of another kind. Most are q frozen with q leading its block, where the move is the re-rooting
      of §5.
 2. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).

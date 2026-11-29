@@ -1,22 +1,22 @@
 $ python3 k4/one4_psi_r.py results/k4_certs_4_n4_1.json.gz
   runs left after the written moves of k4/one4.md §2-§4: 2946
   (class, Lemma Psi-R verdict, first-insertion outcome of k4/one4_firstins.py): count
-    ('(Tb)', 'holds [Psi]', 'key drops') 160
-    ('G2', 'R fails', 'B4w') 6
-    ('G2', 'R fails', 'key drops') 154
-    ('G2', 'holds [Psi+]', 'B4w') 79
-    ('G2', 'holds [Psi+]', 'key drops') 347
+    ('(Tb)', 'holds [Psi, R]', 'key drops') 160
+    ('G2', 'R* fails', 'B4w') 6
+    ('G2', 'R* fails', 'key drops') 154
+    ('G2', 'holds [Psi+, R]', 'B4w') 79
+    ('G2', 'holds [Psi+, R]', 'key drops') 347
     ('G2', 'hypotheses fail', 'key drops') 172
-    ('q frozen, (i)/(ii) of B4w fail', 'holds [Psi+]', 'key drops') 88
+    ('q frozen, (i)/(ii) of B4w fail', 'holds [Psi+, R]', 'key drops') 88
     ('q frozen, (i)/(ii) of B4w fail', 'hypotheses fail', 'key drops') 486
-    ('q frozen, no chain to r', 'R fails', 'key drops') 184
-    ('q frozen, no chain to r', 'holds [Psi]', 'key drops') 28
-    ('q frozen, no chain to r', 'holds [Psi_q]', 'key drops') 44
+    ('q frozen, no chain to r', 'holds [Psi, R*]', 'key drops') 184
+    ('q frozen, no chain to r', 'holds [Psi, R]', 'key drops') 28
+    ('q frozen, no chain to r', 'holds [Psi_q, R]', 'key drops') 44
     ('q frozen, no chain to r', 'hypotheses fail', 'B4w') 796
     ('q frozen, no chain to r', 'hypotheses fail', 'key drops') 402
-  total by verdict: {'hypotheses fail': 1856, 'holds [Psi+]': 514, 'R fails': 344, 'holds [Psi]': 188, 'holds [Psi_q]': 44}
+  total by verdict: {'hypotheses fail': 1856, 'holds [Psi+, R]': 514, 'R* fails': 160, 'holds [Psi, R]': 188, 'holds [Psi_q, R]': 44, 'holds [Psi, R*]': 184}
   proof-step failures: 0
 
-real	0m8.324s
-user	0m27.472s
-sys	0m2.395s
+real	0m8.122s
+user	0m27.390s
+sys	0m2.316s
