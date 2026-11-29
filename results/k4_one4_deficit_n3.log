@@ -1,0 +1,9 @@
+$ python3 k4/one4_deficit.py results/k4_certs_3.json.gz
+  uncovered q-first runs: 120
+  (rho(q), |T_0|, beta, deficit of A4s(r), bound of Lemma D): runs
+    ('rho(q)=2', '|T0|=1', 'beta=0', 'deficit 1', 'bound 1') 120
+  violations of Lemma D: 0
+
+real	0m0.791s
+user	0m2.333s
+sys	0m0.078s

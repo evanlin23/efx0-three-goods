@@ -1832,6 +1832,71 @@ and never more. Two consequences follow.
   than q fit into the slots, apart from LB⁺'s bad case.** The bad case is the leader k\* of r's block being exposed.
   So the deficit is at most ρ_r(q) + 1.
 
+## 29. Lemma D: exactly where owner r's count fails in a q-first run (2026-11-29; written proof, not yet refereed)
+
+This section gives a precise statement of the counting step that fails with one 4-good agent, when q is inserted
+first.
+
+**Setting.** P is a state from a q-first run (q the only 4-good agent) with envy-free upgrades and ω ≥ 1. The other
+notation:
+- r is the last agent of Phase 1 that is not upgraded, so r ∈ T by (A1), and W = J ∪ B_r;
+- block 0 is q's block, led by q, and B\* is r's block, with leader k\*;
+- T₀ is the set of terminals of block 0 other than r;
+- ρ(q) is the least |D|, over D ⊆ R_q ∩ J, such that q is not threatened by W ∖ D with its base. It is 0 if q is not
+  exposed, and ∞ if no such D exists;
+- β = 1 if k\* ≠ q is exposed and frozen and every need chain from k\* ends at r (LB⁺'s bad case without its
+  disjointness clause), and β = 0 otherwise;
+- demˢ(r) is the demand of Theorem A₄ˢ(r) (§28).
+
+**Lemma D.** demˢ(r) − (S − cap(r)) ≤ max(0, ρ(q) − |T₀|) + β.
+
+*Proof.* By Lemma E (`k4/c4.md` §2), every exposed agent other than q is 3-good. It holds its top a_x, has
+L_x = {b_x, c_x}, and leads its block, so blocks contain at most one such agent each, and none lies in block 0 (led by
+q). Let π_x = {b_x, c_x} ∩ J. It is nonempty, since at most one of b_x, c_x is Y_r. Assign distinct slots of agents
+other than r:
+- **x ∈ E_r ∩ T, x ≠ q:** x is free, holds a pick, and has at most one good of R_x in B_r (|B_r| ≤ 1). Put x into F′.
+  It uses its own slot (Lemma 2₄).
+- **x ∈ E_r ∩ F, x ∉ B\*, x ≠ q:** put one good h_x ∈ π_x into D and assign it the slot of τ(x), the end of a need
+  chain from x (A4). τ(x) lies in x's block, which is neither block 0 nor B\*, so τ(x) ≠ r. τ(x) ≠ x, and x is the only
+  exposed agent of its block, so τ(x) is not in F′.
+- **x = k\* ∈ E_r ∩ F, k\* ≠ q:** if some need chain from k\* ends at a terminal t′ ≠ r, put h_x ∈ π_x into D and assign
+  it t′. t′ is in B\*, is not exposed, and is not r. Otherwise β = 1, and h_x is put into D with no slot.
+- **q:** put a set D_q with |D_q| = ρ(q) into D. Up to |T₀| of its goods get the slots of T₀, one each, and the rest
+  get no slot. T₀ lies in block 0 and contains no exposed agent other than q, and q ∈ F holds no slot.
+
+The assigned slots are distinct, since they lie in distinct blocks or are distinct terminals of one block. Each
+terminal has cap ≥ 1. So |F′| + |D| ≤ (S − cap(r)) + max(0, ρ(q) − |T₀|) + β.
+
+The pair (F′, D) is admissible in the definition of demˢ(r):
+- every x ∈ E_r ∖ F′ other than q has a good of π_x in D, so R_x ∩ (W ∖ D) has at most one good, worth less than a_x;
+- q is not threatened by W ∖ D_q, hence not by W ∖ D. ∎
+
+**Consequence: the failing count, precisely.** By Theorem A₄ˢ(r), owner r is valid unless ρ(q) > |T₀| or β = 1. A
+q-first run that no owner-r theorem covers is therefore in one of two cases:
+- **(U1)** q needs more kept-out goods than block 0 has terminals besides r;
+- **(U2)** LB⁺'s bad case holds for k\* in a block other than q's.
+
+**Checked** (`k4/one4_deficit.py`; logs `results/k4_one4_deficit_n3.log`, `results/k4_one4_deficit_n4.log`,
+`results/k4_one4_deficit_n5.log`). The script checks the inequality on every uncovered q-first run: **0 violations**.
+The data is narrower than the lemma:
+
+| n | uncovered q-first runs | \|T₀\| | (ρ(q), β) |
+|---|---|---|---|
+| 3 | 120 | 1 in all | (2, 0) in all |
+| 4 | 4,368 | 1 in all | (2, 0) in all |
+| 5 | 116,526 | 1 in all | (2, 0): 92,636; (1, 1): 17,446; (2, 1): 6,444 |
+
+So on all data, **block 0 has exactly one terminal besides r, and q needs at most two kept-out goods**. The deficit is
+at most 2, matching §28. The repairs then line up with the two cases:
+- **(U1), ρ(q) = 2 > |T₀| = 1.** Rotate q to the terminal of T₀ (B₄ʷ-end), so that q needs no kept-out good. If q's
+  junk does not beat a_q, use the fall of k instead (Lemma F).
+- **(U2), β = 1.** Share a good between q and k\* (Corollary S, Theorem A₄ˢ), or rotate q.
+
+**Next.** To finish C₄¹-Q∀:
+1. show that the repair of each case applies in general, using Lemma D's case split as the frame;
+2. explain why |T₀| = 1 and ρ(q) ≤ 2 in uncovered runs. If |T₀| ≥ 2, or q needs at most |T₀| goods, and β = 0, then
+   Lemma D gives owner r directly.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1856,6 +1921,9 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§29:** Lemma D: owner r's deficit is at most max(0, ρ(q) − |T₀|) + β, so an uncovered q-first run is (U1) q
+   needs more kept-out goods than block 0 has terminals besides r, or (U2) LB⁺'s bad case; on the data |T₀| = 1 and
+   ρ(q) ≤ 2 always.
    **§28:** Theorem A₄ˢ(o) (A₄⁺(o) with one joint kept-out set) matches the exact owner test for r on all uncovered
    q-first runs at n ≤ 5, and A₄⁺(r) misses every such run by exactly one or two slots. Next: prove that the agents
    other than q fit, apart from the bad case.
