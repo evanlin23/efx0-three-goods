@@ -1522,6 +1522,6 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   iterated route to C₄¹∃: monotonicity plus a tie-breaking potential, which is weaker than Lemma X. For a single
   Ψ-chain, the frozen count shows monotonicity can fail only if the last chain agent is free and t has no private
   need. That case is open. n = 5 check running.
-- TIME UTC: refuted the monotone entry move at n = 5. The last-entry move raises ω in 133 of 732,666 runs, and every
+- 08:52 UTC: refuted the monotone entry move at n = 5. The last-entry move raises ω in 133 of 732,666 runs, and every
   entry does in 62. Smallest case: n = 5, m = 8 (`attempts/k4-entry-move-monotone.md`). The iterated route of §16 is
   dropped. The entry move still lowers the key in 99.96% of n = 5 runs, but it is not universal.
