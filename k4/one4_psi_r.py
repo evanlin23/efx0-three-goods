@@ -6,7 +6,8 @@ The lemma's Step 1 is Lemma Ψᵘ's picks argument with no grabber; its count is
 ((Ψ4) replaced by (C), variant 'Psi++'), Lemma Ψ⁺'s ((Ψ3)/(Ψ4) replaced by (C), y_k not upgraded, variant 'Psi+') or
 Lemma Ψ_q's (y_k = q, no (Ψ3)/(Ψ4), y_k not upgraded, q ends unfrozen, variant 'Psi_q'), or Lemma Ψ⁰'s
 (k4/one4.md §8: no agent off the chain needs a_x in P and no y_i ranks a_x above g_i; y_k not upgraded, variant 'Psi0'),
-or Lemma Ψᶠ's (k4/one4.md §11: y_k free in P, with (Ψ3), (Ψ4) and (C) ('Psi++f') or k >= 1 and (X) ('Psi-f0')).
+or Lemma Ψᶠ's (k4/one4.md §11: y_k free in P, with (Ψ3), (Ψ4) and (C) ('Psi++f') or k >= 1 and (X) ('Psi-f0')),
+or its variant Ψᶠ_q (§13: k >= 1 and y_{k-1} = q; omega' <= omega with q unfrozen, 'Psi-fq').
 
 Hypotheses checked at the state P of a run ρ (LB's key, as written by k4/c4check.c -X -Y KCASE lines):
   (Ψ1)  x not upgraded, Y_x below a_x, no agent other than x ranks Y_x above its Phase 1 pick;
@@ -94,8 +95,9 @@ def check(line, x):
         if freec != [chain[-1]]: return 'Psi2 fails: a chain agent other than the last is free'
         keepx = (not any(ax in above(i) for i in range(n) if i not in chain and i != x and i not in upg)
                  and not any(ax in I.ord[z][:I.rank[z][g_]] for z, g_ in zip(chain[:-1], gs[:-1])))
-        if not (cands and psi4 and (C or (keepx and len(chain) >= 2))): return 'count hypotheses fail (free y_k)'
-        var = 'Psi++f' if C else 'Psi-f0'
+        if cands and psi4 and (C or (keepx and len(chain) >= 2)): var = 'Psi++f' if C else 'Psi-f0'
+        elif cands and psi4 and len(chain) >= 2 and chain[-2] == q: var = 'Psi-fq'
+        else: return 'count hypotheses fail (free y_k)'
     elif cands and psi4: var = 'Psi'
     elif cands and C: var = 'Psi++'
     elif C: var = 'Psi+'
@@ -124,12 +126,12 @@ def check(line, x):
         B = frozenset(g_ for g_ in range(I.m) if h >> g_ & 1); g_ = next(iter(B - {Y[k]}))
         st.base[k] = frozenset([Y2[k], g_]); st.kind[k] = 'upg'; st.J = st.J - {g_}
     if not st.valid(): return 'PROOF STEP 2 FAILS: replayed upgrades invalid'
-    if var in ('Psi', 'Psi++', 'Psi++f', 'Psi-f0'):
+    if var in ('Psi', 'Psi++', 'Psi++f', 'Psi-f0', 'Psi-fq'):
         ck = cands[0]
         st.base[yk] = frozenset([gk, ck]); st.kind[yk] = 'upg'; st.J = st.J - {ck}
         if not st.valid(): return 'PROOF STEP 2 FAILS: y_k upgrade invalid'
     w1 = st.omega(); fin = T.upgrades(st, 2); w2 = fin.omega()
-    if var == 'Psi_q':
+    if var in ('Psi_q', 'Psi-fq'):
         if w1 > w or w2 > w1 or fin.frozen()[q]: return 'PROOF COUNT FAILS (Psi_q): omega %d -> %d -> %d' % (w, w1, w2)
     elif w1 > w - 1 or w2 > w1: return 'PROOF COUNT FAILS (%s): omega %d -> %d -> %d' % (var, w, w1, w2)
     return 'holds [%s, %s]; omega %d -> %d' % (var, tagR, w, w2)

@@ -4,9 +4,5 @@ $ python3 k4/one4_psi_u.py results/k4_certs_4_n4_1.json.gz
   ('G2', 'Psi-u: hypotheses fail') 758
   ('q frozen, (i)/(ii) of B4w fail', 'Psi-u applies') 144
   ('q frozen, (i)/(ii) of B4w fail', 'Psi-u: hypotheses fail') 574
-  ('q frozen, no chain to r', 'Psi-u applies') 128
-  ('q frozen, no chain to r', 'Psi-u: hypotheses fail') 1382
-
-real	0m8.027s
-user	0m26.379s
-sys	0m2.302s
+  ('q frozen, no chain to r', 'Psi-u applies') 168
+  ('q frozen, no chain to r', 'Psi-u: hypotheses fail') 1342

@@ -11,7 +11,8 @@ order, each as a P-step if it has lost a good and otherwise inserted when no unp
 is legal only then); if that order is not a run, (R*) of k4/one4.md §7 (some legal order of the other agents with z
 before p whenever p ranks Y_z above Y_p; one4_psi_r.rstar_order) in its place (k4/one4.md §11); checked to be a run of Phase 1 with picks: x -> a_x, y_i -> g_i, u -> Y_x, everyone else unchanged.
 Then ρ's upgrades except u's, y_k's upgrade with {g_k, c}, envy-free upgrades to a fixpoint (c4trace), and the check
-omega' <= omega - 1.  Run on the residual runs of k4/one4_residual.py that Ω⁺/Ψ⁺ leave.
+omega' <= omega - 1.  Variant Ψᵘ_q (k4/one4.md §13): y_k = q and (Ψ3) fails; no (Ψ4), no upgrade of y_k, and the
+check omega' <= omega with q unfrozen.  Run on the residual runs of k4/one4_residual.py that Ω⁺/Ψ⁺ leave.
     python3 k4/one4_psi_u.py FILE"""
 import os, sys, re, json, gzip, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'c4tools')); sys.path.insert(0, HERE)
@@ -60,9 +61,11 @@ def check(line, x):
     yk, gk = chain[-1], g
     cands = [c for c in I.ord[yk] if c != gk and Jpost >> c & 1 and
              I.val(yk, [gk, c]) >= I.val(yk, [h for h in I.R[yk] if h not in (gk, c)])]
-    if not cands: return 'Psi3 fails'
-    ck = cands[0]
-    if any(Y[yk] in above(i) for i in range(n) if i not in chain and i != x and i not in upg): return 'Psi4 fails'
+    q = next(i for i in range(n) if len(sets[i]) == 4)
+    variant_q = not cands and yk == q          # Lemma Ψᵘ_q (k4/one4.md §13): y_k = q, no upgrade of y_k
+    if not cands and not variant_q: return 'Psi3 fails'
+    ck = cands[0] if cands else None
+    if not variant_q and any(Y[yk] in above(i) for i in range(n) if i not in chain and i != x and i not in upg): return 'Psi4 fails'
     pos = {a: k for k, a in enumerate(order)}
     prefix = [a for a in order if blocks[a] < blocks[x]]
     new = prefix + [x] + chain + [a for a in order if a not in prefix and a != x and a not in chain]
@@ -84,6 +87,10 @@ def check(line, x):
         B = frozenset(g_ for g_ in range(I.m) if h >> g_ & 1); g_ = next(iter(B - {Y[k]}))
         st.base[k] = frozenset([Y2[k], g_]); st.kind[k] = 'upg'; st.J = st.J - {g_}
     if not st.valid(): return 'COUNT FAILS: replayed upgrades invalid'
+    if variant_q:
+        w1 = st.omega(); fin = T.upgrades(st, 2); w2 = fin.omega()
+        if w1 > w or w2 > w1 or fin.frozen()[q]: return 'COUNT FAILS (variant q): omega %d -> %d -> %d' % (w, w1, w2)
+        return 'Psi-u holds (variant q); omega %d -> %d, q unfrozen' % (w, w2)
     st.base[yk] = frozenset([gk, ck]); st.kind[yk] = 'upg'; st.J = st.J - {ck}
     if not st.valid(): return 'COUNT FAILS: y_k upgrade invalid'
     w1 = st.omega(); w2 = T.upgrades(st, 2).omega()

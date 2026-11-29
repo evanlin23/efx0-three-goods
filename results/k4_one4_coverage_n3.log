@@ -7,9 +7,8 @@ $ python3 k4/one4_coverage.py results/k4_certs_3.json.gz
     ('G2', 'psi-u') 64
     ('G2', 'refereed') 896
     ('q frozen, (i)/(ii) of B4w fail', 'refereed') 12
-    ('q frozen, no chain to r', 'none') 12
+    ('q frozen, no chain to r', 'psi-R') 12
     ('q frozen, no chain to r', 'refereed') 108
-  by first applicable move: {'plus': 142, 'refereed': 1916, 'none': 12, 'psi-u': 64}
-  written moves (all but none): 2122 of 2134 (99.4%)
+  by first applicable move: {'plus': 142, 'refereed': 1916, 'psi-u': 64, 'psi-R': 12}
+  written moves (all but none): 2134 of 2134 (100.0%)
   proof-step failures: 0
-  smallest run with no written move [q frozen, no chain to r]: KCASE n=3 m=6 sets=[[0,2,4,5],[1,3,5],[3,4,5]] vals=[[3,5,7,6],[2,3,4],[3,4,2]] order=0 2 1  picks=4,5,3 blocks=0,0,0 upg= frozen=0  J=7 w=1
