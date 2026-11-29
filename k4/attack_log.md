@@ -1548,7 +1548,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   weaker (b′), about q's actual bundle O ∪ (J′ ∖ C′). (b′) holds in all n ≤ 4 runs and in 25,024 of the 25,216
   sampled at n = 5, consistent with brute force everywhere. Also proved: (s1′) and (s3) always hold. Open: (s2) or the
   (b′) fallback, the Y_r-dependent runs, and (Q-Tb).
-- TIME UTC: two-junk fallback (written, not yet refereed; ledger K4.ONE4.B4WFB, `k4/one4.md` §21). If O is two junk
+- 14:37 UTC: two-junk fallback (written, not yet refereed; ledger K4.ONE4.B4WFB, `k4/one4.md` §21). If O is two junk
   goods worth more than a_q and ω′ ≤ 0 after the rotation, then q's bundle is O and threatens nobody. (s2) or the
   fallback covers every uncovered q-first run at n ≤ 4: 4,104 + 264 runs at n = 4, 0 left. On the n = 5 sample it
   covers 25,024 of 25,216, matching (b′) exactly. Open: a general proof of "(s2) or fallback", the 192 n = 5 sample
