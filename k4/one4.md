@@ -1734,7 +1734,7 @@ Let P′ be the fall of k: r takes Y_k, Y_r is released, and k holds {g}. Then t
 2. **k's bundle.** J′ = (J ∖ {g}) ∪ {Y_r}. With Y_r placed in a slot, X_k = {g} ∪ (J ∖ {g}) = J. Check (OC₄) for
    every j ≠ k:
    - **q:** v_q(J ∖ {h}) ≤ v_q(R_q ∩ J) ≤ v_q(a_q) by (F-a), and q's base is {a_q}.
-   - **r:** its base is now {Y_k}. r is 3-good, since r ∈ T and q ∈ F. r ranks Y_k above Y_r. Every good of R_r
+   - **r:** its base is now {Y_k}. r is 3-good: r ≠ q, because r needs Y_k while q holds its top and needs nothing. r ranks Y_k above Y_r. Every good of R_r
      ranked above Y_r is needed by r, so it is not junk ((V1) in P). Hence R_r ∩ J contains at most r's third good,
      ranked below Y_r. One good, worth less than Y_k, is no threat.
    - **Other agents that are not upgraded:** their bases are unchanged, and (F-b) applies.
