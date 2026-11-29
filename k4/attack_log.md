@@ -1480,3 +1480,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   (R) failed (their P-steps must come first), with 0 proof-step failures. n = 4 now: written moves 93.3%, with B₄ʷ
   steps 95.9%, key-only 1,214 runs. The 160 G2 runs where (R\*) fails have one shape, Ψ's fall plus an Ω-type rise
   d → z (`k4/one4.md` §7). That combined move is the next lemma.
+- 01:38 UTC: Lemma Ψ⁰ (written, not yet refereed; ledger K4.ONE4.PSI0, `k4/one4.md` §8) is the falling chain with no
+  upgrade. If a_x is needed only by the chain and each chain agent's new good beats a_x, x keeps its slot and y_k gains
+  one. It covers 400 more n = 4 runs (all 172 G2 runs where Ψᴿ's count failed), with 0 proof-step failures. n = 4 now:
+  written moves 94.6%, with B₄ʷ steps 96.8%, key-only 954 runs. Ω with (R\*) in place of (H4)/(H5′) covers none of the
+  runs left: (H1)–(H2c) already fail there, so it gets no ledger row.

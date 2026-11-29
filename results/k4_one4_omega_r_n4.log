@@ -1,0 +1,14 @@
+$ python3 k4/one4_omega_r.py results/k4_certs_4_n4_1.json.gz
+  runs left after the written moves of k4/one4.md §2-§4 and Lemma Psi-R (§7): 1616
+  (class, Lemma Omega-R verdict, first-insertion outcome of k4/one4_firstins.py): count
+    ('G2', 'hypotheses fail', 'B4w') 6
+    ('G2', 'hypotheses fail', 'key drops') 154
+    ('q frozen, (i)/(ii) of B4w fail', 'hypotheses fail', 'key drops') 486
+    ('q frozen, no chain to r', 'hypotheses fail', 'B4w') 656
+    ('q frozen, no chain to r', 'hypotheses fail', 'key drops') 314
+  total by verdict: {'hypotheses fail': 1616}
+  proof-step failures: 0
+
+real	0m8.306s
+user	0m27.569s
+sys	0m2.418s

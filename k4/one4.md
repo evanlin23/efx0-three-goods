@@ -432,14 +432,83 @@ Then an agent z that lost a_q or g₀ gets its P-step before d, takes Y_d, which
 Y_q). So Ψ's fall chain is combined with an Ω-type rise along the need chain d → z. Under the first-insertion change
 ω drops by 2 or 3 in every one of the 160 runs. A lemma for this combined move is not yet written.
 
+## 8. Lemma Ψ⁰: the falling chain with no upgrade, and Ωᴿ (2026-11-29; written proof, not yet refereed)
+
+In all 172 G2 runs where Ψᴿ's realization holds but none of its counts does, x = q, the fall chain has two agents, and
+y₁ has no envy-free pair with a junk good, so (Ψ3) fails. Yet under Ψ's own picks ω drops by 2, with no upgrade of the
+chain. The reason: y₀'s "fall" goes to a good it ranks above a_x (in the smallest case, its top), so y₀ does not need
+a_x afterwards, and x keeps its slot.
+
+Smallest case: n = 4, m = 7, sets [[0,1,3,4],[2,3,6],[2,5,6],[4,5,6]], vals [[2,3,4,8],[2,3,4],[3,4,2],[2,4,3]], one
+block, order (1, 2, 3, 0).
+- Picks (q = 0): 1 → 6, 2 → 5, 3 → 4, q → 3. Junk {0, 1, 2}; agents 1, 2 and 3 are frozen; ω = 2.
+- With x = q, the fall chain is y₀ = 3 (to 5) and y₁ = 2 (to junk 2).
+- The run (q, 3, 2, 1) gives q → 4, 3 → 5, 2 → 2, 1 → 6. Then q, 1 and 2 are free, junk is {0, 1, 3}, and ω = 0.
+
+**Lemma Ψ⁰.** Let P, x and the fall chain y₀, …, y_k (ending at g_k) be as in Lemma Ψ. Assume (Ψ1), (Ψ2), the
+realization (R\*) of §7 and
+- **(Ψ0)** in P, no agent other than x and the y_i needs a_x, and no y_i ranks a_x above g_i.
+
+Then the run ρ′ of §7, followed by ρ's upgrades and envy-free upgrades, reaches P′ with ω(P′) ≤ ω(P) − 1. y_k is not
+upgraded.
+
+*Proof.* By §7, ρ′ gives x → a_x, y_i → g_i, and every other agent keeps its pick. Replay ρ's upgrades. They stay
+valid, as in Lemma Ψ: NA only shrinks, and g_k ∈ J(P) is not an upgrade good. Call the result P″.
+- *Junk:* J(P″) = (J(P) ∪ {Y_x}) ∖ {g_k}. If g_k = Y_x this is J(P); otherwise g_k ∈ J(P) and Y_x ∉ J(P). Either way
+  |J(P″)| = |J(P)|.
+- *NA only shrinks:* x needs nothing. y_i needs only goods it ranks above g_i, which lie in {Y_{y₀}, …, Y_{y_i}}, the
+  picks of agents frozen in P (Ψ2). Everyone else keeps its pick and its needs.
+- *y_k* was frozen in P (Ψ2) and now holds g_k, which nobody needs:
+  - if g_k is junk in P, off-chain agents do not need it by (I2); if g_k = Y_x, they do not by (Ψ1);
+  - the chain agents need only chain picks;
+  - x holds its top.
+
+  So y_k gains one slot.
+- *x* had one slot in P (Ψ1). In P″ it holds a_x, which nobody needs by (Ψ0): off-chain agents keep their needs, the
+  y_i do not rank a_x above g_i, and upgraded agents need nothing. So x keeps its slot.
+- *Everyone else* keeps its base. NA(P″) ⊆ NA(P), so no other agent loses a slot.
+
+So S(P″) ≥ S(P) + 1 and ω(P″) ≤ ω(P) − 1. Further envy-free upgrades never raise ω. ∎
+
+Ψ⁰ is the slot-for-slot form of variant Ψ_q, which loses x's slot and gains y_k's. (Ψ0) is what keeps x's slot, and it
+holds with x = q whenever a_q is needed only by the fall chain and each chain agent's new good beats a_q.
+
+**Checked** (`k4/one4_psi_r.py`, which now tries Ψ⁰ after Ψ, Ψ⁺⁺ and Ψ⁺ and before Ψ_q; logs
+`results/k4_one4_psi_r_n3.log`, `results/k4_one4_psi_r_n4.log`). There were 0 proof-step failures. At n = 4, Ψ⁰ applies
+to 400 runs:
+- G2: 172, all of them with only "key drops" in §6;
+- q frozen, no chain to r: 228, of which 140 had a B₄ʷ step and 88 only "key drops".
+
+At n = 3 it applies to none of the 12 runs left.
+
+**Lemma Ωᴿ adds nothing here** (`k4/one4_omega_r.py`, `results/k4_one4_omega_r_n4.log`). This is Lemma Ω and its
+variants Ω_q and Ω⁺, with (H4) and (H5′) replaced by (R) or (R\*). It is valid by §7's picks argument, since Ω's count
+uses only (H1), (H2), (H2c), and (H3) or (C). But on the 1,616 n = 4 runs left after Ψ⁰ it applies to none:
+- G2: no need chain from the leader ends at a_q (160 runs), or (H2c) fails (the rest);
+- q frozen: x holds its top or has no pick, some agent ranks Y_x above its pick, or (H1) fails.
+
+So realization was never what blocked Ω on these runs, and no ledger row is added for Ωᴿ.
+
+**Recount at n = 4** (29,901 uncovered runs):
+- (a) written moves: 27,885 + 400 = **28,285 (94.6%)**;
+- (b) a B₄ʷ first-insertion step and no written move: 802 − 140 = 662;
+- (c) only Lemma X's step verified: 1,214 − 260 = **954 (3.2%)**. That is G2 154 (the rising-agent shape of §7), q frozen
+  with (i)/(ii) failing 486, and q frozen with no chain 314.
+
+(a) and (b) together reach 28,947 (96.8%).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
 q-frozen runs; Ψ⁺⁺ (§2) and Ψᴿ (§7) for the n = 4 runs with only a key step.
 
-1. **The 1,214 key-only n = 4 runs** (§7 recount): G2 326, q frozen with (i)/(ii) failing 486, q frozen with no chain 402.
-   - (R\*) (§7) took 184 of the 338 where only (R) failed. The other 154 (and 6 B₄ʷ runs) are the G2 "rising
-     agent" shape at the end of §7. Next: a lemma for Ψ's fall combined with that rise.
+1. **The 954 key-only n = 4 runs** (§8 recount): G2 154, q frozen with (i)/(ii) failing 486, q frozen with no chain 314.
+   - (R\*) (§7) took 184 of the 338 where only (R) failed, and Ψ⁰ (§8) took all 172 G2 runs where only the count
+     failed. The G2 runs left (154, plus 6 with a B₄ʷ step) are the "rising agent" shape at the end of §7. Next: a lemma
+     for Ψ's fall combined with that rise.
+   - The 800 key-only q-frozen runs: over every x, Ψ fails at (Ψ1) (some agent ranks Y_x above its pick) or at (Ψ2)
+     (the chain leaves the block, or a chain agent is free). Only 10 of the q-frozen runs left, B₄ʷ ones included, get
+     as far as the count.
    - The rest need a move of another kind. Most are q frozen with q leading its block, where the move is the re-rooting
      of §5.
 2. **Derive (R)** for Ψᵘ and Ψᴿ from conditions on P, as Lemmas Ω and Ψ derive theirs from (H4) and (H5′).

@@ -6,17 +6,19 @@ $ python3 k4/one4_psi_r.py results/k4_certs_4_n4_1.json.gz
     ('G2', 'R* fails', 'key drops') 154
     ('G2', 'holds [Psi+, R]', 'B4w') 79
     ('G2', 'holds [Psi+, R]', 'key drops') 347
-    ('G2', 'hypotheses fail', 'key drops') 172
+    ('G2', 'holds [Psi0, R]', 'key drops') 172
     ('q frozen, (i)/(ii) of B4w fail', 'holds [Psi+, R]', 'key drops') 88
     ('q frozen, (i)/(ii) of B4w fail', 'hypotheses fail', 'key drops') 486
     ('q frozen, no chain to r', 'holds [Psi, R*]', 'key drops') 184
     ('q frozen, no chain to r', 'holds [Psi, R]', 'key drops') 28
+    ('q frozen, no chain to r', 'holds [Psi0, R]', 'B4w') 140
+    ('q frozen, no chain to r', 'holds [Psi0, R]', 'key drops') 88
     ('q frozen, no chain to r', 'holds [Psi_q, R]', 'key drops') 44
-    ('q frozen, no chain to r', 'hypotheses fail', 'B4w') 796
-    ('q frozen, no chain to r', 'hypotheses fail', 'key drops') 402
-  total by verdict: {'hypotheses fail': 1856, 'holds [Psi+, R]': 514, 'R* fails': 160, 'holds [Psi, R]': 188, 'holds [Psi_q, R]': 44, 'holds [Psi, R*]': 184}
+    ('q frozen, no chain to r', 'hypotheses fail', 'B4w') 656
+    ('q frozen, no chain to r', 'hypotheses fail', 'key drops') 314
+  total by verdict: {'hypotheses fail': 1456, 'holds [Psi+, R]': 514, 'R* fails': 160, 'holds [Psi0, R]': 400, 'holds [Psi, R]': 188, 'holds [Psi_q, R]': 44, 'holds [Psi, R*]': 184}
   proof-step failures: 0
 
-real	0m8.122s
-user	0m27.390s
-sys	0m2.316s
+real	0m8.613s
+user	0m28.190s
+sys	0m2.522s

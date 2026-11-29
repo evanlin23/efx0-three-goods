@@ -5,6 +5,6 @@ $ python3 k4/one4_psi_r.py results/k4_certs_3.json.gz
   total by verdict: {'hypotheses fail': 12}
   proof-step failures: 0
 
-real	0m1.028s
-user	0m2.877s
-sys	0m0.156s
+real	0m0.977s
+user	0m2.796s
+sys	0m0.208s
