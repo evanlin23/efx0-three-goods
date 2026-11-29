@@ -1504,3 +1504,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   agent that gains a slot is q itself, ω does not rise and q unfreezes, so the key drops. 0 proof-step failures. Every
   uncovered n = 3 run (2,134) now has a written move; the 12 q-flat runs are instances of Ψᶠ_q. Coverage is 99.9% at
   n = 4 (28 runs left) and 97.2% at n = 5 (20,429 left).
+- 06:48 UTC: first exhaustiveness step: the entry lemma (written, not yet refereed; ledger K4.ONE4.ENTRY, `k4/one4.md`
+  §14). With one 4-good agent, an uncovered run has a frozen agent, since otherwise Theorem A₄ or A₄ᵀ applies. Every
+  need chain then ends at a terminal t that needs a good. t has no pick (Δ's setting), or holds a good below its top
+  that only upgraded agents want (Ψ's or Ψᵘ's setting). 0 violations on every uncovered run at n = 3, 4, 5. Next:
+  classify how the fall chain from t fails.
