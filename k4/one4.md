@@ -2022,6 +2022,61 @@ slot.
      - showing that when (s2) fails, a single leader's pair lies inside every valid O (true on all data).
 2. **No O ⊆ Q is worth more than a_q:** Lemma F. **Open:** deriving (F-b), (F-c) and (F-d).
 
+## 32. Lemma T: owner t₀ when r's own pair is q's junk (2026-11-30; written proof, not yet refereed)
+
+The open case of §30–§31 has 444 runs at n = 5. They all have β = 0, Q = R_q ∩ J = {b_r, c_r} for r itself (a 3-good r
+holding its top a_r), Y_r ∈ R_q and ω = 2. Rotating q then works only through the fallback, which needs one extra
+freed agent; why that agent exists is open. In all 444 runs there is a simpler repair: **make t₀ the owner instead of
+r**. Then r is an ordinary free terminal, and its own slot takes a good of its pair, which protects r and q at once.
+
+**Lemma T.** Let P be a q-first state with ω ≥ 1 in which q holds a_q. Use r, W_r, T₀ and β as in §29. Suppose:
+- **(T-a)** r is 3-good, holds its top a_r, and b_r, c_r ∈ J;
+- **(T-b)** T₀ = {t₀} with B_{t₀} ∩ R_q = ∅, and some g ∈ {b_r, c_r} has v_q((R_q ∩ J) ∖ {g}) ≤ v_q(a_q);
+- **(T-c)** every agent x ∉ U, x ≠ t₀, threatened by W_{t₀} := J ∪ B_{t₀} with its base, is q, r, or in E_r;
+- **(T-d)** β = 0.
+
+Then demˢ(t₀) ≤ S − cap(t₀), so owner t₀ is valid by Theorem A₄ˢ(t₀).
+
+*Proof.* Take the assignment of Lemma D for owner r, with two changes:
+- q gets no kept-out set of its own;
+- g goes into r's own slot. r holds a pick, so cap(r) = 1, and that slot is unused, since r was Lemma D's owner.
+
+Lemma D gave t₀'s slot only to q: the slots τ(x) lie in blocks other than block 0, and t′ lies in B\*, which is not
+block 0 when β is defined through k\* ≠ q. So none of the slots used is t₀'s, and they are distinct:
+|F′| + |D| ≤ S − cap(t₀).
+
+Admissibility against W_{t₀}. By (T-c), only the following agents need checking:
+- **x ∈ E_r ∖ {q} (Lemma E: a 3-good leader holding a_x).** R_x ∩ W_{t₀} ⊆ {b_x, c_x}, and D removes one of them. So
+  at most one good remains, worth less than a_x. A free x in F′ protects itself with its own slot by Lemma 2₄, since
+  |B_{t₀} ∩ R_x| ≤ 1.
+- **q.** By (T-b), R_q ∩ (W_{t₀} ∖ D) ⊆ (R_q ∩ J) ∖ {g}, which is worth at most v_q(a_q).
+- **r.** a_r is its base, b_r and c_r are junk, and r is 3-good, so B_{t₀} ∩ R_r = ∅. Then R_r ∩ (W_{t₀} ∖ D) ⊆
+  {b_r, c_r} ∖ {g}: one good, worth less than a_r.
+
+Agents that are not exposed w.r.t. W_{t₀} are safe by monotonicity, and upgraded agents hold envy-free bases. ∎
+
+**Checked** (`k4/one4_owner_t0.py`; logs `results/k4_one4_owner_t0_n3.log`, `results/k4_one4_owner_t0_n4.log`,
+`results/k4_one4_owner_t0_n5.log`). The script evaluates (T-a) to (T-d) exactly on every uncovered q-first run.
+Wherever they hold, it confirms owner t₀ through A₄ˢ(t₀), whose completion is checked by raw_efx0.
+- The hypotheses hold in **all 444 runs of the open case**, and in 12,000 other runs at n = 5, 1,008 at n = 4 and 24
+  at n = 3.
+- There are 0 violations.
+- (T-c) is checked per run. In the 444 runs no agent is threatened through t₀'s pick unless it already is through r's.
+
+**The case split after §32, for an uncovered q-first run.**
+1. **Some O ⊆ Q is worth more than a_q.**
+   - **(s2) holds:** B₄ʷ-end (§20).
+   - **(s2) fails and |Q| = 3:** Corollary S⁺ (§31), if one leader's pair lies inside every valid O. Otherwise,
+     Corollary P.
+   - **(s2) fails, |Q| = 2, ω = 1:** Corollary P.
+   - **(s2) fails, |Q| = 2, ω ≥ 2:** Lemma T, with (T-c) checked per run (all 444 runs at n = 5).
+2. **No O ⊆ Q is worth more than a_q:** Lemma F.
+
+**Still open:**
+- (T-c), and showing that when (s2) fails and |Q| = 2, the pair inside Q is r's (true on all data);
+- the unique pair when |Q| = 3;
+- deriving the hypotheses of Lemma F.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -2046,6 +2101,8 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§32:** Lemma T (owner t₀ when r's own pair is q's junk) covers the 444 runs of the open case |Q| = 2 at ω ≥ 2;
+   left: (T-c) and the pair being r's, the unique pair at |Q| = 3, and Lemma F's hypotheses.
    **§31:** Theorem S⁺ (one good protects q and any exposed leader; no condition on the rest, T₀ supplies the slot)
    and Corollary S⁺, which derives all of class F2 from the structure. Open: |Q| = 2 at ω ≥ 2, the unique pair, and
    Lemma F's hypotheses.

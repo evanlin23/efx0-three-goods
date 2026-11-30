@@ -1604,3 +1604,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   other exposed agents, because Lemma D's count leaves block 0's terminal free. All of class F2 follows from the
   structure: three junk goods of q, and one leader's pair inside every valid O. 0 violations at n ≤ 5. Open: |Q| = 2
   at ω ≥ 2 (444 runs), the unique pair, and Lemma F's hypotheses.
+- TIME UTC: Lemma T (`k4/one4.md` §32; ledger K4.ONE4.LEMMAT, PROVED, written proof, not yet refereed). In the open
+  case of §30 (q's junk is exactly r's pair, ω ≥ 2; 444 n = 5 runs), owner t₀ works instead of r. r becomes a free
+  terminal, and its own slot holds one good of its pair, which protects r and q at once. The hypotheses hold in all
+  444 runs, and owner t₀ is certified there and in 13,032 other runs (0 violations). Referee and n = 6 helpers still
+  running.
