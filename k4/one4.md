@@ -2310,6 +2310,63 @@ certified by A₄ˢ(r) in every one, with 0 violations.
 - #T₀ = 2 with (s2) failing, which no data shows;
 - |Q| = 2 at ω = 1 with β = 1, Y_r ∈ R_q and #T₀ = 2, which no data shows.
 
+## 36. Lemma F′: the fall when q's junk alone does not beat a_q, with Lemma D's count (2026-11-30; written proof, not yet refereed)
+
+Lemma F (§27) needs two per-run hypotheses:
+- (F-b): no agent other than q, r and k is threatened by J;
+- (F-d): a slot remains after the fall.
+
+Running Lemma D's assignment on the fallen state removes both. Notation as in §29; O = R_k ∩ W_r.
+
+**Lemma F′.** Let P be a q-first state with ω ≥ 1, q holding a_q, and T₀ ≠ ∅. Suppose:
+- **(H-a)** v_q(R_q ∩ J) ≤ v_q(a_q);
+- **(H-b)** r holds a pick Y_r. Some frozen k ≠ q, whose pick r needs, has Y_r ∉ O. The fall P′ (r takes Y_k, Y_r is
+  released, k holds O) is valid, k is free in P′, and no agent other than r that is free in P is frozen in P′;
+- **(H-c)** every exposed 3-good agent x ≠ q, k has π_x ⊄ O, and every free exposed agent x ≠ k has at most one good
+  of R_x in O;
+- **(H-d)** if β = 1, some agent f ≠ k that is frozen in P is free in P′.
+
+Then k is a valid owner of P′, by Theorem A₄ˢ(k).
+
+*Proof.*
+1. **Range and admissibility of the owner.** B′_k ∪ J′ = W_r, since J′ = (J ∪ {Y_r}) ∖ O. As in Lemma F⁺ (§34), O is
+   one good, or O = {b_k, c_k} with Y_k = a_k and O envy-free, so A₄ˢ(k) applies.
+2. **Exposed agents.** Every agent other than k and r keeps its base, so it is exposed in P′ (w.r.t. W_r) exactly when
+   it is in E_r. r is 3-good, since it needs Y_k while q holds its top. Its goods in J rank below Y_r, so
+   R_r ∩ (W_r ∖ {Y_r}) holds at most one good, worth less than Y_k.
+3. **The kept-out set and the slots.** Let D = {Y_r} ∪ {h_x : x ∈ E_r ∖ {q, k} frozen}, with h_x ∈ π_x ∖ O, which
+   exists by (H-c). Let F″ be the free agents of E_r ∖ {k}. Assign distinct slots of agents other than k:
+   - Y_r goes to t₀ ∈ T₀ (block 0);
+   - h_x goes to τ(x) for x ∉ B\*, in x's block, which is neither block 0 nor B\*;
+   - for x = k\* outside the bad case, h_x goes to the end t′ ≠ r of a need chain from k\*;
+   - in the bad case, h_x goes to f from (H-d). f lies in B\*: its pick was needed in P, and only r's and k's needs
+     change, both in B\* by (B2). B\* is not block 0, since k\* ≠ q;
+   - each agent of F″ uses its own slot. These agents lie in blocks led by exposed agents, so not block 0, and not B\*
+     when k\* is frozen.
+
+   By (H-b), all these agents are still free in P′. So |F″| + |D| ≤ S′ − cap′(k).
+4. **Admissibility against W_r ∖ D.**
+   - **q:** R_q ∩ (W_r ∖ D) ⊆ R_q ∩ J, since Y_r ∈ D and O ⊆ J. It is worth at most a_q by (H-a).
+   - **Frozen x ∈ E_r:** R_x ∩ (W_r ∖ D) ⊆ {b_x, c_x} ∖ {h_x} (Lemma E(i)).
+   - **F″:** Lemma 2₄, using (H-c).
+   - **r:** by step 2.
+   - **Everyone else:** not exposed (monotonicity); upgraded agents are envy-free. ∎
+
+**Checked** (`k4/one4_fall_gen.py`; logs `results/k4_one4_fall_gen_n4.log`, `results/k4_one4_fall_gen_n5.log`,
+`results/k4_one4_fall_gen_n6.log`). The script evaluates (H-a) to (H-d) exactly. Wherever they hold, it confirms
+owner k with Theorem Φ's exact owner test (`k4/one4_fall.falls`, raw_efx0). 0 violations. On the uncovered q-first runs
+with (H-a), that is, with no valid O ⊆ J:
+
+| | n = 5 (928 runs) | n = 6 sample (91 runs) |
+|---|---|---|
+| Lemma F′ holds | 732: 576 of them otherwise only B₄ʷ-end through B_t, 156 also Lemma F | 76: 63 / 13 |
+| (H-b) fails, Lemma F holds | 52 | 1 |
+| (H-d) fails, B₄ʷ-end (b′) through B_t holds | 144 | 14 |
+
+(At n ≤ 4, no uncovered run has (H-a).) Every (H-a) run is covered by Lemma F′, Lemma F or B₄ʷ-end (b′). Lemma F′
+replaces the exposure and slot conditions of Lemma F by validity and slot preservation of the fall, and covers 79% of
+the branch at n = 5.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -2334,6 +2391,8 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§36:** Lemma F′ (the fall in the no-valid-O branch with Lemma D's count) drops Lemma F's exposure and slot
+   hypotheses and covers 79% of that branch at n = 5; with Lemma F and B₄ʷ-end through B_t it covers the rest.
    **§35:** Corollary S⁺⁺ closes the branch "(s2) fails with three junk goods" structurally (one, two or three pairs
    inside q's junk), and #T₀ ≥ 2 gives (s1′); the remaining per-run hypotheses are in the |Q| = 2, ω ≥ 2 branch, the
    (F-a) branch, and B₄ʷ-end through B_t.

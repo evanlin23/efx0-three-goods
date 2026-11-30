@@ -1628,3 +1628,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   inside q's junk (1, 2 or 3). Also, two spare terminals in q's block give (s1′) for every chain; all 224 such n = 6
   runs have (s2). 0 violations. Per-run hypotheses remain only in the |Q| = 2, ω ≥ 2 branch, the no-valid-O branch,
   and B₄ʷ-end through B_t.
+- TIME UTC: Lemma F′ (`k4/one4.md` §36; ledger K4.ONE4.FPRIME, PROVED, written proof, not yet refereed). In the branch
+  where q's junk alone does not beat a_q, Lemma D's assignment applied to the fallen state drops Lemma F's exposure
+  and slot hypotheses (Y_r goes to block 0's terminal, and a freed agent takes k*'s good in the bad case). It covers
+  732 of the 928 n = 5 runs of the branch (576 of them previously covered only by B₄ʷ-end through B_t) and 76 of the
+  91 n = 6 runs, with 0 violations.

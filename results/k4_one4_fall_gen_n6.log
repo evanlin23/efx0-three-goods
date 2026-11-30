@@ -1,0 +1,11 @@
+$ python3 k4/one4_fall_gen.py --n6
+  runs with (H-a) (no set of q's junk beats a_q), by (Lemma F′ verdict, Lemma F, B4w-end (b′)):
+    ('H-b fails', 'Lemma F', '-') 1
+    ('H-d fails', '-', 'B4w-end') 14
+    ('holds', '-', 'B4w-end') 63
+    ('holds', 'Lemma F', '-') 13
+  violations (hypotheses hold, owner k not valid): 0
+
+real	0m6.681s
+user	0m6.315s
+sys	0m0.096s
