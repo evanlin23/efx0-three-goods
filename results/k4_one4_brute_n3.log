@@ -1,0 +1,10 @@
+$ python3 k4/one4_brute.py results/k4_certs_3.json.gz
+B4w-end 212
+brute class q frozen, no chain to r 212
+brute 212
+lazy 120
+runs covered by none of B4w-end, Corollary S, Lemma F: 0
+
+real	0m0.976s
+user	0m1.622s
+sys	0m0.087s

@@ -1286,8 +1286,11 @@ Then hypothesis (b) of Theorem B₄ʷ-end holds, so q is a valid owner of P′.
    So |H′| ≤ S′, and every x ∈ E′ has a good of L′_x in H′. Then x sees at most one good of R_x in W_t ∖ H′, worth
    less than a_x, so it is not threatened. ∎
 
-**(s1′) and (s3) always hold** (when q is first, frozen and exposed, with no need chain to r). So only (s2) is a real
-hypothesis.
+**(s1′) holds for a suitable chain, and (s3) always holds** (when q is first, frozen and exposed, with no need chain
+to r). So only (s2) is a real hypothesis. *Precision (referee, 2026-11-30, `k4/one4_referee.md` §4):* (s1′) holds
+for **some** need chain from q to the terminal t, namely the one constructed below, not for every chain. (s2) does
+not depend on the chain, so the Corollary rotates q along that chain. If t has no pick (B_t = ∅), there is no Y_t,
+and H′ consists of the goods h_x alone, with the same count.
 
 *(s3).* A (β) leader x whose need chains all end at r lies in r's block (B2). If r is in class (β), r also leads its
 block, by step 3. Two leaders of one block coincide, so x = r, which is excluded.
@@ -1305,8 +1308,8 @@ chain's last agent is one). Suppose some u ≠ t also needs Y_w. Then u is in bl
 So Y_w is needed by t alone, and the chain q → … → w → t satisfies (s1′). ∎
 
 **Corollary.** In a q-first run where q is frozen and exposed with no need chain to r, suppose some O ⊆ R_q ∩ J with
-v_q(O) > a_q satisfies (s2) for some need chain from q to a terminal t. Then rotating q to t and making q the owner
-gives an EFX₀ allocation.
+v_q(O) > a_q satisfies (s2) for some need chain from q to a terminal t. Then rotating q to t, along a chain to t that
+satisfies (s1′) (one exists, by the proof above), and making q the owner gives an EFX₀ allocation.
 
 **Checked** (`k4/one4_b4w_end_s123.py`, with the corrected threat test of §19; logs `results/k4_one4_b4w_end_s123_n3.log`,
 `results/k4_one4_b4w_end_s123_n4.log`, `results/k4_one4_b4w_end_s123_n5_sample300.log`).
@@ -1509,13 +1512,11 @@ no base of two goods. Then:
 2. B′_k ∪ J′ = W_r. So owner k's bundle in P′ and owner r's bundle in P range over the same set W_r. Owner r must
    keep B_r ∋ Y_r and may put any part of J into slots. Owner k must keep g and **may put Y_r into a slot**.
 3. S′ − cap′(k) = S − cap(r) + |F_r| − ε, where:
-   - F_r is the set of agents i ≠ k whose pick r ranks strictly between Y_k and Y_r, that no other agent needs in P,
-     and that k does not need in P′ (they become free);
+   - F_r is the set of agents i ≠ k whose pick r ranks strictly between Y_k and Y_r (strictly below Y_k, if r has no
+     pick), that no other agent needs in P, and that k does not need in P′ (they become free);
    - ε = 1 if v_k(h) > v_k(g) and h is the pick of an agent free in P (it becomes frozen), and ε = 0 otherwise.
-4. Compared with owner r in P:
-   - r is less exposed in P′ (its pick moves up);
-   - k was not exposed in P, because it values only g in W_r;
-   - every other agent keeps its base.
+4. Every agent other than k and r keeps its base, r's new pick ranks above its old one, and k values exactly one
+   good of W_r. (So, against the same set W_r, r is threatened by no more bundles than before, and k by none in P.)
 
 *Proof.*
 1. **k ranks Y_k above g.** If g ∈ J, otherwise k would need a junk good, against (V1). If g = Y_r, otherwise k would
@@ -1658,11 +1659,16 @@ following lemma gives the shared good.
 **Lemma S.** Let P be a state (a run of Phase 1 and envy-free upgrades), r the last agent of Phase 1 that is not
 upgraded, and W = J ∪ B_r. Suppose:
 - q holds its top a_q, and B_r ∩ R_q = ∅;
-- x is a 3-good agent holding its top a_x, with b_x, c_x ∈ J;
+- x ≠ r is a 3-good agent holding its top a_x, with b_x, c_x ∈ J;
 - some g ∈ {b_x, c_x} lies in every O ⊆ R_q ∩ J with v_q(O) > v_q(a_q). Equivalently,
   v_q((R_q ∩ J) ∖ {g}) ≤ v_q(a_q).
 
 Then neither q nor x is threatened by W ∖ {g} with its base.
+
+*Correction (referee, 2026-11-30, `k4/one4_referee.md` §2).* The first version omitted x ≠ r. It is needed: for x = r,
+a_r = B_r lies in W, and the proof's "a_x ∉ W" fails. The referee's instance is
+sets [[0,1,2,3],[0,4,5],[5,1,2]], vals [[10,6,5,3],[4,3,2],[4,3,2]], order (0,1,2), with g = 1. Corollary S is not
+affected: its x is exposed, and E_r excludes r.
 
 *Proof.*
 - **q.** Since B_r ∩ R_q = ∅, R_q ∩ (W ∖ {g}) = (R_q ∩ J) ∖ {g}. That set does not contain g, so it is worth at most
@@ -1850,6 +1856,10 @@ notation:
 
 **Lemma D.** demˢ(r) − (S − cap(r)) ≤ max(0, ρ(q) − |T₀|) + β.
 
+*Sharpened form (referee, 2026-11-30, `k4/one4_referee.md` §3).* The same assignment gives one slot per unit of A₄⁺(r)'s
+demand Σ dem(x). In the bad case, k\*'s good may take a slot of T₀ that q does not use. So
+**demˢ(r) − (S − cap(r)) ≤ dem⁺(r) − (S − cap(r)) ≤ max(0, ρ(q) + β − |T₀|)**, where dem⁺ is A₄⁺(r)'s demand.
+
 *Proof.* By Lemma E (`k4/c4.md` §2), every exposed agent other than q is 3-good. It holds its top a_x, has
 L_x = {b_x, c_x}, and leads its block, so blocks contain at most one such agent each, and none lies in block 0 (led by
 q). Let π_x = {b_x, c_x} ∩ J. It is nonempty, since at most one of b_x, c_x is Y_r. Assign distinct slots of agents
@@ -1926,9 +1936,13 @@ two-junk fallback (§21).
 *Proof.* The proof of (s1′) (§20) gives a need chain q → … → w → t₀ with Y_w needed in P by t₀ alone. Needs only
 shrink, so t₀ ∈ T′. Lemma P gives ω′ ≤ 0, and §21 applies. ∎
 
-**When block 0 has one terminal.** In a q-first run with q frozen and no need chain to r, q's chains end at
-terminals of block 0 other than r (A4), so |T₀| ≥ 1. If β = 0 and ρ(q) ≤ |T₀|, Lemma D makes owner r valid. So in an
-uncovered run with β = 0 and ρ(q) ≤ 2, **|T₀| = 1**. This explains the data of §29.
+**When block 0 has one terminal** (corrected 2026-11-30 after the referee, `k4/one4_referee.md` §3). In a q-first run
+with q frozen and no need chain to r, q's chains end at terminals of block 0 other than r (A4), so |T₀| ≥ 1.
+- An uncovered run is one where A₄⁺(r) fails, so dem⁺(r) > S − cap(r). By the sharpened Lemma D, ρ(q) + β > |T₀|.
+- With β = 0 and ρ(q) ≤ 2, this gives **|T₀| = 1**. (The first version cited the demˢ form, which is not what defines
+  "uncovered".)
+- With β = 1, it gives only |T₀| ≤ ρ(q). **The case β = 1, ρ(q) = 2, |T₀| = 2 is not excluded, and it occurs at n = 6**
+  (§33). There Corollary P's proof, which needs |T₀| = 1 for its chain, does not apply as written.
 
 **Checked** (`k4/one4_lemma_p.py`; logs `results/k4_one4_lemma_p_n3.log`, `results/k4_one4_lemma_p_n4.log`,
 `results/k4_one4_lemma_p_n5.log`). The script takes every chain whose end stays a terminal and every two-good
@@ -1997,11 +2011,20 @@ is valid.
 *Proof.* Check the hypotheses of Theorem S⁺:
 - **(i):** |Q| = 3 gives R_q = {a_q} ∪ Q. Y_r is neither q's pick nor junk, so B_r ∩ R_q = ∅.
 - **(ii):** q's need chains end at terminals of block 0 other than r (A4), so T₀ ≠ ∅.
-- **(iii) with g = b_x:** Q ∖ {b_x} does not contain {b_x, c_x}, so it is worth at most a_q. x ∈ E_r, because
-  W ⊇ Q contains b_x, c_x and a third good, and x is balanced (b_x + c_x > a_x). ∎
+- **(iii) with g = b_x, if x ≠ r:** Q ∖ {b_x} does not contain {b_x, c_x}, so it is worth at most a_q. x ∈ E_r,
+  because W ⊇ Q contains b_x, c_x and a third good, and x is balanced (b_x + c_x > a_x).
+- **Case x = r** (added 2026-11-30; the referee found that the first version's step "x ∈ E_r" fails here, since E_r
+  excludes r: `k4/one4_referee.md` §1). Apply Lemma D directly.
+  - r holds its top a_r with b_r, c_r ∈ J. So at r's turn all of R_r was available, r was processed by an insertion
+    step (I3), and r leads B\*. Thus k\* = r ∈ T, and β = 0.
+  - With g = b_r, q is not threatened by W ∖ {g}, as in (i) and (iii). So ρ(q) ≤ 1 ≤ |T₀|.
+  - Lemma D gives demˢ(r) ≤ S − cap(r).
 
-Theorem S⁺ contains Corollary S: there E_r = {q, x}, and S − cap(r) ≥ 1 is no longer needed, since T₀ ≠ ∅ supplies the
-slot.
+  Referee's instance: sets [[0,1,2,3],[0,4,5],[5,1,2]], vals [[10,6,5,3],[4,3,2],[4,3,2]], order (0,1,2). Here
+  E_r = {q}, and owner r is valid with ({0}, {1,4}, {2,3,5}). ∎
+
+Corollary S is the special case of Theorem S⁺ in which E_r = {q, x}. There S − cap(r) ≥ 1 is not needed, since
+T₀ ≠ ∅ supplies the slot.
 
 **Checked** (`k4/one4_shared_plus.py`; logs `results/k4_one4_shared_plus_n3.log`, `results/k4_one4_shared_plus_n4.log`,
 `results/k4_one4_shared_plus_n5.log`). On every uncovered q-first run at n ≤ 5:
@@ -2077,6 +2100,80 @@ Wherever they hold, it confirms owner t₀ through A₄ˢ(t₀), whose completio
 - the unique pair when |Q| = 3;
 - deriving the hypotheses of Lemma F.
 
+## 33. Referee report, corrected counts, and an n = 6 sample (2026-11-30)
+
+**Referee** (`k4/one4_referee.md`, an independent pass over §17–§31).
+
+| verdict | items | status |
+|---|---|---|
+| error in the statement | §26 Lemma S (x ≠ r was missing) | corrected in §26 |
+| error in the proof (statement true) | §31 Corollary S⁺ (the step "x ∈ E_r" fails for x = r) | repaired in §31 through Lemma D |
+| gap | §30 "\|T₀\| = 1" (the demand cited was the wrong one; β = 1 not covered) | corrected in §30; the case β = 1, ρ(q) = 2, \|T₀\| = 2 is open |
+| gap, precision | §20 (s1′) holds for a suitable chain, not every chain; B_t = ∅ | corrected in §20 |
+| gap, minor | §24 F_r when r has no pick; item 4 of the accounting lemma | corrected in §24 |
+| correct | §17, §19 (B₄ʷ-end), §21, §24 Theorem Φ, §27 Lemma F, §28 A₄ˢ(o), §29 Lemma D (now sharpened), §30 Lemma P and Corollary P, §31 Theorem S⁺ | — |
+
+The referee also re-implemented the definitions independently and tested every lemma on 630,419 random q-first states
+(n = 3–6, random sets and values, not cores). The only failures were the x = r cases above.
+
+**What the counts count** (referee's checker audit, `k4/one4_referee.md` §A). `k4/c4check.c` enumerates profiles
+lazily, and a KCASE line is **one representative profile** of a leaf of its type-set split. The downstream scripts
+compare values that c4check did not compare, so their verdicts are established for the representative only. So every
+count of "uncovered q-first runs" in §17–§32, and every profile count in §22–§24, counts representatives.
+
+`k4/one4_brute.py` (written by the referee) reruns the pipeline with `-b`, which makes every profile its own leaf. It
+evaluates B₄ʷ-end (b′), and where that fails Corollary S, Lemma F and the fall, on **every (profile, q-first run)
+pair** (logs `results/k4_one4_brute_n3.log`, `results/k4_one4_brute_n4.log`, and for n = 5 the referee's run
+`results/k4_one4_brute_n5_referee.log`; a second run is in `results/k4_one4_brute_n5.log` once it completes):
+
+| n | representatives | (profile, run) pairs | B₄ʷ-end (b′) | else Corollary S | else Lemma F | none of the three |
+|---|---|---|---|---|---|---|
+| 3 | 120 | 212 | 212 | 0 | 0 | 0 |
+| 4 | 4,368 | 8,136 | 8,136 | 0 | 0 | 0 |
+| 5 | 116,526 | 248,476 | 246,268 | 1,792 | 416 | **0** |
+
+So the conclusions of §19–§27 hold on every pair at n ≤ 5, with different counts. For example, the per-profile counts
+of §22 at n = 3, 4 are 212 and 6,840 profiles (c4check's weighted count), not 120 and 3,660.
+
+Smaller checker notes from the audit:
+- `k4/one4_lemma_p.py` sets q's needs to ∅ even when v_q(O) ≤ a_q. Its pair counts therefore include sets O that are not
+  instances of Lemma P. The instances are among them, so "0 violations" still covers the lemma.
+- `k4/one4_shared_plus.py` does not exclude x = r, which agrees with the corrected Corollary S⁺.
+- `k4/one4_other_rot.py` and `k4/one4_rot_owner.py` label as "r" the last needy terminal. On the 104 profiles of §24 it
+  coincides with `k4/c4.md`'s r (checked by the referee, and in §25).
+
+**n = 6 sample** (`k4/one4_n6_sample.py`; log `results/k4_one4_n6_sample.log`; inputs
+`results/k4_one4_n6_sample_inputs.json.gz`). The sample takes all 26,866 certified n = 6 cores with one 4-good agent
+(`results/k4_certs_6_n4_1.json.gz`) and 2,500 random profiles of each: 67,165,000 profiles, seed 20261130. Each profile
+is its own leaf, so there is no representative issue.
+- 9,397 profiles, in 3,579 cores, have an uncovered q-first run. There are 11,134 distinct runs, all in class
+  G1F_nochain. ω reaches 3 (779 runs) and 4 (38 runs).
+- **B₄ʷ-end (b′) or a fall with owner k covers all 11,134 runs** (116 need the fall). There are 0 raw_efx0 failures.
+- **Lemma D:** the bound holds in all runs, ρ(q) ≤ 2 in all, and the deficit is at most 2.
+- **New: |T₀| = 2 in 224 runs**, all with β = 1 and ρ(q) = 2. This is the case §30 cannot exclude.
+- **The case split of §30–§32** (B₄ʷ-end with (s2), Corollary P, Corollary S⁺, Lemma F, the fallback) leaves 86 runs:
+  - 77 of them are covered by B₄ʷ-end (b′) with an O that uses B_t, like the 720 such runs at n = 5;
+  - **9 runs are covered by none of them, and only by the fall.** They come from 9 profiles in 5 cores. All have (s2)
+    failing, β = 1, |Q| = 2, Y_r ∈ R_q and ω = 2. The smallest:
+    `n=6 m=10 sets=[[0,3,8],[1,4,9],[2,5,9],[3,6,7,8],[4,6,7],[5,8,9]] vals=[[3,4,2],[2,4,3],[2,4,3],[8,4,5,6],[4,3,2],[3,2,4]]
+    order=3 0 4 1 2 5 picks=0,9,5,3,4,8 blocks=0,1,1,0,1,1 J=c6 w=2`.
+    Here the fall of k = 1 to r with owner k works, and every branch of the case split fails (checked by hand with the
+    repository's functions).
+- **One pair:** in all 593 runs where (s2) fails and a valid O exists, exactly one exposed leader's pair lies in Q. In
+  4 of them β = 0 and that leader is not r, which is new.
+- **Caveats:** the sample covers about 0.1% of each core's profiles. Only cores with m ≥ 9 had uncovered runs. Classes
+  rarer than about 1 in 10⁴ runs may be missed.
+
+**Consequences.**
+- The target statement **C₄¹-Q∀** (§25: B₄ʷ-end or a fall covers every uncovered q-first run) holds on every pair at
+  n ≤ 5, and on all 11,134 sampled runs at n = 6.
+- The **finer case split** of §30–§32, in which every branch has a structural theorem, is **incomplete at n = 6**:
+  - 9 runs need the fall (Theorem Φ with its count checked per run);
+  - the case |T₀| = 2, β = 1, ρ(q) = 2 needs its own argument.
+
+So the next proof step is a structural theorem for the fall in the class β = 1, |Q| = 2, Y_r ∈ R_q, (s2) failing, and
+an argument for |T₀| = 2.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -2101,6 +2198,10 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§33:** referee report (two errors, both repaired: Lemma S needs x ≠ r, Corollary S⁺ needed the x = r case; the
+   |T₀| = 1 claim holds only for β = 0) and corrected counts (every count was of c4check leaf representatives; with -b
+   every (profile, run) pair at n ≤ 5 is covered). n = 6 sample: C₄¹-Q∀ holds on all 11,134 sampled runs, but the case
+   split has a 9-run hole (only the fall covers it) and the case |T₀| = 2.
    **§32:** Lemma T (owner t₀ when r's own pair is q's junk) covers the 444 runs of the open case |Q| = 2 at ω ≥ 2;
    left: (T-c) and the pair being r's, the unique pair at |Q| = 3, and Lemma F's hypotheses.
    **§31:** Theorem S⁺ (one good protects q and any exposed leader; no condition on the rest, T₀ supplies the slot)

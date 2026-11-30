@@ -40,7 +40,11 @@ one4_a4s.analyse (raw_efx0 of each owner A₄ˢ certifies), one4_fall_f1.lemma_f
 one4_shared.lemma_s (raw_efx0), one4_lemma_p.check (ω' <= ω - 1, fallback at ω = 1), one4_shared_plus.job's checks
 (S⁺ hypotheses => A₄ˢ(r) certifies; the F2 derivation), plus c4check's own -X violation counters.
     python3 k4/one4_n6_sample.py [--profiles=P] [--cores=N] [--jobs=J] [--validate-every=V] [--log=PATH] [--inputs=PATH]
-    python3 k4/one4_n6_sample.py --full=CERTS.json.gz [--jobs=J]     (every KCASE line of one4_qfirst.runs, exhaustive)"""
+    python3 k4/one4_n6_sample.py --full=CERTS.json.gz [--jobs=J]     (every KCASE line of one4_qfirst.runs, exhaustive)
+    python3 k4/one4_n6_sample.py --reanalyse=INPUTS.json.gz [--jobs=J]   (the checks again on the saved KCASE lines, with
+                                                                  the breakdowns behind the flagged classes; no c4check)
+The log results/k4_one4_n6_sample.log is the default run (python3 k4/one4_n6_sample.py --profiles=2500 --jobs=3,
+about 28 minutes on 3 workers) followed by the --reanalyse output on its inputs file."""
 import os, sys, re, json, gzip, time, random, itertools, collections, subprocess, traceback
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [os.path.join(HERE, 'c4tools'), HERE, os.path.join(ROOT, 'k3')]
@@ -415,6 +419,46 @@ def report(recs, pr):
     return fl
 
 
+def details(recs, pr):
+    """the breakdowns behind the flagged classes (--reanalyse)"""
+    sm = lambda rs: min(rs, key=lambda r: (len(r['l']), r['l']))['l'] if rs else '-'
+    C = collections.Counter
+    nop = lambda r: tuple(x for x in cover(r) if x != 'Corollary P')
+    A_ = [r for r in recs if r['cP'] and r['t0'] != 1]
+    pr('(a) runs meeting the Corollary P test (omega = 1, two-good valid O) with #T0 != 1 (Corollary P needs #T0 = 1): '
+       '%d; their covering sets without Corollary P: %s' % (len(A_), dict(C(nop(r) for r in A_))))
+    T2 = [r for r in recs if r['t0'] != 1]
+    pr('(b) runs with #T0 != 1: %d; (rho(q), beta, deficit, omega): %s; covered without Corollary P: %d' % (
+        len(T2), dict(C((r['rq'], r['beta'], r['ds'], r['w']) for r in T2)), sum(bool(nop(r)) for r in T2)))
+    D_ = [r for r in recs if r['s123'].startswith('s1 False')]
+    pr("(c) runs where (s1') fails (s123 'B4w-end (s2)' is then not the count lemma of §20): %d; #T0 = 2 in %d; "
+       "B4w-end (b') count holds %d (with O ⊆ J %d); fall with owner k %d" % (len(D_), sum(r['t0'] == 2 for r in D_),
+        sum(r['b4'] for r in D_), sum(r['b4J'] for r in D_), sum(r['fk'] for r in D_)))
+    H = [r for r in recs if r['s123'] == 's1 True s2 True s3 True']
+    pr("(d) runs with (s1), (s2), (s3) all true: %d; of these B4w-end (b') count fails: %d" % (len(H), sum(not r['b4'] for r in H)))
+    U = [r for r in recs if not cover(r)]
+    pr("(e) runs covered by none of the five: %d; (B4w-end (b'), fall with owner k, |Q|, omega, Lemma F): %s" % (
+        len(U), dict(C((r['b4'], r['fk'], r['pair'].get('Q'), r['w'], r['lf']) for r in U))))
+    U2 = [r for r in U if not r['b4']]
+    pr("    of these without B4w-end (b'): %d runs, %d profiles, %d cores; (beta, |Q|, Y_r in R_q, omega, leader is r, "
+       "deficit tuple, Lemma S): %s" % (len(U2), len({r['l'].split(' order=')[0] for r in U2}), len({r['l'].split(' vals=')[0] for r in U2}),
+        dict(C((r['beta'], r['pair']['Q'], r['pair']['Yr_in_Rq'], r['w'], r['pair']['x_is_r'],
+                (r['rq'], r['t0'], r['beta'], r['ds'], r['bound']), r['ls']) for r in U2))))
+    pr('    smallest: ' + sm(U2))
+    F2 = [r for r in recs if 'class F2 run without the F2 structure' in r['sp_viol']]
+    pr('(f) class F2 runs (Lemma S holds, no B4w-end) without the F2 structure of §31 (|Q| = 3, one pair in every valid '
+       'O): %d; (|Q|, omega, beta, S+ hypotheses, Lemma S, covering set): %s' % (
+        len(F2), dict(C((r['pair']['Q'], r['w'], r['beta'], r['cSp'], r['ls'], cover(r)) for r in F2))))
+    G = [r for r in recs if cover(r) == ('fallback',) and r['w'] >= 2]
+    pr('(g) runs covered only by the fallback at omega >= 2: %d; (beta, |Q|, omega, leader is r): %s' % (
+        len(G), dict(C((r['beta'], r['pair']['Q'], r['w'], r['pair']['x_is_r']) for r in G))))
+    pr('    smallest at omega = 3: ' + sm([r for r in G if r['w'] == 3]))
+    pr('    smallest with beta = 1: ' + sm([r for r in G if r['beta'] == 1]))
+    X = [r for r in recs if 's2 False' in r['s123'] and r['oex'] and r['beta'] == 0 and not r['pair'].get('x_is_r')]
+    pr('(h) (s2) fails with a valid O, beta = 0, and the leader whose pair lies in Q is not r (always r at n <= 5): %d' % len(X))
+    pr('    smallest: ' + sm(X))
+
+
 def main():
     args = sys.argv[1:]
     opt = lambda k, d: next((a.split('=', 1)[1] for a in args if a.startswith('--' + k + '=')), d)
@@ -422,6 +466,18 @@ def main():
     c4check_run.build()
     from multiprocessing import Pool
     t0 = time.time()
+    rea = opt('reanalyse', None)
+    if rea:       # re-run the checks on the KCASE lines saved by --inputs (no c4check), with the breakdowns of details()
+        pr = lambda s: print(s, flush=True)
+        d = json.load(gzip.open(rea, 'rt'))
+        lines = [l for c in d['cores'] for h in c['hits'] for l in h['kcase']]
+        with Pool(jobs) as pool:
+            recs = pool.starmap(analyse_line, [('q frozen, no chain to r', l) for l in lines], chunksize=50)
+        pr('$ python3 k4/one4_n6_sample.py ' + ' '.join(args))
+        pr('re-analysed %d saved KCASE lines (%d cores, %d profiles in %s; every saved line is of class "q frozen, no chain '
+           'to r", as the run found)' % (len(recs), len(d['cores']), sum(c['profiles'] for c in d['cores']), os.path.basename(rea)))
+        details(recs, pr)
+        return
     full = opt('full', None)
     if full:      # exhaustive, every KCASE line of one4_qfirst.runs (n <= 5 baseline)
         pr = lambda s: print(s, flush=True)

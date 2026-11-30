@@ -20,7 +20,7 @@ Scratch scripts (not committed) are in
 |---|---|
 | §31 Corollary S⁺ | **error in the proof** (one step fails when x = r; the statement is true, with a short repair) |
 | §26 Lemma S | **error in the statement** (false for x = r; harmless for Corollary S) |
-| §30 the claim \|T₀\| = 1, and its use for Corollary P | **gap** (wrong theorem cited for β = 0; unproved for β = 1) |
+| §30 the claim \|T₀\| = 1, and its use for Corollary P | **gap** (wrong theorem cited for β = 0; unproved for β = 1, though it narrows to the single case β = 1, ρ(q) = 2, \|T₀\| = 2) |
 | §20 count lemma, "(s1′) and (s3) always hold", Corollary | **gap** (precision: (s1′) holds for *some* chain to t, not for the given one) |
 | §24 fall-accounting lemma | **gap** (minor: Y_r = none is not covered; item 4 is not a precise statement) |
 | §29 Lemma D | correct (one sentence assumes q ∈ F; harmless) |
@@ -36,15 +36,28 @@ Scratch scripts (not committed) are in
 **Checkers.** Two findings matter.
 - "Uncovered q-first runs" are **one representative profile per leaf** of `c4check`'s lazy type-set split, not all
   (profile, run) pairs. Every per-run count in §17–§31 and every per-profile count in §22–§24 counts leaf
-  representatives. In brute-force mode (`-b`) the true numbers are 212 (not 120) at n = 3 and 8,136 (not 4,368) at
-  n = 4. On these, B₄ʷ-end (b′) still holds in every run. n = 5: see the checker section.
+  representatives. In brute-force mode (`-b`) the true numbers are much larger:
+
+  | n | representatives (as reported) | (profile, run) pairs |
+  |---|---|---|
+  | 3 | 120 | 212 |
+  | 4 | 4,368 | 8,136 |
+  | 5 | 116,526 | 248,476 |
+
+  §22's profile counts at n = 3, 4 are 212 and 6,840, not 120 and 3,660. Re-run on all pairs, the conclusions
+  survive. At n ≤ 4, B₄ʷ-end (b′) holds on every pair. At n = 5, every pair is covered by B₄ʷ-end (b′), Corollary S or
+  Lemma F. But the repository's logs do not establish this; my brute-force re-run does.
 - No checker gives a vacuous "0 violations". Three test a slightly different condition than the text:
   `one4_lemma_p.py` (q's needs), `one4_shared_plus.py` (x = r not excluded), and `one4_other_rot.py` /
   `one4_rot_owner.py` (their "r" is the last needy terminal). Details are in the checker section.
 
-**Independent random test.** `checks.py` ran 127,613 random q-first states (LB's P-step key) with no violation of any
-proved statement of §17–§31. The x = r cases of Lemma S and Corollary S⁺ show up immediately: Corollary S⁺'s
-hypotheses held 16 times, 14 of them with x = r.
+**Independent random test** (section "Independent test" at the end). `checks.py` ran 630,419 random q-first states:
+- half with LB's P-step key, half with random P-step order;
+- n = 3–6, not cores.
+
+No proved statement of §17–§31 is violated. The x = r cases of Lemma S and Corollary S⁺ show up at once. In 53 of the
+67 states satisfying Corollary S⁺'s hypotheses, the witness found was x = r, and in 44 of those Theorem S⁺ (iii) had no
+witness at all.
 
 ---
 
@@ -78,8 +91,8 @@ most a_q, so ρ(q) ≤ 1 ≤ |T₀|. Lemma D then gives deficit ≤ 0.
 
 The same assignment bounds A₄⁺(r)'s demand (see §3 below), so in an *uncovered* run x ≠ r automatically. That is why
 the checkers never met the case. But the corollary is stated for all q-first runs with q frozen, exposed and no chain
-to r. In random states the x = r case is the common one: 14 of the 16 states satisfying the hypotheses, and in 10 of
-the 14 Theorem S⁺ (iii) has no other witness.
+to r. In random states the x = r case is the common one: 53 of the 67 states satisfying the hypotheses. In 44 of the
+53, Theorem S⁺ (iii) has no other witness. In all 67 the conclusion held (owner r valid).
 
 *Also*: "Theorem S⁺ contains Corollary S" (l. 2003) holds only in q-first states with T₀ ≠ ∅. Corollary S assumes
 neither, and has S − cap(r) ≥ 1 instead. Theorem S⁺ itself is correct (§10 below).
@@ -92,8 +105,9 @@ threatened by W ∖ {g}" is then false.
 
 *Counterexample.* Instance 1 of §1, with x = r = 2 and g = 1. All hypotheses hold: q holds 0; B_r ∩ R_q = ∅;
 b_r, c_r ∈ J; v_q(Q ∖ {1}) = 8 ≤ 10. But W ∖ {1} = {2, 3, 5}, and agent 2 holding {5} values (W ∖ {1}) ∖ {3} at
-4 + 2 > 4. So agent 2 is threatened (`explicit.py` prints `True`). In the random test the conclusion failed for x = r
-in 13,728 of 29,826 states that satisfy Lemma S's hypotheses.
+4 + 2 > 4. So agent 2 is threatened (`explicit.py` prints `True`). In the random test the x conclusion failed with
+x = r in 68,436 of the 147,682 (state, x, g) triples that satisfy Lemma S's hypotheses. It never failed with x ≠ r,
+and the q conclusion never failed.
 
 *Impact.* None on Corollary S: its hypothesis "the exposed agents are exactly q and x" forces x ≠ r, and the owner is
 never threatened. *Fix:* add "x ≠ r" to Lemma S. Its x part could also be dropped: it is Lemma E(i)'s one-line
@@ -115,7 +129,9 @@ definition. So "owner r valid by A₄ˢ" does not contradict "uncovered", and th
   in T₀.
 
 So Σ dem(x) − (S − cap(r)) ≤ max(0, ρ(q) − |T₀|) + β as well. With β = 0 and ρ(q) ≤ |T₀| the run is then covered by
-A₄⁺(r) itself, and the conclusion follows. I checked this bound on all 40,362 random states with ω ≥ 1: no exception.
+A₄⁺(r) itself, and the conclusion follows. I checked this bound on all 200,133 random states with ω ≥ 1: no
+exception.
+
 ρ(q) ≤ 2 always holds (`k4/c4.md` §4c), so the "ρ(q) ≤ 2" of §29 "Next" item 2 needs no explanation.
 
 *Gap 2 (β = 1).* The argument says nothing when β = 1. Yet the case split uses Corollary P, whose hypothesis is
@@ -136,8 +152,8 @@ this on 106,869 random states with ω ≥ 1, both P-step rules: no exception. Si
 - β = 1 and ρ(q) = 1 gives |T₀| = 1;
 - the only unproved case is **β = 1, ρ(q) = 2, |T₀| = 2**.
 
-`search_beta.py` looked at 172 uncovered G1F_nochain states with n = 5–7 (and 559 more inside `checks.py`). None
-had |T₀| ≥ 2, so this is a hole in the argument, not a known failure.
+`search_beta.py` looked at 172 uncovered G1F_nochain states with n = 5–7 (and 1,133 more inside `checks.py`, 10 of
+them with β = 1). None had |T₀| ≥ 2, so this is a hole in the argument, not a known failure.
 
 Lemma P and Corollary P as stated are correct (§8 below).
 
@@ -151,7 +167,9 @@ Lemma P and Corollary P as stated are correct (§8 below).
 - Step 4: the slots are distinct. The block-0 slot for Y_t is t or another terminal of block 0. τ(x) lies in x's
   block, which is not block 0. r is off the chain because chain interiors are frozen.
 
-On random states the lemma's hypotheses held for 6,633 (chain, O) pairs, and (b) held in all of them.
+On random states the lemma's hypotheses held for 35,118 (chain, O) pairs, and (b) held in all of them. Separately,
+in 12,617 cases the w-construction was needed (block 0 had no terminal besides t and r), and it always produced a
+chain to t satisfying (s1′).
 
 *Misstatement* (l. 1289): "**(s1′) and (s3) always hold**". The proof of (s1′) (l. 1294–1305) shows something
 weaker: for every terminal t reachable from q, *some* need chain q → … → w → t satisfies (s1′). That chain is built
@@ -183,7 +201,8 @@ The **fall-accounting lemma** (l. 1505–1545) is correct when r has a pick. I c
 - the identity S′ − cap′(k) = S − cap(r) + |F_r| − ε. ε can only arise from Y_k ≻_k h ≻_k g, and an agent counted in
   ε cannot also be in F_r.
 
-The random test checked the identity on 19,028 states, including 0 failures for the r-has-no-pick reading below.
+The random test checked the identity on 81,836 states with 0 failures. This includes 14,652 states where r has no
+pick, under the reading given below.
 
 Three precision issues:
 - *Y_r = none.* The fall is stated "its pick Y_r (if it has one)" (l. 1497), but F_r is defined as the picks "r ranks
@@ -206,8 +225,8 @@ assignment:
 - the T₀ slots lie in block 0;
 - the assigned slots are distinct across blocks.
 
-Lemma E is used with W = J ∪ B_r, which is its setting. The random test checked the inequality on 40,362 states:
-0 violations.
+Lemma E is used with W = J ∪ B_r, which is its setting. The random test checked the inequality on 200,133 states:
+0 violations. The proof also gives the sharper bound max(0, ρ(q) + β − |T₀|) (§3).
 
 *Minor:* l. 1865 says "q ∈ F holds no slot", but the lemma does not assume q frozen. If q ∈ T (case (Tb)), then q ∈ T₀,
 and its own slot is one of the T₀ slots given to D_q. The bound still holds. "LB⁺'s bad case" in (U2) means the bad
@@ -221,8 +240,8 @@ case without its disjointness clause, as the definition of β says.
   so r is 3-good.
 
 The reduction to "(Tb) or G1F_nochain" uses only the case structure of A₄, B₄, B₄ʷ and A₄ᵀ with one 4-good agent,
-which I re-derived. (c) was confirmed by an exact owner search after the rotation on 1,234 random states, and (b) on
-134. `c4check`'s class 6 ("other", which would be a theorem violation) never occurs; see the checker section.
+which I re-derived. (c) was confirmed by an exact owner search after the rotation on 5,806 random states, and (b) on
+629. `c4check`'s class 6 ("other", which would be a theorem violation) never occurs; see the checker section.
 
 ## 8. §30 Lemma P and Corollary P: correct as stated
 
@@ -231,15 +250,15 @@ which I re-derived. (c) was confirmed by an exact owner search after the rotatio
 - Corollary P (l. 1921): since |T₀| = 1, the "otherwise" branch of the (s1′) proof applies. It gives a chain whose end
   stays a terminal; Lemma P then gives ω′ ≤ 0, and the fallback applies.
 
-Random test: 8,455 Lemma P instances and 71 Corollary P instances, 0 failures. The gap is only in *when* the hypothesis
+Random test: 40,647 Lemma P instances and 333 Corollary P instances, 0 failures. The gap is only in *when* the hypothesis
 |T₀| = 1 holds (§3).
 
 ## 9. §28 Theorem A₄ˢ(o): correct
 
 Lemma 2₄ is per agent and survives later placements; for an upgraded owner, `k4/c4one.md` §5 shows it still applies
 when |B_o ∩ R_x| ≤ 1, and I re-checked the four cases of its proof with |B_o| = 2. The D goods fit into the remaining
-slots, and X_o ⊆ W_o ∖ D. demˢ ≤ Σ dem holds, as claimed: take F′ = E_o^f and D = ∪ D_x. Random test: 119,872
-certified non-r owners, every completion EFX₀.
+slots, and X_o ⊆ W_o ∖ D. demˢ ≤ Σ dem holds, as claimed: take F′ = E_o^f and D = ∪ D_x. Random test: 594,785
+certified non-r owners, plus owner r wherever A₄ˢ(r) certifies; every completion of the proof is EFX₀.
 
 ## 10. §31 Theorem S⁺: correct
 
@@ -250,7 +269,7 @@ The modified assignment is sound:
 - x keeps one good of {b_x, c_x} out.
 
 Small slip (l. 1985): "R_x ∩ (W ∖ D) ⊆ π_x ∖ {g}" should be "⊆ {b_x, c_x} ∖ {g}", because one of b_x, c_x may be Y_r.
-It is still at most one good. Random test: 9,130 instances, 0 failures.
+It is still at most one good. Random test: 44,634 instances, 0 failures.
 
 ## 11. §24 Theorem Φ: correct
 
@@ -269,12 +288,12 @@ The extension to O = ∅ (§25) is correct: k needs R_k, and R_k ∩ J′ = ∅.
 - (F-b) covers every agent whose base is unchanged;
 - (F-c) gives the accounting lemma's hypotheses.
 
-Random test: 6,234 instances, every completion EFX₀.
+Random test: 26,560 instances, every completion EFX₀. Corollary S: 10,810 instances, every completion EFX₀.
 
 ## 13. §21 two-junk fallback: correct
 
 A good g of the two-good O can threaten y only if y needs g, and J′ ∩ NA′ = ∅. The argument does not even need
-O ⊆ J: any two-good O ⊆ W_t works. Random test: 7,598 instances, 0 failures.
+O ⊆ J: any two-good O ⊆ W_t works. Random test: 37,803 instances, 0 failures.
 
 ## 14. §19 Theorem B₄ʷ-end: correct
 
@@ -456,11 +475,52 @@ No "0 violations" claim of §17–§31 is vacuous: every hypothesis set is nonem
 condition slightly different from the text (§I, §J, §C's label). The main limitation is the representative sampling
 of §A, which affects every count and every "every run / every profile" claim.
 
+## Independent test (`harness.py`, `checks.py`, `search_beta.py`, `cover.py`)
+
+**Setup.**
+- Instances: random instances with one 4-good agent q and 3-good agents, n = 3–6 (5–7 in `search_beta.py`), every
+  good valued by someone. Values are generic reals with strict balance (a < b + c, and a_q < b_q + c_q + d_q).
+- Runs: q is inserted first, the other insertions are random, and P-steps follow LB's key or a random order. Then
+  envy-free upgrades to the fixpoint.
+- The definitions are re-implemented from the text, not imported from the repository's scripts.
+- Each lemma's hypotheses are evaluated as stated, then its conclusion. Where a completion is claimed, it is built as
+  the proof builds it and tested against the raw EFX₀ definition.
+
+**Totals.** 630,419 instances, of which 200,133 have ω ≥ 1. The only failures are those reported above: Lemma S's x
+part with x = r, and the proof of Corollary S⁺ with x = r. Corollary S⁺'s conclusion held in all 67 states that
+satisfy its hypotheses.
+
+| statement | hypothesis instances | failures |
+|---|---|---|
+| §17 (b) and (c) (exact owner search after the rotation) | 629 / 5,806 | 0 |
+| §19 B₄ʷ-end: P′ valid | every rotation tried | 0 |
+| §20 count lemma ⇒ (b) | 35,118 (chain, O) pairs | 0 |
+| §20 the w-construction gives (s1′) | 12,617 | 0 |
+| §21 fallback | 37,803 | 0 |
+| §24 fall accounting (validity, k free, r frozen, identity) | 81,836 (14,652 with r without a pick) | 0 |
+| §26 Corollary S | 10,810 | 0 |
+| §27 Lemma F | 26,560 | 0 |
+| §28 A₄ˢ(o) completion | 594,785 owners ≠ r, plus owner r | 0 |
+| §29 Lemma D, and the same bound for A₄⁺(r) | 200,133 | 0 |
+| sharpened Lemma D, max(0, ρ(q) + β − \|T₀\|) | 106,869 | 0 |
+| §30 Lemma P | 40,647 | 0 |
+| §30 Corollary P | 333 | 0 |
+| §31 Theorem S⁺ | 44,634 | 0 |
+
+**Uncovered states.** I call a state uncovered when q is frozen and exposed, has no need chain to r, and no owner
+passes A₄⁺(o). `checks.py` found 1,133 such states and `search_beta.py` 172 more:
+- every one had |T₀| = 1, including 10 with β = 1;
+- q free and exposed with no A₄⁺(o) owner, the would-be uncovered (Tb), never occurred, so (Q-Tb) also held there.
+
+`cover.py` looked at 2,597 further uncovered states. All were covered by B₄ʷ-end (b′). This is evidence for the open
+C₄¹-Q∀ beyond the certified cores; it proves nothing.
+
 ## What I would ask the authors to change
 
 1. Corollary S⁺: handle x = r, either by the repair of §1 or by assuming x ≠ r. Lemma S: add x ≠ r.
-2. §30: replace "Lemma D makes owner r valid" by the A₄⁺(r) form of Lemma D's bound (§3). Mark "β = 1 and |T₀| ≥ 2" as
-   open in the case split, or prove it impossible.
+2. §29–§30: replace "Lemma D makes owner r valid" by the A₄⁺(r) form of Lemma D's bound (§3). Sharpen Lemma D to
+   max(0, ρ(q) + β − |T₀|), which its proof already gives. Mark the one remaining case, "β = 1, ρ(q) = 2, |T₀| = 2",
+   as open in the case split, or prove it impossible.
 3. §20: state (s1′) as "for each terminal t reachable from q, some chain to t satisfies (s1′)". Note that (s2) does
    not depend on the chain for a fixed t, and that the Corollary rotates along that chain. Cover B_t = ∅.
 4. §24: define F_r when r has no pick, and restate item 4 precisely or drop it.

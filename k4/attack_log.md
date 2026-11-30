@@ -1609,3 +1609,12 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   terminal, and its own slot holds one good of its pair, which protects r and q at once. The hypotheses hold in all
   444 runs, and owner t₀ is certified there and in 13,032 other runs (0 violations). Referee and n = 6 helpers still
   running.
+- TIME UTC: referee and n = 6 sample (`k4/one4.md` §33; `k4/one4_referee.md`; ledger K4.ONE4.BRUTE and
+  K4.ONE4.N6SAMPLE, EVIDENCE).
+  - Referee: two errors, both repaired (Lemma S needs x ≠ r; Corollary S⁺'s proof needed the x = r case, now via
+    Lemma D). Gaps fixed: (s1′) holds for a suitable chain; #T₀ = 1 holds for β = 0 only, via Lemma D sharpened to
+    A₄⁺'s demand. Everything else is correct.
+  - Counts: every count was of c4check leaf representatives. With -b, every (profile, run) pair at n ≤ 5 (212, 8,136,
+    248,476) is covered by B₄ʷ-end, Corollary S or Lemma F.
+  - n = 6 (67M sampled profiles, 11,134 uncovered runs): B₄ʷ-end or a fall covers all of them. But the case split has
+    a 9-run hole that only the fall covers, and #T₀ = 2 occurs.
