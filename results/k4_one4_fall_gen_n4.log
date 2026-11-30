@@ -1,0 +1,7 @@
+$ python3 k4/one4_fall_gen.py results/k4_certs_4_n4_1.json.gz
+  runs with (H-a) (no set of q's junk beats a_q), by (Lemma F′ verdict, Lemma F, B4w-end (b′)):
+  violations (hypotheses hold, owner k not valid): 0
+
+real	0m2.713s
+user	0m6.809s
+sys	0m0.579s
