@@ -1,1 +1,12 @@
 $ python3 k4/one4_brute.py results/k4_certs_5_n4_1.json.gz
+B4w-end 246268
+brute class q frozen, no chain to r 248476
+brute 248476
+lazy 116526
+('not B4w-end', 'CorS S1 fails', 'LemF holds', 'fall-k True') 416
+('not B4w-end', 'CorS holds', 'LemF F-a fails', 'fall-k True') 1792
+runs covered by none of B4w-end, Corollary S, Lemma F: 0
+
+real	18m8.156s
+user	35m28.720s
+sys	0m31.176s

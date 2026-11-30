@@ -2123,8 +2123,8 @@ count of "uncovered q-first runs" in §17–§32, and every profile count in §2
 
 `k4/one4_brute.py` (written by the referee) reruns the pipeline with `-b`, which makes every profile its own leaf. It
 evaluates B₄ʷ-end (b′), and where that fails Corollary S, Lemma F and the fall, on **every (profile, q-first run)
-pair** (logs `results/k4_one4_brute_n3.log`, `results/k4_one4_brute_n4.log`, and for n = 5 the referee's run
-`results/k4_one4_brute_n5_referee.log`; a second run is in `results/k4_one4_brute_n5.log` once it completes):
+pair** (logs `results/k4_one4_brute_n3.log`, `results/k4_one4_brute_n4.log`, and for n = 5 two independent runs,
+`results/k4_one4_brute_n5_referee.log` by the referee and `results/k4_one4_brute_n5.log`, with identical counts):
 
 | n | representatives | (profile, run) pairs | B₄ʷ-end (b′) | else Corollary S | else Lemma F | none of the three |
 |---|---|---|---|---|---|---|
