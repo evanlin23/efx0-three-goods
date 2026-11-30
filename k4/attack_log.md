@@ -1623,7 +1623,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   Y_r goes to block 0's terminal. LB⁺'s rotation with ω′ ≤ 0 works even when q is exposed, since no owner is needed.
   Together they cover all 9 runs of the n = 6 hole, with 0 violations at n ≤ 5 and on the n = 6 sample. Every sampled
   run is now covered by a written theorem; the per-run hypotheses remain to be derived.
-- TIME UTC: Corollary S⁺⁺ (`k4/one4.md` §35; ledger K4.ONE4.SPP, PROVED, written proof, not yet refereed). The branch
+- 03:39 UTC: Corollary S⁺⁺ (`k4/one4.md` §35; ledger K4.ONE4.SPP, PROVED, written proof, not yet refereed). The branch
   "(s2) fails, three junk goods" is now closed with no per-run hypothesis, by cases on how many leaders' pairs lie
   inside q's junk (1, 2 or 3). Also, two spare terminals in q's block give (s1′) for every chain; all 224 such n = 6
   runs have (s2). 0 violations. Per-run hypotheses remain only in the |Q| = 2, ω ≥ 2 branch, the no-valid-O branch,
