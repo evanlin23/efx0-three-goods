@@ -2174,6 +2174,84 @@ is its own leaf, so there is no representative issue.
 So the next proof step is a structural theorem for the fall in the class β = 1, |Q| = 2, Y_r ∈ R_q, (s2) failing, and
 an argument for |T₀| = 2.
 
+## 34. The n = 6 hole: Lemma F⁺ and LB⁺'s rotation with ω′ ≤ 0 (2026-11-30; written proofs, not yet refereed)
+
+The 9 n = 6 runs that §33's case split misses all have β = 1 (LB⁺'s bad case), |Q| = 2 equal to k\*'s pair π_{k\*},
+Y_r ∈ R_q and ω = 2. In each, some fall of a frozen k whose pick r needs works, and **frees an agent f of B\***. This
+section gives two proved repairs that together cover all 9.
+
+**Lemma F⁺ (the fall in the bad case).** Let P be a q-first state with ω ≥ 1, q holding a_q, β = 1 and T₀ ≠ ∅. Let
+k ≠ q be frozen with Y_k needed by r. Let P′ be the fall: r takes Y_k, B_r = {Y_r} is released, and k holds
+O = R_k ∩ W_r. Suppose:
+- **(G-b)** P′ is valid, k is free in P′, and some f ≠ k frozen in P is free in P′;
+- **(G-c)** Y_r ∉ O, and some g′ ∈ π_{k\*} ∖ O has v_q(R_q ∩ (W_r ∖ {Y_r, g′})) ≤ v_q(a_q);
+- **(G-d)** no agent other than r that is free in P is frozen in P′, and every free agent of P other than r and k that
+  is exposed w.r.t. W_r has at most one good of R_x in O.
+
+Then k is a valid owner of P′ (Theorem A₄ˢ(k)).
+
+*Proof.*
+1. **Owner k's bundle ranges over W_r.** J′ = (J ∪ {Y_r}) ∖ O, so B′_k ∪ J′ = W_r.
+2. **k is an admissible owner.** If |O| = 2, then O = {b_k, c_k} with Y_k = a_k, since a_k ranks above Y_k unless
+   Y_k = a_k, and such a good is needed by k and so is not in W_r. A balanced 3-good k has v_k(b_k) + v_k(c_k) >
+   v_k(a_k), so O is envy-free. Otherwise |O| ≤ 1 and k is free. Either way A₄ˢ(k) applies to P′.
+3. **Exposed agents of P′.** Every agent other than k and r keeps its base, so it is exposed w.r.t. W_r in P′ exactly
+   when it is in E_r. r is 3-good: it needs Y_k, while q holds its top. By (V1) in P, r's goods in J rank below Y_r. So
+   R_r ∩ (W_r ∖ {Y_r}) holds at most r's third good, which is worth less than Y_k.
+4. **Slots.** Let D consist of Y_r, g′, and one good h_x ∈ π_x for each frozen x ∈ E_r ∖ {q, k\*}. Let F″ be the free
+   exposed agents. The assignment is:
+   - Y_r goes to a terminal t₀ ∈ T₀ (block 0);
+   - g′ goes to f, which lies in B\*: its pick was needed in P, and only r's needs shrank, so r needed it, and (B2)
+     puts f in r's block;
+   - each h_x goes to τ(x), in x's block, which is neither block 0 nor B\*;
+   - each agent of F″ uses its own slot. These agents lie in blocks other than block 0 and B\*, whose leaders are q
+     and k\*.
+
+   The slots are distinct, none is k's, and by (G-d) each is still a slot of P′. Lemma 2₄ applies to F″ by (G-d). So
+   |F″| + |D| ≤ S′ − cap′(k).
+5. **Admissibility against W_r ∖ D.**
+   - q, by (G-c).
+   - k\*: R_{k\*} ∩ (W_r ∖ D) ⊆ π_{k\*} ∖ {g′} plus nothing above its top (Lemma E(i)). That is at most one good.
+   - Each frozen x ∈ E_r: by h_x, as in Lemma D.
+   - r, by step 3 (Y_r ∈ D).
+   - Every other agent is not exposed (monotonicity), and upgraded agents are envy-free. ∎
+
+**Corollary R⁰ (LB⁺'s rotation with ω′ ≤ 0, whatever is exposed).** Let k\* be frozen and 3-good, holding its top,
+with {b_k\*, c_k\*} ⊆ W_r. Let k\* → … → r be a need chain, and P′ LB⁺'s rotation: chain agents move up, Y_r is
+released, and k\* takes O = {b_k\*, c_k\*}. If ω′ ≤ 0, placing J′ into the slots gives an EFX₀ allocation.
+
+*Proof.* Theorem B₄(a) of `k4/c4.md` makes P′ valid, with O envy-free and no needs. Its proof uses only O ⊆ W, the
+chain, and k\* being 3-good and balanced, not the hypothesis that no 4-good agent is exposed. With ω′ ≤ 0 every junk
+good fits into a slot. Every bundle then has at most two goods, and Theorem 1′₄ with no owner applies. ∎
+
+So when q is exposed, LB⁺'s rotation still works as long as it leaves no junk for an owner. This is the case Theorem
+B₄(c) does not reach (its count assumes no 4-good agent is exposed). The theorems' coverage (`k4/c4check.c -P2`)
+therefore misses it.
+
+**Checked** (`k4/one4_fall_bad.py`; logs `results/k4_one4_fall_bad_n3.log`, `results/k4_one4_fall_bad_n4.log`,
+`results/k4_one4_fall_bad_n5.log`, and the n = 6 sample `results/k4_one4_fall_bad_n6.log`). The script evaluates
+(G-a) to (G-d) exactly, and confirms owner k with Theorem Φ's exact owner test (`k4/one4_fall.falls`, raw_efx0). For
+Corollary R⁰ it builds the completion with no owner and runs raw_efx0.
+
+| n | uncovered q-first runs | Lemma F⁺ holds | Corollary R⁰ holds | violations |
+|---|---|---|---|---|
+| 3 | 120 | 0 | 0 | 0 |
+| 4 | 4,368 | 0 | 0 | 0 |
+| 5 | 116,526 | 1,326 | 19,162 | 0 |
+| 6 (sample) | 11,134 | 491 | 4,013 | 0 |
+
+**The 9 hole runs of §33:** Corollary R⁰ covers all 9, and Lemma F⁺ covers 7 of them. In the other 2, the working fall
+is that of k\* itself, which is exactly LB⁺'s rotation.
+
+**Updated status of the case split (n ≤ 6 data).** Every uncovered q-first run, on all pairs at n ≤ 5 and on the
+n = 6 sample, is covered by a written theorem whose remaining hypotheses are checked per run. The theorems are
+B₄ʷ-end (through (s2), or through (b′) directly, as for the runs whose O uses B_t), Corollary P,
+Corollary S (or S⁺), Lemma T, Lemma F, Lemma F⁺ and Corollary R⁰.
+
+**Open:**
+- deriving the per-run hypotheses: ω′ ≤ 0 in Corollary R⁰, (G-b) to (G-d), (T-c), and (F-b) to (F-d);
+- the case |T₀| = 2 with β = 1.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -2198,6 +2276,8 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§34:** Lemma F⁺ (the fall in the bad case) and Corollary R⁰ (LB⁺'s rotation with ω′ ≤ 0 whatever is exposed)
+   cover the 9-run n = 6 hole; every sampled run is now covered by a written theorem, with per-run hypotheses left.
    **§33:** referee report (two errors, both repaired: Lemma S needs x ≠ r, Corollary S⁺ needed the x = r case; the
    |T₀| = 1 claim holds only for β = 0) and corrected counts (every count was of c4check leaf representatives; with -b
    every (profile, run) pair at n ≤ 5 is covered). n = 6 sample: C₄¹-Q∀ holds on all 11,134 sampled runs, but the case
