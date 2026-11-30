@@ -2245,7 +2245,8 @@ is that of k\* itself, which is exactly LB⁺'s rotation.
 
 **Updated status of the case split (n ≤ 6 data).** Every uncovered q-first run, on all pairs at n ≤ 5 and on the
 n = 6 sample, is covered by a written theorem whose remaining hypotheses are checked per run. The theorems are
-B₄ʷ-end through (s2), Corollary P, Corollary S⁺, Lemma T, Lemma F, Lemma F⁺ and Corollary R⁰.
+B₄ʷ-end (through (s2), or through (b′) directly, as for the runs whose O uses B_t), Corollary P,
+Corollary S (or S⁺), Lemma T, Lemma F, Lemma F⁺ and Corollary R⁰.
 
 **Open:**
 - deriving the per-run hypotheses: ω′ ≤ 0 in Corollary R⁰, (G-b) to (G-d), (T-c), and (F-b) to (F-d);
