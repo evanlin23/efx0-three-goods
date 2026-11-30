@@ -2252,6 +2252,64 @@ Corollary S (or S⁺), Lemma T, Lemma F, Lemma F⁺ and Corollary R⁰.
 - deriving the per-run hypotheses: ω′ ≤ 0 in Corollary R⁰, (G-b) to (G-d), (T-c), and (F-b) to (F-d);
 - the case |T₀| = 2 with β = 1.
 
+## 35. Corollary S⁺⁺: the branch "(s2) fails, three junk goods" is closed; and #T₀ ≥ 2 gives (s1′) (2026-11-30; written proof, not yet refereed)
+
+Notation as in §29–§31, with Q = R_q ∩ J. Call O ⊆ Q *valid* if v_q(O) > v_q(a_q). Let 𝒫 be the set of pairs
+{b_x, c_x} ⊆ Q of 3-good agents x ≠ q holding their tops. For a valid O ⊆ J, (s2) of §20 fails exactly when O
+contains a pair of 𝒫. Such an x is off q's chain, keeps its base, and is threatened by W_t ⊇ Q, since Q has a third
+good and x is balanced.
+
+**Remark (#T₀ ≥ 2).** If q's block has two terminals besides r, then (s1′) holds for every need chain from q to a
+terminal t ∈ T₀, by its second alternative: block 0 has a terminal other than t and r. So the count lemma (§20) applies
+whenever (s2) does. On the n = 6 sample, all 224 runs with #T₀ = 2 have (s2) holding (log
+`results/k4_one4_splusplus_n6.log`), so they are covered.
+
+**Corollary S⁺⁺.** Let P be a q-first state with ω ≥ 1 in which q holds a_q, is frozen and exposed, and has no need
+chain to r. Suppose |Q| = 3, some O ⊆ Q is valid, and every valid O contains a pair of 𝒫. Then owner r is valid.
+
+*Proof.* As in Corollary S⁺:
+- |Q| = 3 gives R_q = {a_q} ∪ Q and B_r ∩ R_q = ∅;
+- T₀ ≠ ∅;
+- every holder x ≠ r of a pair of 𝒫 lies in E_r, and is therefore a leader of its own block (Lemma E(i)).
+
+Distinct pairs have distinct holders. There are three cases.
+1. **|𝒫| = 1, pair P.** Every valid O contains P. This is Corollary S⁺ (§31): through Theorem S⁺ with g = b_x if P has
+   a holder x ≠ r, and through Lemma D if r is its only holder.
+2. **|𝒫| = 2, pairs P₁ ≠ P₂.** Inside a 3-set they meet in one good g, and P₁ ∪ P₂ = Q. The set Q ∖ {g} contains
+   neither pair, so it is not valid: v_q(Q ∖ {g}) ≤ v_q(a_q). At least one of the two holders, x, is not r, and
+   g ∈ π_x. Theorem S⁺ applies with (x, g).
+3. **|𝒫| = 3, every 2-subset of Q is a pair.** If some g ∈ Q has v_q(Q ∖ {g}) ≤ v_q(a_q), then g lies in two pairs,
+   one of them held by some x ≠ r, and Theorem S⁺ applies. Otherwise take D_q = Q ∖ {h} for any h ∈ Q:
+   - q sees at most one good of R_q in W_r ∖ D_q, so it is safe;
+   - D_q meets every pair, since two 2-subsets of a 3-set intersect, so every holder is protected by D_q.
+
+   Count with Lemma D's assignment. There are at least three holders. At most one is r, and at most one is k\* in the
+   bad case. So at least one holder x₀ has a slot of its own in Lemma D's assignment, which it no longer needs. The
+   two goods of D_q take t₀ ∈ T₀ and that slot. If β = 1 and k\* is not a holder, then at least two holders other than
+   r have slots, and k\*'s good takes the second one. Everything else is as in Lemma D, so demˢ(r) ≤ S − cap(r). ∎
+
+**Checked** (`k4/one4_splusplus.py`; logs `results/k4_one4_splusplus_n3.log`, `results/k4_one4_splusplus_n4.log`,
+`results/k4_one4_splusplus_n5.log`, `results/k4_one4_splusplus_n6.log`). The hypotheses hold in 756 uncovered runs at
+n = 5 and 90 on the n = 6 sample. All of them have |𝒫| = 1, so cases 2 and 3 are proved but not exercised. Owner r is
+certified by A₄ˢ(r) in every one, with 0 violations.
+
+**The case split, as it now stands.** For an uncovered q-first run (q frozen and exposed, no chain to r):
+1. **Some valid O ⊆ Q.**
+   - **(s2) holds:** the count lemma gives B₄ʷ-end. Here (s1′) comes from its proof when #T₀ = 1, and from the remark
+     when #T₀ ≥ 2.
+   - **(s2) fails, |Q| = 3:** Corollary S⁺⁺. **Structural: no per-run hypothesis.**
+   - **(s2) fails, |Q| = 2:** then Q is the single pair of 𝒫.
+     - At ω = 1, Corollary P applies when #T₀ = 1. That holds when β = 0 (§30), and when β = 1 and Y_r ∉ R_q (then
+       ρ(q) = 1).
+     - At ω ≥ 2, Lemma T (x = r), Lemma F⁺ or Corollary R⁰ (x ≠ r, β = 1) apply, with hypotheses checked per run.
+   - **Some O uses B_t:** B₄ʷ-end (b′), checked per run.
+2. **No valid O (F-a):** Lemma F, with (F-b) to (F-d) checked per run.
+
+**Open:**
+- the per-run hypotheses above;
+- #T₀ = 2 with (s2) failing, which no data shows;
+- |Q| = 2 at ω = 1 with β = 1, Y_r ∈ R_q and #T₀ = 2, which no data shows.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -2276,6 +2334,9 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§35:** Corollary S⁺⁺ closes the branch "(s2) fails with three junk goods" structurally (one, two or three pairs
+   inside q's junk), and #T₀ ≥ 2 gives (s1′); the remaining per-run hypotheses are in the |Q| = 2, ω ≥ 2 branch, the
+   (F-a) branch, and B₄ʷ-end through B_t.
    **§34:** Lemma F⁺ (the fall in the bad case) and Corollary R⁰ (LB⁺'s rotation with ω′ ≤ 0 whatever is exposed)
    cover the 9-run n = 6 hole; every sampled run is now covered by a written theorem, with per-run hypotheses left.
    **§33:** referee report (two errors, both repaired: Lemma S needs x ≠ r, Corollary S⁺ needed the x = r case; the

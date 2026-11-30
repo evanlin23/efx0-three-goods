@@ -1,0 +1,7 @@
+$ python3 k4/one4_splusplus.py results/k4_certs_3.json.gz
+  runs with #Q = 3, a valid O, and a pair of 𝒫 inside every valid O: by (#𝒫, owner r): {}
+  violations: 0
+
+real	0m0.800s
+user	0m1.795s
+sys	0m0.086s
