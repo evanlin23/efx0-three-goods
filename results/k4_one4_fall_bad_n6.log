@@ -1,0 +1,12 @@
+$ python3 k4/one4_fall_bad.py --n6
+  n = 6 sample: distinct uncovered q-first runs 11134
+  the 9 runs of the case-split hole (§33): (Lemma F+ verdict, conclusion confirmed, LB+ rotation with omega' <= 0):
+    ('G-c fails', None, 'LB+ rotation holds') 2
+    ('holds', True, 'LB+ rotation holds') 7
+  LB+ rotation with omega' <= 0 (no owner) over all n = 6 sampled runs: {'no k*': 5672, 'holds': 4013, 'no chain with valid P′ and ω′ <= 0': 1041, 'pair not in W_r': 408}
+  Lemma F+ hypotheses over the uncovered q-first runs: {'G-a fails': 6263, 'G-c fails': 3489, 'G-b fails': 891, 'holds': 491}
+  hypotheses hold but owner k not valid (violations): 0
+
+real	0m7.231s
+user	0m7.098s
+sys	0m0.024s

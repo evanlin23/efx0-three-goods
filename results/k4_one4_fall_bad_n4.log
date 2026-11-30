@@ -1,0 +1,7 @@
+$ python3 k4/one4_fall_bad.py results/k4_certs_4_n4_1.json.gz
+  Lemma F+ hypotheses over the uncovered q-first runs: {'G-a fails': 4368, 'LB+ rotation no k*': 4368}
+  hypotheses hold but owner k not valid (violations): 0
+
+real	0m3.656s
+user	0m6.485s
+sys	0m0.595s

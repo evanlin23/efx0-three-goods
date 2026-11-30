@@ -1,0 +1,7 @@
+$ python3 k4/one4_fall_bad.py results/k4_certs_5_n4_1.json.gz
+  Lemma F+ hypotheses over the uncovered q-first runs: {'G-c fails': 17432, 'LB+ rotation holds': 19162, 'G-b fails': 5132, 'G-a fails': 92636, 'LB+ rotation no k*': 89768, 'LB+ rotation pair not in W_r': 2148, 'holds': 1326, 'LB+ rotation no chain with valid P′ and ω′ <= 0': 5448}
+  hypotheses hold but owner k not valid (violations): 0
+
+real	3m8.049s
+user	6m1.993s
+sys	0m12.604s

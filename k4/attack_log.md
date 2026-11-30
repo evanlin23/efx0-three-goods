@@ -1618,3 +1618,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
     248,476) is covered by B₄ʷ-end, Corollary S or Lemma F.
   - n = 6 (67M sampled profiles, 11,134 uncovered runs): B₄ʷ-end or a fall covers all of them. But the case split has
     a 9-run hole that only the fall covers, and #T₀ = 2 occurs.
+- TIME UTC: Lemma F⁺ and Corollary R⁰ (`k4/one4.md` §34; ledger K4.ONE4.FPLUS, PROVED, written proofs, not yet
+  refereed). In LB⁺'s bad case, a fall that frees an agent of B* gives that agent's slot to one good of k*'s pair, and
+  Y_r goes to block 0's terminal. LB⁺'s rotation with ω′ ≤ 0 works even when q is exposed, since no owner is needed.
+  Together they cover all 9 runs of the n = 6 hole, with 0 violations at n ≤ 5 and on the n = 6 sample. Every sampled
+  run is now covered by a written theorem; the per-run hypotheses remain to be derived.
