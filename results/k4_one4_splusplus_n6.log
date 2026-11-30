@@ -1,0 +1,9 @@
+$ python3 k4/one4_splusplus.py --n6
+  n = 6 sample: distinct uncovered q-first runs 11134
+  runs with #T0 >= 2, by (s1 first alternative, s2): {'s1 True s2 True': 207, 's1 False s2 True': 17}
+  runs with #Q = 3, a valid O, and a pair of 𝒫 inside every valid O: by (#𝒫, owner r): {('#pairs 1', 'owner r certified'): 90}
+  violations: 0
+
+real	0m4.937s
+user	0m4.816s
+sys	0m0.056s
