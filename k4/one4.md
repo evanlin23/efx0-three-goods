@@ -2393,6 +2393,54 @@ become free. So the fall of k is the right move for B2.
 - deriving the hypotheses of Lemma F′ (a suitable k, validity, no new freeze);
 - for B1, deriving (b′) of the rotation through B_{t₀} when Lemma F′'s (H-d) fails.
 
+## 38. Lemma B: rotating q through t₀'s pick; it covers subclass B1 (2026-11-30; written proof, not yet refereed)
+
+In subclass B1 of §37 (|Q| = 1, Y_{t₀} ∈ R_q, β = 1), the rotation of q must use t₀'s pick in its base. Then q is the
+owner, so **r's slot is free**, and it absorbs k\*'s kept-out good. That is the whole count.
+
+**Lemma B.** Let P be a q-first state with ω ≥ 1 in which q holds a_q, is frozen and exposed, and has no need chain to
+r. Use the notation of §29. Suppose:
+- **(B-a)** T₀ = {t₀};
+- **(B-b)** O := R_q ∩ W_{t₀} contains Y_{t₀}, has at most one good of J, and v_q(O) > v_q(a_q);
+- **(B-c)** every agent x ∉ U, x ∉ {q, t₀}, threatened by W_{t₀} = J ∪ B_{t₀} with its base lies in E_r.
+
+Rotate q along a need chain q → … → w → t₀ in which Y_w is needed by t₀ alone. Such a chain exists by the proof of
+(s1′), since T₀ = {t₀}. Then q, holding the base O, is a valid owner (Theorem B₄ʷ-end with (b′)).
+
+*Proof.*
+1. **The rotated state.** It is valid, with NA′ ⊆ NA (B₄ʷ-end, step 1). t₀ ∈ T′, and q's bundle is
+   X_q = O ∪ (J′ ∖ C′) with J′ = W_{t₀} ∖ O = J ∖ O.
+2. **Who is exposed in P′.**
+   - An agent off the chain keeps its base, so if it is exposed in P′ it is threatened by W_{t₀} in P. By (B-c) it
+     then lies in E_r.
+   - A chain agent, t₀ included, has a better base in P′. If it were exposed in P′ it would be threatened by W_{t₀}
+     in P, so it would lie in E_r and hold its top (Lemma E(i)). But a chain agent needs its predecessor's pick, so it
+     does not hold its top.
+   - So E′ ⊆ E_r. Each x ∈ E′ is a 3-good leader holding a_x, with {b_x, c_x} ⊆ W_r ∩ W_{t₀} = J (Y_r ≠ Y_{t₀}).
+   - r is not in E′: an exposed 3-good agent holds its top, and r ∉ E_r.
+3. **Kept-out goods and slots.** O ∩ J has at most one good g. For each frozen x ∈ E′ take h_x ∈ {b_x, c_x} ∖ {g}
+   in J′. Assign the slots:
+   - h_x goes to τ(x) for x outside B\*, in x's block, which is neither block 0 nor B\*. The rotation is inside
+     block 0, so τ(x) keeps its pick and stays free (NA′ ⊆ NA);
+   - for x = k\*, h_x goes to **r's slot**. r is a terminal off q's chain (no chain to r), so it keeps its pick and is
+     free in P′;
+   - a free x ∈ E′ uses its own slot, by Lemma 2₄. |O ∩ R_x| ≤ 1, since x's pair lies in J and Y_{t₀} is not x's top.
+
+   These slots are distinct, and none is q's. So |C′| ≤ S′.
+4. **Conclusion.** Every x ∈ E′ sees at most one good of {b_x, c_x} in X_q, so it is not threatened. That is (b′), and
+   Theorem B₄ʷ-end applies. ∎
+
+**Checked** (`k4/one4_rot_t0.py`; logs `results/k4_one4_rot_t0_n3.log` … `results/k4_one4_rot_t0_n5.log` and
+`results/k4_one4_rot_t0_n6.log`). The script evaluates (B-a), (B-b) and (B-c) exactly. It builds the proof's
+completion (free exposed agents' slots first, then the goods h_x, k\*'s into r's slot, the rest to q) and checks it
+with raw_efx0.
+- The hypotheses hold in **720 runs at n = 5 and 77 on the n = 6 sample**. These are exactly the runs of subclass B1.
+- Every completion is EFX₀. There are 0 proof failures.
+
+**The branch "no valid O ⊆ J" now:**
+- **B1:** Lemma B, with (B-b) and (B-c) checked per run;
+- **B2:** Lemma F′ (§36) or Lemma F (§27).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -2417,6 +2465,8 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§38:** Lemma B (rotating q through t₀'s pick; r's slot takes k\*'s good) covers all of subclass B1 (720 n = 5
+   runs, 77 n = 6), with (B-b), (B-c) checked per run.
    **§36:** Lemma F′ (the fall in the no-valid-O branch with Lemma D's count) drops Lemma F's exposure and slot
    hypotheses and covers 79% of that branch at n = 5; with Lemma F and B₄ʷ-end through B_t it covers the rest.
    **§35:** Corollary S⁺⁺ closes the branch "(s2) fails with three junk goods" structurally (one, two or three pairs

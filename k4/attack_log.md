@@ -1638,3 +1638,7 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   covered by Lemma F′ or by B₄ʷ-end through t₀'s pick. B2 has |Q| = 2 and β = 0, and is covered by Lemma F′ or Lemma
   F. Tried and failed: owner t₀ for B2. Releasing t₀'s pick exposes frozen agents of q's block (4 of 14 n = 6 runs
   work). Recorded with the smallest failing run.
+- TIME UTC: Lemma B (`k4/one4.md` §38; ledger K4.ONE4.LEMMAB, PROVED, written proof, not yet refereed). Rotating q
+  through t₀'s pick makes q the owner, so r's slot is free and holds k*'s kept-out good. It covers exactly subclass
+  B1 (720 n = 5 runs, 77 n = 6), and the proof's own completion passes raw_efx0 in every one. The no-valid-O branch is
+  now B1 → Lemma B, B2 → Lemma F′ or F.
