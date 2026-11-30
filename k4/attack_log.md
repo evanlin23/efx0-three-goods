@@ -1633,3 +1633,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   and slot hypotheses (Y_r goes to block 0's terminal, and a freed agent takes k*'s good in the bad case). It covers
   732 of the 928 n = 5 runs of the branch (576 of them previously covered only by B₄ʷ-end through B_t) and 76 of the
   91 n = 6 runs, with 0 violations.
+- 05:44 UTC: the no-valid-O branch (`k4/one4.md` §37; `attempts/k4-one4-owner-t0-novalid.md`). Proved: Y_r ∈ R_q in
+  every run of the branch. Data (n = 5 and n = 6): two subclasses. B1 has |Q| = 1, t₀'s pick in R_q and β = 1, and is
+  covered by Lemma F′ or by B₄ʷ-end through t₀'s pick. B2 has |Q| = 2 and β = 0, and is covered by Lemma F′ or Lemma
+  F. Tried and failed: owner t₀ for B2. Releasing t₀'s pick exposes frozen agents of q's block (4 of 14 n = 6 runs
+  work). Recorded with the smallest failing run.
