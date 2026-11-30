@@ -1,0 +1,10 @@
+$ python3 k4/one4_shared_plus.py results/k4_certs_5_n4_1.json.gz
+  uncovered q-first runs checked; counts:
+    F2 structure (#Q = 3, one exposed leader pair inside every valid O) 756
+    S+ hypotheses hold, owner r certified by A4s(r) 10734
+    class F2 runs 588
+  violations: 0
+
+real	1m25.452s
+user	5m17.001s
+sys	0m12.545s

@@ -1,0 +1,7 @@
+$ python3 k4/one4_shared_plus.py results/k4_certs_3.json.gz
+  uncovered q-first runs checked; counts:
+  violations: 0
+
+real	0m0.793s
+user	0m2.222s
+sys	0m0.096s

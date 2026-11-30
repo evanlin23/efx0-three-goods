@@ -1960,6 +1960,68 @@ At n = 4 the only case is the first (264 runs).
 3. **No O ⊆ Q is worth more than a_q (F-a):** Lemma F. **Open:** deriving (F-b), (F-c) and (F-d).
 4. **Open:** deriving Corollary S's hypotheses (the exposed set {q, k\*} and a free slot) in class F2.
 
+## 31. Theorem S⁺: one good protects q and any exposed leader; class (F2) derived (2026-11-30; written proof, not yet refereed)
+
+Corollary S (§26) assumed two things that need not hold in general:
+- the exposed set is exactly {q, x};
+- a slot is free.
+
+Lemma D's count makes both unnecessary. Use the notation of §29: r, W = J ∪ B_r, T₀, π_x = {b_x, c_x} ∩ J, and
+Q = R_q ∩ J.
+
+**Theorem S⁺.** Let P be a q-first state with ω ≥ 1 in which q holds a_q. Suppose:
+- (i) B_r ∩ R_q = ∅;
+- (ii) T₀ ≠ ∅;
+- (iii) some 3-good x ∈ E_r, x ≠ q, and some g ∈ π_x satisfy v_q(Q ∖ {g}) ≤ v_q(a_q).
+
+Then demˢ(r) ≤ S − cap(r), so owner r is valid by Theorem A₄ˢ(r).
+
+*Proof.* Take the assignment in the proof of Lemma D, with two changes:
+- **(a)** q gets no kept-out set of its own (D_q = ∅);
+- **(b)** x's kept-out good is g.
+
+If x ∈ T, x leaves F′ and g goes into x's own slot. If x is frozen, g takes the slot Lemma D gave x: τ(x), or t′
+when x = k\* is not in the bad case. If x = k\* in the bad case, g takes the slot of a terminal t₀ ∈ T₀, which (a)
+leaves unused. If β = 1 and x ≠ k\*, k\*'s good takes t₀ instead.
+
+Every good of D then has its own slot, so |F′| + |D| ≤ S − cap(r). The pair is admissible:
+- **q:** by (i), R_q ∩ (W ∖ D) ⊆ Q ∖ {g}, which is worth at most v_q(a_q) by (iii). So q is not threatened by
+  W ∖ D.
+- **x:** R_x ∩ (W ∖ D) ⊆ π_x ∖ {g} holds at most one good, worth less than a_x (Lemma E(i)).
+- **Everyone else:** as in Lemma D. ∎
+
+**Corollary S⁺ (class F2).** In a q-first run with q frozen and exposed and no need chain to r, suppose |Q| = 3, some
+O ⊆ Q is worth more than a_q, and for some 3-good x holding its top, {b_x, c_x} lies inside every such O. Then owner r
+is valid.
+
+*Proof.* Check the hypotheses of Theorem S⁺:
+- **(i):** |Q| = 3 gives R_q = {a_q} ∪ Q. Y_r is neither q's pick nor junk, so B_r ∩ R_q = ∅.
+- **(ii):** q's need chains end at terminals of block 0 other than r (A4), so T₀ ≠ ∅.
+- **(iii) with g = b_x:** Q ∖ {b_x} does not contain {b_x, c_x}, so it is worth at most a_q. x ∈ E_r, because
+  W ⊇ Q contains b_x, c_x and a third good, and x is balanced (b_x + c_x > a_x). ∎
+
+Theorem S⁺ contains Corollary S: there E_r = {q, x}, and S − cap(r) ≥ 1 is no longer needed, since T₀ ≠ ∅ supplies the
+slot.
+
+**Checked** (`k4/one4_shared_plus.py`; logs `results/k4_one4_shared_plus_n3.log`, `results/k4_one4_shared_plus_n4.log`,
+`results/k4_one4_shared_plus_n5.log`). On every uncovered q-first run at n ≤ 5:
+- the hypotheses of Theorem S⁺ hold in 10,734 runs at n = 5. In each, A₄ˢ(r) certifies owner r, and raw_efx0 confirms
+  the completion;
+- the hypotheses of Corollary S⁺ hold in 756 runs, which include **all 588 runs of class F2**. In each, the hypotheses
+  of Theorem S⁺ hold;
+- there are 0 violations. At n ≤ 4 no run has a valid O with (s2) failing at |Q| = 3, so the counts are 0.
+
+**The case split after §31, for an uncovered q-first run.**
+1. **Some O ⊆ Q is worth more than a_q.**
+   - **(s2) holds:** B₄ʷ-end (§20).
+   - **(s2) fails and |Q| = 3:** if one leader's pair lies inside every valid O, Corollary S⁺ applies. Otherwise, a
+     two-good valid O at ω = 1 gives Corollary P.
+   - **(s2) fails and |Q| = 2:** Q = {b_x, c_x} is the only valid O. At ω = 1, Corollary P applies.
+   - **Open:**
+     - ω ≥ 2 with |Q| = 2 (444 n = 5 runs; there x = r and Y_r ∈ R_q, and the fallback holds per run);
+     - showing that when (s2) fails, a single leader's pair lies inside every valid O (true on all data).
+2. **No O ⊆ Q is worth more than a_q:** Lemma F. **Open:** deriving (F-b), (F-c) and (F-d).
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the
@@ -1984,6 +2046,9 @@ for the n = 4 runs with only a key step.
    rest go through the two-junk fallback, §21). So every q-first run at n ≤ 4 is covered by proved statements, each
    checked per run. Next: prove "(s2) or fallback" in general, handle the n = 5 runs covered by neither (192 of 25,216
    sampled), then (Q-Tb).
+   **§31:** Theorem S⁺ (one good protects q and any exposed leader; no condition on the rest, T₀ supplies the slot)
+   and Corollary S⁺, which derives all of class F2 from the structure. Open: |Q| = 2 at ω ≥ 2, the unique pair, and
+   Lemma F's hypotheses.
    **§30:** Lemma P (a two-good rotation of q lowers ω) and Corollary P (at ω = 1, B₄ʷ-end applies through the
    fallback whenever a two-good valid O exists); with Lemma D, |T₀| = 1 is explained. Open in the case split: (s2)
    failing at ω ≥ 2, and the hypotheses of Lemma F and Corollary S.
