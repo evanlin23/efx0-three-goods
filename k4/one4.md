@@ -2367,6 +2367,32 @@ with (H-a), that is, with no valid O ⊆ J:
 replaces the exposure and slot conditions of Lemma F by validity and slot preservation of the fall, and covers 79% of
 the branch at n = 5.
 
+## 37. The branch "no valid O ⊆ J": its structure, and a failed alternative (2026-11-30; evidence and one remark)
+
+**Remark (proved).** In an uncovered q-first run where no O ⊆ R_q ∩ J is worth more than a_q, **Y_r ∈ R_q**. q is
+exposed w.r.t. W_r = J ∪ B_r, and if B_r ∩ R_q = ∅, then R_q ∩ W_r = R_q ∩ J is worth at most a_q, so q would not be
+threatened.
+
+**Structure on the data** (all 928 lazy representatives at n = 5 and all 91 runs of the n = 6 sample, `k4/one4_fall_gen.py`
+together with a scratch tally of the features). Every run has Y_r ∈ R_q and r needy, and falls in one of two
+subclasses:
+
+| subclass | R_q | β | covered by | n = 5 | n = 6 |
+|---|---|---|---|---|---|
+| B1 | a_q, Y_r, Y_{t₀}, one junk good (\|Q\| = 1) | 1 | Lemma F′ / B₄ʷ-end through B_{t₀} | 576 / 144 | 63 / 14 |
+| B2 | a_q, Y_r, two junk goods (\|Q\| = 2), Y_{t₀} ∉ R_q | 0 | Lemma F′ / Lemma F | 156 / 52 | 13 / 1 |
+
+In B1, the rotation of q (B₄ʷ-end) uses t₀'s pick in its base O. That is the only place in the case split where O
+needs B_t.
+
+**A failed alternative** (`attempts/k4-one4-owner-t0-novalid.md`). Making t₀ the owner in B2 fails. Releasing t₀'s
+pick exposes frozen agents of q's block whose pair contains it, and they need more kept-out goods than the slots that
+become free. So the fall of k is the right move for B2.
+
+**Open in this branch:**
+- deriving the hypotheses of Lemma F′ (a suitable k, validity, no new freeze);
+- for B1, deriving (b′) of the rotation through B_{t₀} when Lemma F′'s (H-d) fails.
+
 ## Next steps (proof, kill rule 3 bursts per sub-idea)
 
 Done so far: Ω⁺, Ψ⁺ (§2) and Ψᵘ (§4) from the smallest residual runs; re-rooting (§5) and first insertions (§6) for the

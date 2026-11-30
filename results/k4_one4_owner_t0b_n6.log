@@ -1,0 +1,7 @@
+$ python3 k4/one4_owner_t0b.py --n6
+  runs of the branch with no valid O ⊆ J, by Lemma T′ verdict: {'T′-b fails': 14, 'T′-a fails': 77}
+  violations (hypotheses hold, owner t0 not certified): 0
+
+real	0m0.895s
+user	0m0.819s
+sys	0m0.069s
