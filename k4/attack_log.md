@@ -1591,3 +1591,8 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   needs more kept-out goods than its block has terminals besides r, or (U2) LB⁺'s bad case. 0 violations at n ≤ 5,
   and there #T₀ = 1 and ρ(q) ≤ 2 always. The repairs line up: (U1) rotate q (B₄ʷ-end) or the fall of k (Lemma F);
   (U2) a shared good (A₄ˢ / Corollary S) or rotate q.
+- 23:41 UTC: Lemma P and Corollary P (`k4/one4.md` §30; ledger K4.ONE4.LEMMAP, PROVED, written proof, not yet
+  refereed). Rotating q with a two-good base along a chain whose end stays a terminal lowers ω by at least one. So at
+  ω = 1, B₄ʷ-end applies through the fallback whenever a two-good valid O exists. 0 violations on 270,658 (chain, O)
+  pairs at n = 5. With Lemma D this explains #T₀ = 1. The case split now has proved repairs everywhere except (s2)
+  failing at ω ≥ 2 (444 n = 5 runs) and the hypotheses of Lemma F and Corollary S.

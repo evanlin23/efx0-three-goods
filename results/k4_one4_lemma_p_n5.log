@@ -1,0 +1,10 @@
+$ python3 k4/one4_lemma_p.py results/k4_certs_5_n4_1.json.gz
+  (chain, O) pairs and runs checked:
+    beta = 0, rho <= 2: #T0 = 1 92636
+    omega = 1, valid O: fallback applies 177602
+    omega' <= omega - 1 270658
+  runs with a violation: 0
+
+real	1m28.030s
+user	5m24.616s
+sys	0m11.428s
