@@ -1596,6 +1596,9 @@ Proposition H, OC₁ at every k would imply three-agent EFX₀, which is CGM-har
   ω = 1, B₄ʷ-end applies through the fallback whenever a two-good valid O exists. 0 violations on 270,658 (chain, O)
   pairs at n = 5. With Lemma D this explains #T₀ = 1. The case split now has proved repairs everywhere except (s2)
   failing at ω ≥ 2 (444 n = 5 runs) and the hypotheses of Lemma F and Corollary S.
+
+### 2026-11-30
+
 - 00:43 UTC: Theorem S⁺ and Corollary S⁺ (`k4/one4.md` §31; ledger K4.ONE4.SPLUS, PROVED, written proof, not yet
   refereed). If one kept-out good protects both q and any exposed leader, owner r is valid with no condition on the
   other exposed agents, because Lemma D's count leaves block 0's terminal free. All of class F2 follows from the
