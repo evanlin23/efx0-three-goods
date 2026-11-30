@@ -1,0 +1,229 @@
+$ python3 k4/one4_n6_sample.py --profiles=2500 --jobs=3
+seed 20261130; cores of results/k4_certs_6_n4_1.json.gz with one 4-good agent: 26866, sampled 26866; profiles per core 2500 (distinct, uniform over the product of check4.core_domains); 3 workers
+c4check: k4_c4check_bin_dd81986864630b2b -X -Y -P2 -u2 -i20 -o0 -r1 -w0 -c0 -f3 -Z3 -K<K> -KL100000 -Q (one4_qfirst.runs); stage 1 -K2 on every profile, stage 2 K = 1..5 on the profiles with fails > 0; every core with idx % 97 == 0 also runs stage 2 on all its profiles
+
+SAMPLE: 26866 cores, 67165000 profiles; profiles with an uncovered q-first run (fails > 0): 9397 (1 in 7147); cores with one: 3579
+  by m: (m, cores, cores with a hit, uncovered runs): (4, 6, 0, 0), (5, 119, 0, 0), (6, 1067, 0, 0), (7, 4204, 0, 0), (8, 8036, 0, 0), (9, 8052, 1489, 3564), (10, 4219, 1458, 4563), (11, 1067, 560, 2354), (12, 95, 71, 629), (13, 1, 1, 24)
+  uncovered runs per hit core (20 = 20 or more): 1: 1415, 2: 801, 3: 435, 4: 299, 5: 148, 6: 145, 7: 68, 8: 66, 9: 35, 10: 36, 11: 25, 12: 19, 13: 12, 14: 11, 15: 5, 16: 6, 17: 1, 18: 9, 19: 3, 20: 40
+  distinct uncovered q-first runs (KCASE lines, deduplicated as in one4_qfirst.runs): 11134
+c4check consistency: -X violation counters (*VIOL*) summed over all profiles: 0; stderr lines of other kinds: 0; KNEW lines: 0
+  stage 1: cores where fails != (omega >= 1) - proved_with_Aplus_any_owner, or C4Y non-proved - fails != proved_ext - proved: 0;  stage 2: profiles with more raw KCASE lines than fails, or than C4Y runs of the class: 0
+  failing q-first runs (raw, before deduplication) in classes no -K prints (fails - raw KCASE lines): 0
+  validation (stage 2 on every profile of 282 cores, 705000 profiles): KCASE lines 156, outside stage-1 profiles 0, KNEW 0
+
+uncovered q-first runs analysed: 11134
+  runs by class (one4_qfirst.runs class, q first):
+    ('q frozen, no chain to r', 'q first') 11134
+  omega:
+    1 6305
+    2 4012
+    3 779
+    4 38
+
+FACT 1. B4w-end (b′) or a fall with owner k (one4_fall.job):
+  (B4w-end, fall) per run:
+    ("B4w-end (b')", 'fall fails') 831
+    ("B4w-end (b')", 'fall, other owner') 1272
+    ("B4w-end (b')", 'fall, owner k') 8651
+    ("B4w-end (b')", 'no fall') 264
+    ('-', 'fall, owner k') 116
+  covered by B4w-end or the fall with owner k: 11134 of 11134;  by B4w-end or some fall: 11134
+  FACT 1 FAILURES: 0
+
+FACT 2. Lemma D (one4_deficit.deficit):
+  (rho(q), #T0, beta, deficit, bound) per run (rho 99 = inf):
+    (1, 1, 1, -1, 1) 13
+    (1, 1, 1, 0, 1) 2399
+    (1, 1, 1, 1, 1) 930
+    (2, 1, 0, -1, 1) 410
+    (2, 1, 0, -2, 1) 24
+    (2, 1, 0, 0, 1) 1735
+    (2, 1, 0, 1, 1) 4094
+    (2, 1, 1, 0, 2) 508
+    (2, 1, 1, 1, 2) 721
+    (2, 1, 1, 2, 2) 76
+    (2, 2, 1, 0, 1) 219
+    (2, 2, 1, 1, 1) 5
+  deficit <= bound: 11134 of 11134;  VIOLATIONS: 0
+  #T0 = 1: 10910;  rho(q) <= 2: 11134;  deficit <= 2: 11134;  all three: 10910  (of 11134)
+
+FACT 3. The case split (B4w-end (s2) | Corollary P | Corollary S+ | Lemma F | two-junk fallback):
+  covering set per run:
+    ('B4w-end (s2)', 'Corollary P') 11
+    ('B4w-end (s2)', 'Corollary P', 'Corollary S+', 'fallback') 871
+    ('B4w-end (s2)', 'Corollary P', 'fallback') 4870
+    ('B4w-end (s2)', 'Corollary S+') 642
+    ('B4w-end (s2)', 'Corollary S+', 'fallback') 259
+    ('B4w-end (s2)', 'fallback') 1976
+    ('B4w-end (s2)',) 1821
+    ('Corollary P', 'Corollary S+', 'fallback') 315
+    ('Corollary P', 'fallback') 133
+    ('Corollary S+', 'fallback') 23
+    ('Corollary S+',) 94
+    ('Lemma F',) 14
+    ('NONE',) 86
+    ('fallback',) 19
+  runs covered by none: 86
+    of these, (s123, Lemma F verdict, B4w-end (b′) count holds, count holds with O ⊆ J):
+    ('no O in J worth more than a_q', 'F-b fails', True, False) 73
+    ('no O in J worth more than a_q', 'F-c fails', True, False) 4
+    ('s1 True s2 False s3 True', 'F-a fails', False, False) 9
+  covered by none of the five nor by B4w-end (b′) (count form, O ⊆ R_q ∩ (J ∪ B_t)): 9
+  runs covered only by the fallback, at omega >= 2: 19 (omega = 1: 0)
+  (s1, s2, s3) of one4_b4w_end_s123 x fallback:
+    ('no O in J worth more than a_q', 'fallback fails') 91
+    ('s1 False s2 True s3 True', 'fallback fails') 17
+    ('s1 True s2 False s3 True', 'fallback fails') 103
+    ('s1 True s2 False s3 True', 'fallback holds') 490
+    ('s1 True s2 True s3 True', 'fallback fails') 2457
+    ('s1 True s2 True s3 True', 'fallback holds') 7976
+  (class of §25, Lemma F verdict):
+    ("B4w-end (b')", 'F-a fails') 10941
+    ("B4w-end (b')", 'F-b fails') 73
+    ("B4w-end (b')", 'F-c fails') 4
+    ('F1', 'holds') 14
+    ('F2', 'F-a fails') 102
+  (class of §25, Lemma S verdict):
+    ("B4w-end (b')", 'S1 fails') 1624
+    ("B4w-end (b')", 'S2 fails') 4427
+    ("B4w-end (b')", 'S3 fails') 2937
+    ("B4w-end (b')", 'holds') 2030
+    ('F1', 'S1 fails') 14
+    ('F2', 'S1 fails') 9
+    ('F2', 'holds') 93
+  Corollary S+ hypotheses hold: 2204;  F2 structure: 90;  class F2 (Lemma S holds, no B4w-end): 93
+  Corollary P (omega = 1, two-good valid O): 6200, of which #T0 != 1: 149
+
+FACT 4. (s2) fails and some O ⊆ Q = R_q ∩ J beats a_q: exactly one exposed 3-good leader x has {b_x, c_x} ⊆ Q
+  runs with (s2) failing and a valid O: 593
+  (#exposed 3-good leaders, #3-good leaders, #exposed agents of any kind) with the pair in Q:
+    (1, 1, 1) 593
+  FACT 4 FAILURES (#exposed 3-good leaders != 1): 0
+  the §30 table: (beta, |Q|, Y_r ∈ R_q, omega, two-good valid O, the leader is r) -> covering set:
+    (0, 2, True, 1, True, False, ('Corollary P', 'fallback')) 4
+    (0, 2, True, 1, True, True, ('Corollary P', 'fallback')) 83
+    (0, 2, True, 2, True, True, ('fallback',)) 16
+    (0, 2, True, 3, True, True, ('fallback',)) 2
+    (1, 2, False, 1, True, False, ('Corollary P', 'Corollary S+', 'fallback')) 299
+    (1, 2, False, 2, True, False, ('Corollary S+', 'fallback')) 17
+    (1, 2, False, 2, True, False, ('Corollary S+',)) 26
+    (1, 2, True, 1, True, False, ('Corollary P', 'fallback')) 46
+    (1, 2, True, 2, True, False, ('fallback',)) 1
+    (1, 2, True, 2, True, False, ()) 9
+    (1, 3, False, 1, False, False, ('Corollary S+',)) 33
+    (1, 3, False, 1, True, False, ('Corollary P', 'Corollary S+', 'fallback')) 16
+    (1, 3, False, 2, False, False, ('Corollary S+',)) 22
+    (1, 3, False, 2, True, False, ('Corollary S+', 'fallback')) 6
+    (1, 3, False, 2, True, False, ('Corollary S+',)) 6
+    (1, 3, False, 3, False, False, ('Corollary S+',)) 6
+    (1, 3, False, 3, True, False, ('Corollary S+',)) 1
+
+PROOF-FAILURE CHECKS (raw_efx0 confirmations and identities in the scripts):
+  one4_fall.falls raised PROOF FAILS: 0
+  one4_a4s: certified owner, completion not EFX0: 0
+  one4_fall_f1.lemma_f PROOF/ACCOUNTING FAILS: 0
+  one4_shared.lemma_s PROOF FAILS: 0
+  one4_lemma_p omega' > omega - 1: 0
+  one4_lemma_p FALLBACK VIOLATION: 0
+  one4_shared_plus violations: 25
+  exceptions raised by a check: 0
+  Lemma F holds (raw_efx0 confirmed): 14;  falls with a certified owner: 10039 runs
+
+FAILURES AND NEW STRUCTURE (FACT 5: against the n <= 5 baseline), with the smallest KCASE line of each:
+  [FAIL] fact 3: covered by none of (s2), Corollary P, Corollary S+, Lemma F, fallback (all kinds): 86 run(s)
+      smallest: KCASE n=6 m=9 sets=[[0,2,4,5],[1,3,8],[2,4,8],[3,6,7],[5,7,8],[6,7,8]] vals=[[6,5,8,4],[3,2,4],[3,4,2],[2,4,3],[2,3,4],[4,2,3]] order=0 2 1 5 3 4  picks=4,8,2,7,5,6 blocks=0,1,0,1,1,1 upg= frozen=0 1 3 5  J=b w=1
+  [FAIL] fact 3: covered by none of the five, nor by B4w-end (b′): 9 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,3,8],[1,4,9],[2,5,9],[3,6,7,8],[4,6,7],[5,8,9]] vals=[[3,4,2],[2,4,3],[2,4,3],[8,4,5,6],[4,3,2],[3,2,4]] order=3 0 4 1 2 5  picks=0,9,5,3,4,8 blocks=0,1,1,0,1,1 upg= frozen=1 2 3 4  J=c6 w=2
+  [NEW] #T0 = 2: 224 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,2,3,4],[1,3,9],[2,7,8],[4,7,8],[5,6,9],[5,6,9]] vals=[[5,3,6,7],[3,2,4],[3,4,2],[4,2,3],[3,2,4],[3,2,4]] order=0 3 2 1 4 5  picks=4,9,7,8,5,6 blocks=0,1,0,0,1,1 upg= frozen=0 1 4  J=f w=1
+  [NEW] Corollary P used with #T0 != 1: 149 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,2,3,4],[1,3,9],[2,7,8],[4,7,8],[5,6,9],[5,6,9]] vals=[[5,3,6,7],[3,2,4],[3,4,2],[4,2,3],[3,2,4],[3,2,4]] order=0 3 2 1 4 5  picks=4,9,7,8,5,6 blocks=0,1,0,0,1,1 upg= frozen=0 1 4  J=f w=1
+  [NEW] cover ('B4w-end (s2)', 'Corollary P') not seen at n <= 5: 11 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,2,3,8],[1,3,9],[4,6,8],[4,6,8],[5,7,9],[5,7,9]] vals=[[5,6,4,8],[3,2,4],[2,3,4],[3,2,4],[3,2,4],[4,2,3]] order=0 2 3 1 5 4  picks=8,9,6,4,7,5 blocks=0,1,0,0,1,1 upg= frozen=0 1 5  J=f w=1
+  [NEW] cover ('B4w-end (s2)', 'Corollary S+', 'fallback') not seen at n <= 5: 259 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,2,3,8],[1,3,9],[4,6,8],[4,6,8],[5,7,9],[5,7,9]] vals=[[1,6,4,8],[3,2,4],[4,2,3],[3,2,4],[4,2,3],[4,2,3]] order=0 2 3 1 4 5  picks=8,9,4,6,5,7 blocks=0,1,0,0,1,1 upg= frozen=0 1 2 4  J=f w=2
+  [NEW] cover ('Corollary S+', 'fallback') not seen at n <= 5: 23 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,3,4,8],[1,7,8],[2,7,8],[3,4,9],[5,6,9],[5,6,9]] vals=[[1,6,4,8],[2,3,4],[2,4,3],[3,2,4],[4,2,3],[3,2,4]] order=0 2 1 3 4 5  picks=8,1,7,9,5,6 blocks=0,0,0,1,1,1 upg= frozen=0 2 3 4  J=1d w=2
+  [NEW] deficit (1, 1, 1, -1, 1) not seen at n <= 5: 13 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,4,6,7],[1,6,8],[2,8,9],[3,8,9],[4,5,7],[5,7,9]] vals=[[4,5,8,6],[3,4,2],[2,4,3],[2,3,4],[4,3,2],[3,2,4]] order=0 1 4 5 2 3  picks=6,1,8,3,4,9 blocks=0,0,2,2,1,2 upg= frozen=0 2 5  J=a5 w=1
+  [NEW] deficit (2, 1, 0, -2, 1) not seen at n <= 5: 24 run(s)
+      smallest: KCASE n=6 m=12 sets=[[0,6,7],[1,6,10,11],[2,7,11],[3,8,9],[4,8,10],[5,9,11]] vals=[[3,4,2],[6,8,5,4],[3,4,2],[4,2,3],[4,2,3],[4,2,3]] order=1 0 2 4 5 3  picks=0,6,7,3,4,5 blocks=0,0,1,4,2,3 upg= frozen=1  J=f06 w=1
+  [NEW] deficit (2, 2, 1, 0, 1) not seen at n <= 5: 219 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,2,3,4],[1,3,9],[2,7,8],[4,7,8],[5,6,9],[5,6,9]] vals=[[5,3,6,7],[3,2,4],[3,4,2],[4,2,3],[3,2,4],[3,2,4]] order=0 3 2 1 4 5  picks=4,9,7,8,5,6 blocks=0,1,0,0,1,1 upg= frozen=0 1 4  J=f w=1
+  [NEW] deficit (2, 2, 1, 1, 1) not seen at n <= 5: 5 run(s)
+      smallest: KCASE n=6 m=11 sets=[[0,2,6,9],[1,7,9],[3,7,10],[4,8,9],[5,8,10],[6,8,10]] vals=[[5,6,4,8],[4,3,2],[3,2,4],[3,2,4],[2,3,4],[2,4,3]] order=0 1 3 2 5 4  picks=9,1,10,4,5,8 blocks=0,0,1,0,1,1 upg= frozen=0 2 5  J=cd w=2
+  [NEW] lemma F ("B4w-end (b')", 'F-c fails') not seen at n <= 5: 4 run(s)
+      smallest: KCASE n=6 m=9 sets=[[0,2,4,8],[1,3,7],[2,4,8],[3,6,7],[5,6,8],[5,7,8]] vals=[[5,7,3,6],[2,3,4],[4,3,2],[3,4,2],[3,4,2],[3,4,2]] order=0 2 1 3 4 5  picks=2,7,4,6,5,8 blocks=0,1,0,1,1,1 upg= frozen=0 1 3 4  J=b w=1
+  [NEW] s123 s1 False s2 True s3 True not seen at n <= 5: 17 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,2,3,8],[1,3,9],[4,6,8],[4,6,8],[5,7,9],[5,7,9]] vals=[[5,6,4,8],[3,2,4],[2,3,4],[3,2,4],[3,2,4],[4,2,3]] order=0 2 3 1 5 4  picks=8,9,6,4,7,5 blocks=0,1,0,0,1,1 upg= frozen=0 1 5  J=f w=1
+  [NEW] s2 table (0, 2, True, 1, True, False) not seen at n <= 5: 4 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,4,8],[1,6,9],[2,6,9],[3,7,8],[4,5,7],[5,7,8,9]] vals=[[3,4,2],[3,4,2],[2,4,3],[2,3,4],[4,2,3],[5,3,6,7]] order=5 1 2 4 0 3  picks=0,6,2,8,4,9 blocks=1,0,0,2,1,0 upg= frozen=1 4 5  J=aa w=1
+  [NEW] s2 table (0, 2, True, 3, True, True) not seen at n <= 5: 2 run(s)
+      smallest: KCASE n=6 m=11 sets=[[0,4,10],[1,8,9],[2,8,10],[3,9,10],[4,5,6,7],[5,6,7]] vals=[[2,4,3],[2,3,4],[2,3,4],[2,4,3],[7,3,5,6],[3,4,2]] order=4 0 3 1 2 5  picks=10,8,2,9,4,6 blocks=0,0,0,0,0,1 upg= frozen=0 1 3 4  J=ab w=3
+  [NEW] s2 table (1, 2, False, 2, True, False) not seen at n <= 5: 43 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,3,5],[1,4,9],[2,8,9],[3,6,7,8],[4,6,7],[5,8,9]] vals=[[3,4,2],[2,4,3],[2,4,3],[8,6,4,1],[4,3,2],[2,3,4]] order=3 0 4 1 2 5  picks=0,9,8,3,4,5 blocks=0,1,1,0,1,1 upg= frozen=1 2 3 4  J=c6 w=2
+  [NEW] s2 table (1, 2, True, 2, True, False) not seen at n <= 5: 10 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,3,8],[1,4,9],[2,5,9],[3,6,7,8],[4,6,7],[5,8,9]] vals=[[3,4,2],[2,4,3],[2,4,3],[8,4,5,6],[4,3,2],[3,2,4]] order=3 0 4 1 2 5  picks=0,9,5,3,4,8 blocks=0,1,1,0,1,1 upg= frozen=1 2 3 4  J=c6 w=2
+  [NEW] s2 table (1, 3, False, 3, False, False) not seen at n <= 5: 6 run(s)
+      smallest: KCASE n=6 m=11 sets=[[0,4,8],[1,5,10],[2,6,10],[3,7,8,9],[4,5,6],[7,9,10]] vals=[[3,2,4],[2,4,3],[2,3,4],[4,3,8,2],[2,4,3],[3,2,4]] order=3 0 5 1 2 4  picks=0,5,6,8,4,10 blocks=0,1,1,0,1,1 upg= frozen=1 2 3 5  J=28e w=3
+  [NEW] s2 table (1, 3, False, 3, True, False) not seen at n <= 5: 1 run(s)
+      smallest: KCASE n=6 m=11 sets=[[0,5,6,9],[1,7,9],[2,7,9],[3,8,10],[4,8,10],[5,6,10]] vals=[[1,4,6,8],[2,4,3],[2,3,4],[2,4,3],[2,4,3],[2,3,4]] order=0 1 2 5 3 4  picks=9,7,2,8,4,10 blocks=0,0,0,1,1,1 upg= frozen=0 1 3 5  J=6b w=3
+  [NEW] uncovered ('no O in J worth more than a_q', 'F-c fails', True, False) not seen at n <= 5: 4 run(s)
+      smallest: KCASE n=6 m=9 sets=[[0,2,4,8],[1,3,7],[2,4,8],[3,6,7],[5,6,8],[5,7,8]] vals=[[5,7,3,6],[2,3,4],[4,3,2],[3,4,2],[3,4,2],[3,4,2]] order=0 2 1 3 4 5  picks=2,7,4,6,5,8 blocks=0,1,0,1,1,1 upg= frozen=0 1 3 4  J=b w=1
+  [NEW] uncovered ('s1 True s2 False s3 True', 'F-a fails', False, False) not seen at n <= 5: 9 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,3,8],[1,4,9],[2,5,9],[3,6,7,8],[4,6,7],[5,8,9]] vals=[[3,4,2],[2,4,3],[2,4,3],[8,4,5,6],[4,3,2],[3,2,4]] order=3 0 4 1 2 5  picks=0,9,5,3,4,8 blocks=0,1,1,0,1,1 upg= frozen=1 2 3 4  J=c6 w=2
+  [PROOF] one4_shared_plus: class F2 run without the F2 structure: 25 run(s)
+      smallest: KCASE n=6 m=10 sets=[[0,3,5],[1,4,9],[2,8,9],[3,6,7,8],[4,6,7],[5,8,9]] vals=[[3,4,2],[2,4,3],[2,4,3],[8,6,4,1],[4,3,2],[2,3,4]] order=3 0 4 1 2 5  picks=0,9,8,3,4,5 blocks=0,1,1,0,1,1 upg= frozen=1 2 3 4  J=c6 w=2
+
+time 1680s (c4check and checks, 3 workers)
+
+================================================================ breakdowns of the flagged classes
+$ python3 k4/one4_n6_sample.py --reanalyse=results/k4_one4_n6_sample_inputs.json.gz --jobs=3
+re-analysed 11134 saved KCASE lines (26866 cores, 67165000 profiles in k4_one4_n6_sample_inputs.json.gz; every saved line is of class "q frozen, no chain to r", as the run found)
+(a) runs meeting the Corollary P test (omega = 1, two-good valid O) with #T0 != 1 (Corollary P needs #T0 = 1): 149; their covering sets without Corollary P: {('B4w-end (s2)', 'fallback'): 138, ('B4w-end (s2)',): 11}
+(b) runs with #T0 != 1: 224; (rho(q), beta, deficit, omega): {(2, 1, 0, 2): 67, (2, 1, 0, 3): 3, (2, 1, 0, 1): 149, (2, 1, 1, 2): 5}; covered without Corollary P: 224
+(c) runs where (s1') fails (s123 'B4w-end (s2)' is then not the count lemma of §20): 17; #T0 = 2 in 17; B4w-end (b') count holds 17 (with O ⊆ J 17); fall with owner k 17
+(d) runs with (s1), (s2), (s3) all true: 10433; of these B4w-end (b') count fails: 0
+(e) runs covered by none of the five: 86; (B4w-end (b'), fall with owner k, |Q|, omega, Lemma F): {(True, True, 1, 2, 'F-b fails'): 12, (True, False, 1, 2, 'F-b fails'): 1, (False, True, 2, 2, 'F-a fails'): 9, (True, True, 1, 1, 'F-b fails'): 58, (True, True, 1, 1, 'F-c fails'): 4, (True, False, 1, 1, 'F-b fails'): 2}
+    of these without B4w-end (b'): 9 runs, 9 profiles, 5 cores; (beta, |Q|, Y_r in R_q, omega, leader is r, deficit tuple, Lemma S): {(1, 2, True, 2, False, (2, 1, 1, 1, 2), 'S1 fails'): 4, (1, 2, True, 2, False, (1, 1, 1, 0, 1), 'S1 fails'): 5}
+    smallest: KCASE n=6 m=10 sets=[[0,3,8],[1,4,9],[2,5,9],[3,6,7,8],[4,6,7],[5,8,9]] vals=[[3,4,2],[2,4,3],[2,4,3],[8,4,5,6],[4,3,2],[3,2,4]] order=3 0 4 1 2 5  picks=0,9,5,3,4,8 blocks=0,1,1,0,1,1 upg= frozen=1 2 3 4  J=c6 w=2
+(f) class F2 runs (Lemma S holds, no B4w-end) without the F2 structure of §31 (|Q| = 3, one pair in every valid O): 25; (|Q|, omega, beta, S+ hypotheses, Lemma S, covering set): {(2, 2, 1, True, 'holds', ('Corollary S+',)): 25}
+(g) runs covered only by the fallback at omega >= 2: 19; (beta, |Q|, omega, leader is r): {(0, 2, 3, True): 2, (0, 2, 2, True): 16, (1, 2, 2, False): 1}
+    smallest at omega = 3: KCASE n=6 m=11 sets=[[0,4,10],[1,8,9],[2,8,10],[3,9,10],[4,5,6,7],[5,6,7]] vals=[[2,4,3],[2,3,4],[2,3,4],[2,4,3],[7,3,5,6],[3,4,2]] order=4 0 3 1 2 5  picks=10,8,2,9,4,6 blocks=0,0,0,0,0,1 upg= frozen=0 1 3 4  J=ab w=3
+    smallest with beta = 1: KCASE n=6 m=10 sets=[[0,6,9],[1,7,8],[2,7,8],[3,4,5,8],[3,4,9],[5,6,9]] vals=[[3,4,2],[2,4,3],[2,3,4],[4,6,5,8],[2,3,4],[2,4,3]] order=3 1 2 4 0 5  picks=6,7,2,8,9,5 blocks=1,0,0,0,1,1 upg= frozen=0 1 3 4  J=1b w=2
+(h) (s2) fails with a valid O, beta = 0, and the leader whose pair lies in Q is not r (always r at n <= 5): 4
+    smallest: KCASE n=6 m=10 sets=[[0,4,8],[1,6,9],[2,6,9],[3,7,8],[4,5,7],[5,7,8,9]] vals=[[3,4,2],[3,4,2],[2,4,3],[2,3,4],[4,2,3],[5,3,6,7]] order=5 1 2 4 0 3  picks=0,6,2,8,4,9 blocks=1,0,0,2,1,0 upg= frozen=1 4 5  J=aa w=1
+
+================================================================ the n <= 5 baseline (same checks, exhaustive: --full)
+$ python3 k4/one4_n6_sample.py --full=results/k4_certs_3.json.gz
+  uncovered q-first runs analysed: 120
+    FACT 1 FAILURES: 0
+    deficit <= bound: 120 of 120;  VIOLATIONS: 0
+    #T0 = 1: 120;  rho(q) <= 2: 120;  deficit <= 2: 120;  all three: 120  (of 120)
+    runs covered by none: 0
+    runs covered only by the fallback, at omega >= 2: 0 (omega = 1: 0)
+    runs with (s2) failing and a valid O: 0
+    FACT 4 FAILURES (#exposed 3-good leaders != 1): 0
+$ python3 k4/one4_n6_sample.py --full=results/k4_certs_4_n4_1.json.gz
+  uncovered q-first runs analysed: 4368
+    FACT 1 FAILURES: 0
+    deficit <= bound: 4368 of 4368;  VIOLATIONS: 0
+    #T0 = 1: 4368;  rho(q) <= 2: 4368;  deficit <= 2: 4368;  all three: 4368  (of 4368)
+    runs covered by none: 0
+    runs covered only by the fallback, at omega >= 2: 0 (omega = 1: 0)
+    runs with (s2) failing and a valid O: 264
+    FACT 4 FAILURES (#exposed 3-good leaders != 1): 0
+$ python3 k4/one4_n6_sample.py --full=results/k4_certs_5_n4_1.json.gz
+  uncovered q-first runs analysed: 116526
+    FACT 1 FAILURES: 0
+    deficit <= bound: 116526 of 116526;  VIOLATIONS: 0
+    #T0 = 1: 116526;  rho(q) <= 2: 116526;  deficit <= 2: 116526;  all three: 116526  (of 116526)
+    runs covered by none: 720
+    runs covered only by the fallback, at omega >= 2: 444 (omega = 1: 0)
+    runs with (s2) failing and a valid O: 6210
+    FACT 4 FAILURES (#exposed 3-good leaders != 1): 0
+  at n = 5 the 720 runs covered by none of the five are all ('no O in J worth more than a_q', 'F-b fails', B4w-end (b') holds, not with O ⊆ J);
+  the tallies equal those of results/k4_one4_{fall,deficit,fall_f1}_n{3,4,5}.log, k4_one4_{b4w_end_s123,b4w_end_fallback}_n{3,4}.log,
+  k4_one4_shared_n5.log and k4_one4_shared_plus_n5.log (S+ 10,734, F2 structure 756, class F2 588), and the §30 table of k4/one4.md
+  (2,772 / 444 / 1,908 + 330 / 168 / 588); the proof-failure checks give 0 at n = 3, 4, 5;
+  every n = 6 '[NEW]' flag above is a key the --full runs did not see at n = 3, 4 or 5.

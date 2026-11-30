@@ -1,0 +1,12 @@
+$ python3 k4/one4_owner_t0.py results/k4_certs_5_n4_1.json.gz
+  uncovered q-first runs: 116526
+  (class, Lemma T hypotheses): runs
+    ('444 class', 'holds') 444
+    ('other', 'T-a fails') 66570
+    ('other', 'T-b fails') 37512
+    ('other', 'holds') 12000
+  hypotheses hold but owner t0 not certified by A4s(t0) (violations): 0
+
+real	4m51.265s
+user	5m1.722s
+sys	0m10.387s

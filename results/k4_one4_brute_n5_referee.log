@@ -1,0 +1,12 @@
+$ python3 brute_n5.py results/k4_certs_5_n4_1.json.gz   # the referee's run (2026-11-30) of the script now in k4/one4_brute.py, same logic, 2 workers
+B4w-end 246268
+brute class q frozen, no chain to r 248476
+brute 248476
+lazy 116526
+('not B4w-end', 'CorS S1 fails', 'LemF holds', 'fall-k True') 416
+('not B4w-end', 'CorS holds', 'LemF F-a fails', 'fall-k True') 1792
+runs covered by none of B4w-end, Corollary S, Lemma F: 0
+
+real	22m44.234s
+user	36m21.126s
+sys	0m34.070s
