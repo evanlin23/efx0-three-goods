@@ -1,0 +1,7 @@
+$ python3 k4/one4_rot_t0.py results/k4_certs_4_n4_1.json.gz
+  uncovered q-first runs by Lemma B verdict: {'B-b fails': 4368}
+  proof failures: 0
+
+real	0m2.270s
+user	0m5.571s
+sys	0m0.584s

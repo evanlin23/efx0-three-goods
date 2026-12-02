@@ -1,0 +1,21 @@
+K4.LS.DEAD: n=4 m=7 values-at-Y=[10, 8, 7, 9] | complete EFX0=15, weak EFX=342 | dominating Y: EFX0=0, weak EFX=4  <- escapes under weak EFX
+tsv1: n=4 m=7 values-at-Y=[10, 6, 8, 7] | complete EFX0=24, weak EFX=360 | dominating Y: EFX0=4, weak EFX=8  <- escapes under weak EFX
+tsv2: n=4 m=7 values-at-Y=[10, 9, 8, 9] | complete EFX0=21, weak EFX=360 | dominating Y: EFX0=4, weak EFX=8  <- escapes under weak EFX
+tsv3: n=4 m=7 values-at-Y=[10, 9, 10, 7] | complete EFX0=18, weak EFX=359 | dominating Y: EFX0=4, weak EFX=9  <- escapes under weak EFX
+tsv4: n=4 m=7 values-at-Y=[10, 6, 8, 9] | complete EFX0=28, weak EFX=390 | dominating Y: EFX0=10, weak EFX=14  <- escapes under weak EFX
+tsv5: n=4 m=7 values-at-Y=[10, 9, 8, 9] | complete EFX0=22, weak EFX=390 | dominating Y: EFX0=10, weak EFX=14  <- escapes under weak EFX
+tsv6: n=4 m=7 values-at-Y=[10, 8, 7, 9] | complete EFX0=15, weak EFX=342 | dominating Y: EFX0=0, weak EFX=4  <- escapes under weak EFX
+tsv7: n=4 m=7 values-at-Y=[7, 10, 8, 7] | complete EFX0=26, weak EFX=359 | dominating Y: EFX0=4, weak EFX=9  <- escapes under weak EFX
+tsv8: n=4 m=7 values-at-Y=[10, 8, 9, 7] | complete EFX0=16, weak EFX=302 | dominating Y: EFX0=0, weak EFX=3  <- escapes under weak EFX
+tsv9: n=4 m=7 values-at-Y=[8, 8, 7, 9] | complete EFX0=23, weak EFX=323 | dominating Y: EFX0=0, weak EFX=4  <- escapes under weak EFX
+tsv10: n=4 m=7 values-at-Y=[7, 10, 7, 7] | complete EFX0=19, weak EFX=323 | dominating Y: EFX0=0, weak EFX=4  <- escapes under weak EFX
+tsv11: n=4 m=7 values-at-Y=[10, 8, 7, 7] | complete EFX0=25, weak EFX=354 | dominating Y: EFX0=3, weak EFX=7  <- escapes under weak EFX
+tsv12: n=4 m=7 values-at-Y=[8, 8, 7, 7] | complete EFX0=28, weak EFX=333 | dominating Y: EFX0=4, weak EFX=8  <- escapes under weak EFX
+tsv13: n=4 m=8 values-at-Y=[8, 6, 8, 9] | complete EFX0=62, weak EFX=1414 | dominating Y: EFX0=16, weak EFX=35  <- escapes under weak EFX
+tsv14: n=4 m=8 values-at-Y=[10, 8, 10, 8] | complete EFX0=43, weak EFX=1164 | dominating Y: EFX0=0, weak EFX=23  <- escapes under weak EFX
+tsv15: n=4 m=8 values-at-Y=[8, 7, 8, 9] | complete EFX0=48, weak EFX=1423 | dominating Y: EFX0=15, weak EFX=31  <- escapes under weak EFX
+tsv16: n=4 m=8 values-at-Y=[8, 9, 10, 6] | complete EFX0=48, weak EFX=1273 | dominating Y: EFX0=0, weak EFX=15  <- escapes under weak EFX
+tsv17: n=4 m=8 values-at-Y=[11, 13, 10, 8] | complete EFX0=73, weak EFX=1491 | dominating Y: EFX0=0, weak EFX=4  <- escapes under weak EFX
+tsv18: n=4 m=8 values-at-Y=[10, 13, 10, 9] | complete EFX0=77, weak EFX=1455 | dominating Y: EFX0=3, weak EFX=8  <- escapes under weak EFX
+tsv19: n=4 m=9 values-at-Y=[8, 10, 7, 7] | complete EFX0=87, weak EFX=5540 | dominating Y: EFX0=0, weak EFX=56  <- escapes under weak EFX
+20 of 20 dead ends are escaped (weakly dominated by a complete weak-EFX allocation)
