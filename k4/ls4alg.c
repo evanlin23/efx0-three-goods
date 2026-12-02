@@ -50,7 +50,12 @@ static unsigned long long rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs <<
 
 static inline long vs(int i, mask S) { long s = 0; S &= R[i]; while (S) { s += V[i][__builtin_ctz(S)]; S &= S - 1; } return s; }
 static inline long threat(int i, mask B) {             /* max over g in B of V_i(B \ g); B nonempty */
+#ifdef WEAK
+    /* weak EFX (Caragiannis et al.): only goods that i values positively may be removed */
+    B &= R[i]; if (!B) return 0;
+#else
     if (B & ~R[i]) return vs(i, B);
+#endif
     long s = 0, mn = LONG_MAX; while (B) { long x = V[i][__builtin_ctz(B)]; s += x; if (x < mn) mn = x; B &= B - 1; }
     return s - mn;
 }

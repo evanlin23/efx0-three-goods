@@ -1,0 +1,20 @@
+tsv1: n=4 m=7 | junk-free partial EFX0 allocations 474, dead ends 0 | junk-free partial weak-EFX allocations 1919, dead ends 0
+tsv2: n=4 m=7 | junk-free partial EFX0 allocations 460, dead ends 0 | junk-free partial weak-EFX allocations 1919, dead ends 0
+tsv3: n=4 m=7 | junk-free partial EFX0 allocations 493, dead ends 0 | junk-free partial weak-EFX allocations 1982, dead ends 0
+tsv4: n=4 m=7 | junk-free partial EFX0 allocations 472, dead ends 0 | junk-free partial weak-EFX allocations 1424, dead ends 0
+tsv5: n=4 m=7 | junk-free partial EFX0 allocations 490, dead ends 0 | junk-free partial weak-EFX allocations 1418, dead ends 0
+tsv6: n=4 m=7 | junk-free partial EFX0 allocations 482, dead ends 1 | junk-free partial weak-EFX allocations 1827, dead ends 0
+tsv7: n=4 m=7 | junk-free partial EFX0 allocations 505, dead ends 0 | junk-free partial weak-EFX allocations 1823, dead ends 0
+tsv8: n=4 m=7 | junk-free partial EFX0 allocations 509, dead ends 2 | junk-free partial weak-EFX allocations 2044, dead ends 0
+tsv9: n=4 m=7 | junk-free partial EFX0 allocations 481, dead ends 1 | junk-free partial weak-EFX allocations 1946, dead ends 0
+tsv10: n=4 m=7 | junk-free partial EFX0 allocations 486, dead ends 1 | junk-free partial weak-EFX allocations 1946, dead ends 0
+tsv11: n=4 m=7 | junk-free partial EFX0 allocations 490, dead ends 0 | junk-free partial weak-EFX allocations 2101, dead ends 0
+tsv12: n=4 m=7 | junk-free partial EFX0 allocations 464, dead ends 0 | junk-free partial weak-EFX allocations 1955, dead ends 0
+tsv13: n=4 m=8 | junk-free partial EFX0 allocations 535, dead ends 0 | junk-free partial weak-EFX allocations 3276, dead ends 0
+tsv14: n=4 m=8 | junk-free partial EFX0 allocations 574, dead ends 1 | junk-free partial weak-EFX allocations 2820, dead ends 0
+tsv15: n=4 m=8 | junk-free partial EFX0 allocations 551, dead ends 0 | junk-free partial weak-EFX allocations 3328, dead ends 0
+tsv16: n=4 m=8 | junk-free partial EFX0 allocations 636, dead ends 1 | junk-free partial weak-EFX allocations 3732, dead ends 0
+tsv17: n=4 m=8 | junk-free partial EFX0 allocations 724, dead ends 1 | junk-free partial weak-EFX allocations 4413, dead ends 0
+tsv18: n=4 m=8 | junk-free partial EFX0 allocations 771, dead ends 0 | junk-free partial weak-EFX allocations 4479, dead ends 0
+tsv19: n=4 m=9 | junk-free partial EFX0 allocations 579, dead ends 3 | junk-free partial weak-EFX allocations 5616, dead ends 0
+19 distinct instances; total dead ends: EFX0 11, weak EFX 0
