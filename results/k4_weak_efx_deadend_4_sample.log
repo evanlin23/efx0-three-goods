@@ -1,0 +1,3 @@
+# ls4alg_run.py ../results/k4_certs_4_pure.json.gz ../results/k4_certs_4_n4_3.json.gz ../results/k4_certs_4_n4_2.json.gz ../results/k4_certs_4_n4_1.json.gz --prog=ls4_deadend --defs=-DWEAK --sample=2000 --maxm=7 --jobs=4   (weak EFX: only positively valued goods may be removed)
+# ls4alg_run.py ../results/k4_certs_4_pure.json.gz ../results/k4_certs_4_n4_3.json.gz ../results/k4_certs_4_n4_2.json.gz ../results/k4_certs_4_n4_1.json.gz --prog=ls4_deadend --defs=-DWEAK --sample=2000 --maxm=7 --jobs=4
+TOTAL cores=500 badcores=0 runs=1000000 deadprof=0 deadstates=0 m1reach=0 wall=257s
