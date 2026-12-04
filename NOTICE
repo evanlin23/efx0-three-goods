@@ -1,0 +1,10 @@
+efx0-three-goods
+Copyright 2026 Evan Lin
+
+The code, Lean sources, data, certificates and notes in this repository are licensed under the Apache License,
+Version 2.0 (see LICENSE). The papers in paper/ and archive/*/paper/ (LaTeX sources and PDFs) are not covered by
+that license; all rights to them are reserved.
+
+lean/EFX/Model.lean is copied from MRD.lean in evanlin23/mrd-efx (https://github.com/evanlin23/mrd-efx), tag
+v1.2.0, by Evan Lin and Gerald Osterhaus, licensed under the Apache License, Version 2.0; only its namespace was
+renamed from MRD to EFX.
