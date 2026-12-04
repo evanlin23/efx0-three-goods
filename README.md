@@ -1,4 +1,4 @@
-# EFX₀ with at most three relevant goods per agent
+# Strong EFX (EFX₀) with at most three relevant goods per agent
 
 Question (CS 580 course project, Fall 2026; answered yes, see Status): does every fair-division instance with nonnegative real additive valuations in which each agent positively values at most three goods admit a complete EFX₀ allocation (envy-free up to any good, where the removed good may be worthless to the envious agent)?
 
