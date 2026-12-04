@@ -1,5 +1,22 @@
 # Strong EFX (EFX₀) with at most three relevant goods per agent
 
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+Research on **strong EFX** (EFX₀) allocations when each agent positively values only a few goods. EFX₀ means
+envy-free up to any good, including goods the envious agent values at zero.
+
+## At a glance
+
+| Relevant goods per agent | Status | Where |
+|---|---|---|
+| at most 2 | **Solved** (with Gerald Osterhaus): strong EFX allocations exist; every theorem machine-checked in Lean 4 | [evanlin23/mrd-efx](https://github.com/evanlin23/mrd-efx) |
+| at most 3 | **Solved**: strong EFX allocations exist and algorithm Draft and Exchange finds one in O(n(n + m)) steps; machine-checked in Lean 4 (231 audited statements, 584 theorems, standard axioms only) | paper and Lean: [evanlin23/efx0-three-goods-proof](https://github.com/evanlin23/efx0-three-goods-proof); full history and the earlier construction: this repository |
+| at most 4 | **Open**, with partial results: reduction to strict connected cores (proved); every core with at most 5 agents, and every 6-agent core with at most two 4-good agents, certified by exhaustive search; every instance whose cores have cyclomatic number at most 4 certified (using one published theorem for six cores); candidate proof strategies refuted with explicit counterexamples | [`k4/`](k4/) and the K4.* rows of [LEDGER.md](LEDGER.md) |
+
+Every claim is a row of [LEDGER.md](LEDGER.md) (593 rows) with its status (PROVED, CERTIFIED, REFUTED, EVIDENCE or
+CONJECTURE) and its artifact; CI rejects a PROVED, CERTIFIED or REFUTED row whose artifact is missing. The k = 4 rows
+currently stand at 190 PROVED, 44 CERTIFIED and 110 REFUTED.
+
 Question (CS 580 course project, Fall 2026; answered yes, see Status): does every fair-division instance with nonnegative real additive valuations in which each agent positively values at most three goods admit a complete EFX₀ allocation (envy-free up to any good, where the removed good may be worthless to the envious agent)?
 
 **Status** (every claim with its evidence is in [LEDGER.md](LEDGER.md), the source of truth; the row names are given in parentheses):
