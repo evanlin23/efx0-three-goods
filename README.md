@@ -1,4 +1,4 @@
-# EFX₀ with at most three relevant goods per agent
+# Strong EFX (EFX₀) with at most three relevant goods per agent
 
 Question (CS 580 course project, Fall 2026; answered yes, see Status): does every fair-division instance with nonnegative real additive valuations in which each agent positively values at most three goods admit a complete EFX₀ allocation (envy-free up to any good, where the removed good may be worthless to the envious agent)?
 
@@ -58,6 +58,9 @@ Humans and agents follow PROMPT.md §7: one branch per workstream (`compute/...`
 
 Kickoff message for a new agent (for Claude Code on the web, start a session on this repository and paste it; the repository is already cloned and dependencies are installed):
 > You're joining an open research project in fair division. Read AGENTS.md and follow it: read README.md, PROMPT.md and LEDGER.md, then take the WORKSTREAM workstream (compute: Steps 1–2 of the plan; proof: Step 3; formal: machine-check PROVED ledger items in `lean/`). The repository, not this chat, is the record: work on your own branch, push, and open a pull request into main when a unit of work is done.
+
+## License and citation
+The code, Lean sources, data, certificates and notes are licensed under Apache-2.0 (see `LICENSE` and `NOTICE`). The papers in `paper/` (and their snapshots under `archive/`) are not covered by that license; all rights to them are reserved. Citation metadata is in `CITATION.cff`.
 
 ## AI use
 Most code and text here were produced with AI assistants (Claude) under human direction; commit messages are tagged with the workstream that produced them. Cite accordingly in course submissions.
